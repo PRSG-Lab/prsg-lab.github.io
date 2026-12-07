@@ -8,7 +8,7 @@ gallery:
   - /assets/images/news/2026-12-04-KNU-SPOT-LiDAR/KNU_SPOT_1.jpg
   - /assets/images/news/2026-12-04-KNU-SPOT-LiDAR/KNU_SPOT_2.jpg
   - /assets/images/news/2026-12-04-KNU-SPOT-LiDAR/KNU_SPOT_3.jpg
-alternate_url: /news/2026-12-04-KNU-SPOT-LiDAR/
+alternate_url: /news/2026-12-04-knu-spot-lidar/
 ---
 
 2026년 12월 4일, PRSG Lab은 경상국립대학교 도시공학과 정재훈 교수님의 측량 및 도시정보 연구실을 방문하였습니다.
