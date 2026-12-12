@@ -1,0 +1,27 @@
+---
+layout: default
+lang: en
+title: Newsletter
+permalink: /newsletter/
+alternate_url: /ko/newsletter/
+---
+<section class="page wrap">
+  <h1 class="page-title">Newsletter</h1>
+  <h2>PRSG Weekly Research &amp; Technology Brief</h2>
+  <p>A weekly digest of research, technology, and open resources in photogrammetry, remote sensing and geoinformatics. Issues are published in Korean.</p>
+  {% assign issues = site.pages | where: "newsletter_issue", true | sort: "issue_date" | reverse %}
+  <div class="news-list">
+    {% for issue in issues %}
+      <article class="news-list-item">
+        <div class="news-list-content">
+          <p class="news-date">{{ issue.issue_date | date: "%Y.%m.%d" }}</p>
+          <h2 class="news-title"><a href="{{ issue.url | relative_url }}">{{ issue.title | escape }}</a></h2>
+          <p class="news-excerpt">{{ issue.summary | escape }}</p>
+          <a class="read-more" href="{{ issue.url | relative_url }}">Read issue (Korean)</a>
+        </div>
+      </article>
+    {% else %}
+      <p>No issues have been published yet.</p>
+    {% endfor %}
+  </div>
+</section>
