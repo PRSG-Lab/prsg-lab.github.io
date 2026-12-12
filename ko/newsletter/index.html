@@ -1,27 +1,8 @@
 ---
-layout: default
+layout: newsletter_archive
 lang: ko
 title: Newsletter
 permalink: /ko/newsletter/
 alternate_url: /newsletter/
+description: "측량·지형공간정보 및 토목공학 분야의 주간 학술·기술 매거진."
 ---
-<section class="page wrap">
-  <h1 class="page-title">Newsletter</h1>
-  <h2>PRSG Weekly Research &amp; Technology Brief</h2>
-  <p>측량 및 지형공간정보 분야의 학술연구, 최신 기술, 공개 데이터와 연구 리소스를 매주 일요일 소개합니다.</p>
-  {% assign issues = site.pages | where: "newsletter_issue", true | sort: "issue_date" | reverse %}
-  <div class="news-list">
-    {% for issue in issues %}
-      <article class="news-list-item">
-        <div class="news-list-content">
-          <p class="news-date">{{ issue.issue_date | date: "%Y.%m.%d" }}</p>
-          <h2 class="news-title"><a href="{{ issue.url | relative_url }}">{{ issue.title | escape }}</a></h2>
-          <p class="news-excerpt">{{ issue.summary | escape }}</p>
-          <a class="read-more" href="{{ issue.url | relative_url }}">전문 읽기</a>
-        </div>
-      </article>
-    {% else %}
-      <p>아직 발행된 뉴스레터가 없습니다.</p>
-    {% endfor %}
-  </div>
-</section>
