@@ -23,6 +23,9 @@
 - title: News
   url_en: /news/
   url_ko: /ko/news/
+- title: Newsletter
+  url_en: /newsletter/
+  url_ko: /ko/newsletter/
 - title: Office Hours
   url_en: /office-hours/
   url_ko: /ko/office-hours/
