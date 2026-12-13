@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r scripts/newsletter-media-requirements.txt playwright matplotlib==3.10.8
-      - run: python -m unittest discover -s scripts -p test_newsletter_media.py
+      - run: python -m unittest discover -s scripts -p 'test_newsletter*.py'
       - run: |
           for manifest in newsletter-media/vol-*.json; do
             python scripts/newsletter_media.py "$manifest" --apply
