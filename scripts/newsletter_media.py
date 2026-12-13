@@ -66,8 +66,10 @@ def main():
         for item in article.get('approved_media',[]):
             try:
                 if not all(item.get(k) for k in ('url','source','credit','rights','evidence','caption_en','caption_ko')): raise ValueError('Missing editorial approval metadata')
-                if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC0-1.0','explicit-permission','official-embed'): raise ValueError('Unsupported rights')
+                if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC-BY-NC-4.0','CC-BY-NC-SA-4.0','CC-BY-ND-4.0','CC-BY-NC-ND-4.0','CC0-1.0','explicit-permission','official-embed'): raise ValueError('Unsupported rights')
                 safe_url(item['source']); safe_url(item['evidence'])
+                if '-NC-' in item['rights'] and not item.get('noncommercial_confirmed'): raise ValueError('Noncommercial use must be confirmed')
+                if item['rights']=='explicit-permission' and not item.get('permission_scope'): raise ValueError('Permission scope required')
                 if item['kind']=='youtube':
                     if item['rights']!='official-embed' or not re.fullmatch(r'[A-Za-z0-9_-]{11}',item['url']): raise ValueError('Invalid video approval')
                     approved.setdefault(aid,[]).append(dict(item,embed='https://www.youtube-nocookie.com/embed/'+item['url']))
@@ -79,10 +81,15 @@ def main():
                     with Image.open(io.BytesIO(raw)) as im:
                         if min(im.size)<200: raise ValueError('Image too small')
                         if getattr(im,'is_animated',False): raise ValueError('Animated media requires separate review')
-                        im=ImageOps.exif_transpose(im).convert('RGB'); im.thumbnail((1800,1800))
-                        rel=f'assets/newsletter/vol-{v}/original-{digest[:16]}.webp'
+                        preserve='-ND-' in item['rights'] or item.get('preserve_original',False)
+                        if preserve:
+                            ext={'PNG':'png','JPEG':'jpg','WEBP':'webp','GIF':'gif'}.get(im.format)
+                            if not ext: raise ValueError('Unsupported original format')
+                        else:
+                            im=ImageOps.exif_transpose(im).convert('RGB'); im.thumbnail((1800,1800)); ext='webp'
+                        rel=f'assets/newsletter/vol-{v}/original-{digest[:16]}.{ext}'
                         if args.apply:
-                            target=ROOT/rel; target.parent.mkdir(parents=True,exist_ok=True); im.save(target,'WEBP',quality=88)
+                            target=ROOT/rel; target.parent.mkdir(parents=True,exist_ok=True); target.write_bytes(raw) if preserve else im.save(target,'WEBP',quality=88)
                     seen.add(digest); approved.setdefault(aid,[]).append(dict(item,local='/'+rel))
                 else: raise ValueError('Unsupported media kind')
             except Exception as e:
@@ -104,7 +111,7 @@ def main():
                 caption=e(item['caption_'+lang]); source=e(item['source'],quote=True); credit=e(item['credit']); rights=e(item['rights']); evidence=e(item['evidence'],quote=True)
                 if 'local' in item: visual=f'<a href="{item["local"]}"><img loading="lazy" src="{item["local"]}" alt="{caption}"></a>'
                 else: visual=f'<iframe class="nl-video" src="{item["embed"]}" title="{caption}" loading="lazy" allowfullscreen></iframe>'
-                figures.append(f'<figure class="nl-figure">{visual}<figcaption>{caption} · {credit} · <a href="{evidence}">{rights}</a> · <a href="{source}">Source</a></figcaption></figure>')
+                figures.append(f'<figure class="nl-figure">{visual}<figcaption>{caption} · {credit} · {('Original file' if '-ND-' in item['rights'] or item.get('preserve_original') else 'Display copy')} · <a href="{evidence}">{rights}</a> · <a href="{source}">Source</a></figcaption></figure>')
             pattern=r'(<article id="'+re.escape(aid)+r'">.*?)(</article>)'
             content,n=re.subn(pattern,lambda x:x[1]+marker+'\n'+'\n'.join(figures)+'\n'+end+'\n'+x[2],content,count=1,flags=re.S)
             if n!=1: raise ValueError(f'Missing {lang} article {aid}')
