@@ -1,0 +1,72 @@
+name: Build and deploy PRSG Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Deploy after Pages source is switched to GitHub Actions
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: prsg-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/newsletter-media-requirements.txt playwright
+      - run: python -m unittest discover -s scripts -p test_newsletter_media.py
+      - run: |
+          for manifest in newsletter-media/vol-*.json; do
+            python scripts/newsletter_media.py "$manifest" --apply
+          done
+          python scripts/validate_newsletter.py
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - run: playwright install --with-deps chromium
+      - name: Browser smoke test
+        run: |
+          python -m http.server 8000 --directory _site > /tmp/prsg-http.log 2>&1 &
+          sleep 2
+          python scripts/check_newsletter_browser.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    if: (github.event_name == 'workflow_dispatch' && inputs.deploy) || (github.event_name == 'push' && vars.PRSG_PAGES_DEPLOY == 'true')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  verify-live:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright
+      - run: playwright install --with-deps chromium
+      - run: python scripts/check_newsletter_browser.py
+        env:
+          NEWSLETTER_BASE: https://prsg-lab.github.io
