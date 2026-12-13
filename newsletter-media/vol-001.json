@@ -7,42 +7,59 @@
         "https://facebookresearch.github.io/loopmap/",
         "https://arxiv.org/abs/2612.10865"
       ],
-      "approved_media": []
+      "approved_media": [],
+      "review_status": "link-only",
+      "review_note": "Individual media reuse permission not established."
     },
     {
       "id": "vega",
       "sources": [
         "https://nianticspatial.com/blog/vega"
       ],
-      "approved_media": []
+      "approved_media": [],
+      "review_status": "link-only",
+      "review_note": "Individual media reuse permission not established."
     },
     {
       "id": "metromesh",
       "sources": [
         "https://metro-mesh.github.io/"
       ],
-      "approved_media": []
+      "approved_media": [],
+      "review_status": "link-only",
+      "review_note": "Individual media reuse permission not established."
     },
     {
       "id": "artec-studio-27",
       "sources": [
         "https://support.artec3d.com/hc/en-us/articles/41376972606994-Artec-Studio-27-Release-Notes"
       ],
-      "approved_media": []
+      "approved_media": [],
+      "review_status": "link-only",
+      "review_note": "Individual media reuse permission not established."
     },
     {
       "id": "water-snow-ice",
       "sources": [
         "https://dataspace.copernicus.eu/news/2026-12-9-product-update-water-snow-and-ice-portfolio"
       ],
-      "approved_media": []
+      "approved_media": [],
+      "review_status": "link-only",
+      "review_note": "CDSE portal terms distinguish open EO data from portal images; redistribution of portal images not granted."
     },
     {
       "id": "geoai-playbook",
       "sources": [
         "https://dataspace.copernicus.eu/news/2026-12-9-new-geospatial-ai-playbook-guide-across-machine-learning-workflow"
       ],
-      "approved_media": []
+      "approved_media": [],
+      "review_status": "link-only",
+      "review_note": "CDSE portal terms distinguish open EO data from portal images; redistribution of portal images not granted."
     }
+  ],
+  "policy": "balanced",
+  "review_date": "2026-12-13",
+  "policy_evidence": [
+    "https://dataspace.copernicus.eu/terms-and-conditions"
   ]
 }
