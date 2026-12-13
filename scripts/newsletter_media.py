@@ -31,19 +31,23 @@ def fetch(url, limit):
 def discover(source):
     data,url=fetch(source,4_000_000)
     soup=BeautifulSoup(data,'html.parser')
-    out=[]
+    out=[]; seen=set()
     for tag in soup.select('img, video, video source, iframe'):
         src=tag.get('data-src') or tag.get('src')
         if not src: continue
         candidate=urljoin(url,src)
         if urlsplit(candidate).scheme!='https': continue
+        if candidate in seen: continue
+        seen.add(candidate)
+        if re.search(r'logo|favicon|sprite|tracking|googletagmanager|analytics|avatar|social-icon',candidate,re.I): continue
+        if tag.name=='iframe' and urlsplit(candidate).hostname not in ('www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'): continue
         out.append({'url':candidate,'kind':tag.name,'alt':tag.get('alt',''),'source':source,'status':'unreviewed'})
     return out[:80]
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('manifest'); ap.add_argument('--apply',action='store_true'); args=ap.parse_args()
     m=json.loads(Path(args.manifest).read_text()); v=m['volume']
     if not re.fullmatch(r'[0-9]{3,6}',v): raise ValueError('Invalid volume')
-    report=[]; approved={}; seen=set()
+    report=[]; approved={}; seen=set(); failures=[]
     for article in m['articles']:
         aid=article['id']
         if not re.fullmatch(r'[a-z0-9-]+',aid): raise ValueError('Invalid article ID')
@@ -54,6 +58,7 @@ def main():
             try:
                 if not all(item.get(k) for k in ('url','source','credit','rights','evidence','caption_en','caption_ko')): raise ValueError('Missing editorial approval metadata')
                 if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC0-1.0','explicit-permission','official-embed'): raise ValueError('Unsupported rights')
+                safe_url(item['source']); safe_url(item['evidence'])
                 if item['kind']=='youtube':
                     if item['rights']!='official-embed' or not re.fullmatch(r'[A-Za-z0-9_-]{11}',item['url']): raise ValueError('Invalid video approval')
                     approved.setdefault(aid,[]).append(dict(item,embed='https://www.youtube-nocookie.com/embed/'+item['url']))
@@ -71,8 +76,10 @@ def main():
                             target=ROOT/rel; target.parent.mkdir(parents=True,exist_ok=True); im.save(target,'WEBP',quality=88)
                     seen.add(digest); approved.setdefault(aid,[]).append(dict(item,local='/'+rel))
                 else: raise ValueError('Unsupported media kind')
-            except Exception as e: report.append({'article':aid,'url':item.get('url'),'error':str(e)})
-    Path('media-discovery-report.json').write_text(json.dumps({'volume':v,'candidates':report,'approved':approved},ensure_ascii=False,indent=2))
+            except Exception as e:
+                failures.append({'article':aid,'url':item.get('url'),'error':str(e)})
+    Path('media-discovery-report.json').write_text(json.dumps({'volume':v,'candidates':report,'approved':approved,'approval_failures':failures},ensure_ascii=False,indent=2))
+    if failures: raise ValueError('Approved media validation failed; see report')
     if not args.apply or not approved: return
     outputs=[]
     for lang,prefix in [('en',''),('ko','ko/')]:
@@ -85,10 +92,10 @@ def main():
             figures=[]
             for item in items:
                 e=html.escape
-                caption=e(item['caption_'+lang]); source=e(item['source'],quote=True); credit=e(item['credit']); rights=e(item['rights'])
+                caption=e(item['caption_'+lang]); source=e(item['source'],quote=True); credit=e(item['credit']); rights=e(item['rights']); evidence=e(item['evidence'],quote=True)
                 if 'local' in item: visual=f'<a href="{item["local"]}"><img loading="lazy" src="{item["local"]}" alt="{caption}"></a>'
                 else: visual=f'<iframe class="nl-video" src="{item["embed"]}" title="{caption}" loading="lazy" allowfullscreen></iframe>'
-                figures.append(f'<figure class="nl-figure">{visual}<figcaption>{caption} · {credit} · {rights} · <a href="{source}">Source</a></figcaption></figure>')
+                figures.append(f'<figure class="nl-figure">{visual}<figcaption>{caption} · {credit} · <a href="{evidence}">{rights}</a> · <a href="{source}">Source</a></figcaption></figure>')
             pattern=r'(<article id="'+re.escape(aid)+r'">.*?)(</article>)'
             content,n=re.subn(pattern,lambda x:x[1]+marker+'\n'+'\n'.join(figures)+'\n'+end+'\n'+x[2],content,count=1,flags=re.S)
             if n!=1: raise ValueError(f'Missing {lang} article {aid}')
