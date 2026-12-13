@@ -1,0 +1,161 @@
+---
+layout: "newsletter_issue"
+lang: "ko"
+title: "PRSG Weekly Research & Technology Brief"
+permalink: "/ko/newsletter/vol-001/"
+alternate_url: "/newsletter/"
+newsletter_issue: true
+issue_date: "2026-12-13"
+summary: "반복 추론 기반 SfM, metric 3D 공간 AI, 희소 항공영상 도시 모델링과 원격탐사·점군 처리의 최신 동향"
+volume: "001"
+sections: [{"id":"cover-stories","title":"01. Cover Stories"},{"id":"technology-watch","title":"02. Technology Watch"},{"id":"research-highlights","title":"03. Research Highlights"},{"id":"open-data-resources","title":"04. Open Data & Resources"},{"id":"research-perspectives","title":"05. Research Perspectives"},{"id":"editors-picks","title":"06. Editor's Picks"},{"id":"editorial-statistics-notes","title":"07. Editorial Statistics & Notes"}]
+articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설계한 Structure-from-Motion","summary":"동일 Transformer를 반복 적용해 영상 간 전역 기하 정보 전달과 카메라 추정을 개선한다.","content_type":"research","featured":true,"primary_domain":"Photogrammetry","secondary_domains":["3D Reconstruction"],"keywords":["SfM","VGGT","Transformer","camera pose","iterative refinement"]},{"id":"vega","title":"Niantic Vega — 도시 규모의 metric 3D와 시각 위치결정","summary":"영상 기반 메시와 Gaussian splat, 시각 위치결정 기능을 통합하는 물리 AI 모델이 공개됐다.","content_type":"technology","featured":true,"primary_domain":"Digital Twin & Spatial Computing","secondary_domains":["3D Reconstruction","Construction & Infrastructure"],"keywords":["metric reconstruction","3DGS","visual localization","physical AI","digital twin"]},{"id":"metromesh","title":"MetroMesh — 희소 항공영상에서 도시 메시 생성","summary":"관측 기하에 고정된 voxel completion으로 건물 차폐 영역을 보완하는 생성형 도시 모델링 연구이다.","content_type":"research","featured":true,"primary_domain":"3D Reconstruction","secondary_domains":["Photogrammetry","Digital Twin & Spatial Computing"],"keywords":["aerial imagery","mesh","voxel completion","occlusion","generative model"]},{"id":"artec-studio-27","title":"Artec Studio 27 — 점군 검사와 Gaussian splat의 통합","summary":"대형 점군 렌더링, CAD 대비 거리 지도, 사진·영상 기반 splat 기능을 추가했다.","content_type":"technology","featured":false,"primary_domain":"LiDAR & Point Cloud Metrology","secondary_domains":["Construction & Infrastructure","3D Reconstruction"],"keywords":["point cloud","CAD comparison","3D scanning","Gaussian splatting"]},{"id":"openeo","title":"openEO — SAR 지형 보정 및 Sentinel-2 관측각 개선","summary":"gamma0 RTC 처리와 상세 관측각, 동기 Zarr 출력을 지원한다.","content_type":"technology","featured":false,"primary_domain":"Remote Sensing","secondary_domains":["GIS & GeoAI"],"keywords":["SAR","gamma0","RTC","Sentinel-2","Zarr"]},{"id":"gdal-3134","title":"GDAL 3.13.4 — RPC 변환기 관련 수정","summary":"공간 데이터 처리 라이브러리의 유지보수 버전에 RPC_DEM_SRS 관련 수정이 포함됐다.","content_type":"technology","featured":false,"primary_domain":"GIS & GeoAI","secondary_domains":["Photogrammetry","Remote Sensing"],"keywords":["GDAL","RPC","DEM","CRS","raster"]},{"id":"duo","title":"DUO — 객체 중심의 능동적 3D 매핑","summary":"Semantic 3DGS 지도에서 객체의 관측 완성도에 따라 다음 촬영 시점을 결정한다.","content_type":"research","featured":false,"primary_domain":"Surveying & Geodesy","secondary_domains":["3D Reconstruction","Construction & Infrastructure"],"keywords":["active mapping","RGB-D","semantic 3DGS","next best view"]},{"id":"conformal-3dgs","title":"3DGS 불확도 보정 — Conformal Prediction","summary":"새로운 시점에서의 영상 예측 불확도를 통계적으로 보정하고 의사결정에 활용한다.","content_type":"research","featured":false,"primary_domain":"3D Reconstruction","secondary_domains":["LiDAR & Point Cloud Metrology"],"keywords":["3DGS","conformal prediction","uncertainty","view selection"]},{"id":"water-snow-ice","title":"Copernicus HR-WSI — 10년 수계·적설·빙설 자료","summary":"2016~2025년의 고해상도 수계·적설·빙설 제품 전체 아카이브를 CDSE에서 제공한다.","content_type":"resource","featured":false,"primary_domain":"Remote Sensing","secondary_domains":["GIS & GeoAI"],"keywords":["Copernicus","water","snow","ice","time series"]},{"id":"geoai-playbook","title":"Geospatial AI Playbook — EO 머신러닝 재현성 가이드","summary":"참조 데이터 구축부터 공간 분할, 모델 배포 및 검증까지 연결한 공식 가이드이다.","content_type":"resource","featured":false,"primary_domain":"GIS & GeoAI","secondary_domains":["Remote Sensing"],"keywords":["GeoAI","openEO","spatial split","ONNX","validation"]}]
+---
+
+<p>발행일: 2026년 12월 13일 · 수집기간: 12월 6일 18:00–12월 13일 18:00 (KST)</p>
+<section id="cover-stories">
+<h2>01. Cover Stories</h2>
+<article id="loopmap">
+<h3>LoopMap — 반복 추론으로 다시 설계한 Structure-from-Motion</h3>
+<p><strong>동일 Transformer를 반복 적용해 영상 간 전역 기하 정보 전달과 카메라 추정을 개선한다.</strong></p>
+<p>공개: 12월 7일 제출(UTC), 7일 KST · 발표: Meta Reality Labs · Carnegie Mellon University, Linfei Pan 외 · Photogrammetry · research</p>
+<p>전통적인 사진측량의 Structure-from-Motion(SfM)은 특징점 관측, 카메라 자세 추정, 삼각측량, 번들조정 등을 통해 영상 집합의 기하를 복원한다. 최근의 feed-forward 모델은 이러한 절차를 하나의 신경망으로 대체하거나 단축하는 방향으로 발전했다. 그러나 입력 영상 수가 많아지고 서로 겹치는 영상들의 연결 관계가 복잡해지면, 한 번의 추론으로 모든 카메라 사이의 일관성을 유지하기 어려워진다. LoopMap은 이 문제를 단순히 더 큰 모델이나 더 많은 학습 데이터의 문제로 보지 않고, 추론 단계에서 정보가 전달되는 깊이의 문제로 다룬다.</p>
+<p>핵심은 영상 간 중첩 관계를 표현한 view graph이다. 직접 중첩되지 않는 두 영상의 상대적 기하 관계는 중간 영상들을 거쳐 연결될 수 있다. 저자들은 통제된 실험에서 Transformer의 정보 전달이 국소적으로 이루어지며 필요한 깊이가 그래프 반경에 따라 증가한다고 분석했다. 예컨대 긴 복도나 도로를 따라 순차 촬영한 경우, 처음과 마지막 영상은 공통 특징을 갖지 않을 가능성이 크다. 개별 영상에서 유용한 대응점이 충분하더라도 전체 영상망이 일관된 좌표계로 정리된다는 보장은 없다.</p>
+<p>LoopMap은 VGGT-Ω의 가중치를 공유하면서 같은 backbone을 여러 차례 통과하도록 구성한다. DINOv3 기반 영상 특징은 먼저 계산한 뒤 매 반복 단계에 다시 공급하며, 이전 단계의 잠재 표현과 결합하여 갱신한다. 이 영상 특징은 반복 추론이 입력 영상의 관측 증거와 분리되는 것을 억제하는 역할을 한다. 무작위 반복 깊이를 사용한 후학습과 잠재 토큰의 변화량을 이용한 종료 조건은 장면 난이도에 따라 계산량을 조절할 수 있게 한다. 이는 고정 반복 횟수 또는 고정 깊이의 네트워크와 구별되는 요소이다.</p>
+<p>저자들은 23개 데이터셋의 평균 카메라 및 기하 정확도에서 비교 모델보다 우수한 결과를 보고했다. 공식 프로젝트의 KITTI 00 사례에서는 1,024개 입력 영상에 대해 4회 반복한 모델의 ATE(Absolute Trajectory Error)가 2.65 m였으며, 단일 통과 VGGT-Ω의 결과는 176.52 m였다. 동일 사례의 자세 AUC@5°도 0.3에서 59.0으로 개선되었다. 다만 이 수치는 해당 데이터와 평가 조건에서의 결과이며, 다른 영상망에서 동일한 개선율을 기대할 근거는 아니다. 공식 페이지에서는 반복 횟수별 복원 결과를 직접 비교할 수 있다.</p>
+<p>측량학적 관점에서 중요한 점은 반복 추론과 번들조정을 동일한 것으로 해석하지 않는 것이다. 전자는 학습된 잠재공간에서 추정을 개선하고, 후자는 명시적인 관측 방정식과 잔차를 최소화한다. 잠재 토큰의 수렴은 영상 재투영 오차나 지상 검사점 오차의 수렴을 직접 증명하지 않는다. 따라서 카메라 위치·자세 추정 결과가 좋아지더라도 물리적인 센서 모델, 좌표계의 실현, 스케일 및 지상기준점에 대한 적합성은 별도로 확인해야 한다.</p>
+<p>특히 위성 pushbroom 영상은 일반적인 중심투영 카메라와 다르다. 촬영 순간의 위치와 자세가 영상 행에 따라 달라지는 경우, 단일 카메라 자세를 출력하는 학습 모델을 RPC(Rational Polynomial Coefficient)나 엄밀 센서 모델의 대체물로 간주할 수 없다. 본 논문의 데이터셋 결과만으로 위성 DSM의 절대 높이 정확도를 예측하는 것도 부적절하다. 반면 긴 영상열, 중첩이 불균등한 UAV 영상망, 이동형 매핑 등에서는 반복적 전역 기하 추정이라는 방향 자체가 주목할 만하다.</p>
+<p>종합하면 LoopMap은 학습 기반 복원의 장점과 전통적 반복 추정의 장점을 연결하려는 시도이다. 공개된 모델과 코드는 재현성 측면에서 유용하지만, 현장 적용에서는 GPU 메모리, 반복 횟수에 따른 지연, 실제 좌표계와의 정합, 독립 검사점에 의한 절대 정확도 평가가 필요하다. 이번 발표는 사전논문이며 독립적인 측량 성능 인증을 의미하지 않는다.</p>
+<p>관련 분야: 3D Reconstruction · Keywords: SfM, VGGT, Transformer, camera pose, iterative refinement</p>
+<p>원문: <a href="https://arxiv.org/abs/2612.10865">논문</a> · <a href="https://facebookresearch.github.io/loopmap/">원본 도식·7분 33초 설명 영상·대화형 복원 비교 및 코드/가중치 링크</a></p>
+</article>
+<article id="vega">
+<h3>Niantic Vega — 도시 규모의 metric 3D와 시각 위치결정</h3>
+<p><strong>영상 기반 메시와 Gaussian splat, 시각 위치결정 기능을 통합하는 물리 AI 모델이 공개됐다.</strong></p>
+<p>공개: 12월 8일(공식 발표일) · 발표: Niantic Spatial · Digital Twin &amp; Spatial Computing · technology</p>
+<p>공간 AI 기술은 최근 사실적인 장면 렌더링을 넘어 로봇이나 현장 작업자가 실제 위치를 판단하고 거리를 측정할 수 있는 공간 표현으로 확장되고 있다. Niantic Spatial의 Vega 발표는 이러한 변화의 산업적 사례이다. 회사는 다양한 시점의 영상과 센서 데이터를 실제 크기의 공간 모델 및 시각 위치결정 지도로 변환하는 foundation model을 소개했다. 핵심은 가시화, 물리적 형상, 위치결정이라는 서로 다른 기능을 하나의 공간 표현 체계에 연결하는 데 있다.</p>
+<p>3D Gaussian Splatting은 공간상의 Gaussian primitive를 이용해 새로운 시점의 영상을 합성한다. 각 primitive의 위치와 크기, 투명도, 시점에 따라 변하는 색상은 풍부한 외관 표현을 가능하게 한다. 그러나 영상 렌더링의 오차가 작다는 사실만으로 실제 표면의 위치가 정확하다고 결론 내릴 수는 없다. 불투명한 벽을 표현하는 과정에서도 Gaussian이 두께를 갖거나 표면 밖에 놓일 수 있으며, 유리나 반사면에서는 기하와 외관이 더욱 복잡하게 결합된다.</p>
+<p>Vega는 회사 설명에 따르면 표면 기하를 먼저 추정하고, 시뮬레이션과 점검에 사용할 메시 및 사실적인 splat을 생성한다. 이러한 설계 방향은 두 종류의 제품을 서로 대체하는 것이 아니라 용도에 맞춰 구분한다는 점에서 중요하다. 설비나 구조물의 물리적 표면을 표현하는 메시, 사람에게 현장을 보여 주는 렌더링 표현, 카메라를 재위치결정하는 특징 지도가 각각 다른 품질 요구사항을 갖기 때문이다. 공개 자료만으로 내부 신경망의 전체 구조와 손실함수, 학습 데이터 및 센서 보정 방식을 완전히 재현할 수는 없다.</p>
+<p>회사는 일반적 입력에서 기존 기술 대비 15배 이상의 재구성 속도, 25에이커 드론 촬영 자료의 2분 미만 처리, 샌프란시스코 규모에서 150억 개 Gaussian을 이용한 공간 모델 구축 사례를 제시했다. 별도의 위치결정 발표에서는 평균 100 ms 미만의 영상 위치 추정과 다섯 공개 벤치마크에서의 성능을 강조했다. 이들 수치는 업체 자체 평가이며, 모든 현장의 정확도와 비용을 대표하는 독립 시험 결과는 아니다. 하드웨어, 입력 영상의 해상도와 분포, 전체 전처리 및 후처리 비용이 동일한 조건에서 비교되었는지 확인이 필요하다.</p>
+<p>디지털 트윈 구축에서는 넓은 지역을 빠르게 모델링하는 처리량과 개별 객체를 정확하게 측정하는 계측 품질을 분리해야 한다. 예를 들어 도시 모델의 전체 시각적 연속성이 양호하더라도 도로 경계, 구조물 모서리, 시설물의 기준점 위치에는 국소 편향이 발생할 수 있다. 측량 성과로 사용하려면 공간 좌표계, 기준점 연결, 거리 및 높이 잔차, 시간에 따른 안정성을 별도의 평가 대상으로 삼아야 한다. 단순히 metric scale을 지원한다는 발표만으로 국가좌표계에서 절대 위치가 보장되는 것은 아니다.</p>
+<p>위치결정 성능에도 같은 주의가 필요하다. 이전 시점의 지도와 현재 관측의 조명 및 계절 차이를 극복하는 능력은 로봇 자율주행 및 시설 점검에서 중요하다. 그러나 장기간의 환경 변화나 시각적으로 반복되는 공간에서의 오검출, 위치결정 실패 시의 대체 수단, 안전한 정지 조건은 실제 운영에서 별도로 고려해야 한다.</p>
+<p>Vega는 12월 8일 기준 맞춤형 연동 형태의 초기 접근을 제공하며 일반 제공은 2027년 1월 예정이라고 발표했다. 공개 가중치나 범용 독립 실행형 SDK가 제공되었다고 해석해서는 안 된다. 공식 시연은 대규모 현실 공간 표현의 발전 방향을 파악하기에 유용하며, 토목 시설관리에서는 재현 가능한 위치 및 표면 정확도 검증이 실제 활용의 핵심 전제이다.</p>
+<p>관련 분야: 3D Reconstruction; Construction &amp; Infrastructure · Keywords: metric reconstruction, 3DGS, visual localization, physical AI, digital twin</p>
+<p>원문: <a href="https://nianticspatial.com/blog/vega">공식 발표</a> · <a href="https://www.nianticspatial.com/blog/vega-localization">공식 위치결정 기술 소개</a> · <a href="https://www.youtube.com/watch?v=HvVPLXxZYrw">공식 시연 영상</a></p>
+</article>
+<article id="metromesh">
+<h3>MetroMesh — 희소 항공영상에서 도시 메시 생성</h3>
+<p><strong>관측 기하에 고정된 voxel completion으로 건물 차폐 영역을 보완하는 생성형 도시 모델링 연구이다.</strong></p>
+<p>공개: 12월 8일 제출(UTC), 8일 KST · 발표: KAIST AI · NAVER AI Lab · SNU AIIS, Minkyung Kwon 외 · 3D Reconstruction · research</p>
+<p>항공사진 기반 도시 모델링에서는 지붕과 도로처럼 상공에서 관측하기 쉬운 표면과, 고층 건물에 가려진 저층 입면이나 골목처럼 관측하기 어려운 표면이 공존한다. 고전적인 다중영상 정합은 적절한 교차각과 공통 관측점이 있어야 신뢰할 수 있는 3차원 위치를 추정할 수 있다. 관측되지 않은 영역에서는 추가 촬영이 없으면 복원이 불가능하거나 불안정해진다. MetroMesh는 도시의 반복적인 구조와 형상에 대한 학습된 사전지식을 활용해 이러한 공백을 보완하는 연구이다.</p>
+<p>연구진은 도시를 일정한 실제 크기의 중첩된 공간 단위로 나눈다. 각 단위에서 영상 관측을 통해 얻은 점군과 영상 특징을 결합하여 voxel 점유 상태를 추정하고, 점유된 공간 내부에서 텍스처를 갖는 메시를 생성한다. 생성된 여러 단위의 결과는 하나의 도시 모델로 결합된다. 대규모 공간을 작은 단위로 처리하는 접근은 전체 도시를 단일 장면으로 최적화하는 경우와 비교해 계산 자원을 관리하기에 유리할 수 있다.</p>
+<p>핵심 기법은 Masked Voxel Completion이다. 학습 단계에서 일부 voxel 토큰을 가리고 남은 정보를 통해 그 상태를 추정하도록 훈련한다. 이 방식은 건물 뒤쪽이나 좁은 도로와 같이 입력 영상에서 보이지 않는 영역의 구조를 학습된 분포에 따라 보완하려는 것이다. 또한 geometry-anchored shortcut은 관측된 기하 정보를 생성 단계에 전달하여, 신경망이 이미지에서 실제로 확인할 수 있는 형상과 지나치게 동떨어진 결과를 생성하지 않도록 유도한다. 다만 이는 관측된 표면과 생성된 표면의 정확도가 동일하다는 뜻은 아니다.</p>
+<p>저자들은 학습에 사용되지 않은 세 도시의 매우 희소한 입력 조건에서 도시별 최선의 비교 모델 대비 Chamfer distance를 26~66% 감소시켰다고 보고했다. 경량화한 변형 모델은 2D Gaussian Splatting 대비 1.2~2.0배 빠른 처리를 보였다. 공식 프로젝트 페이지에는 부산 BEXCO를 비롯한 실제 도시 사례의 메시, 원본 영상, 참조 메시 및 비교 모델의 결과가 제시되어 있다. 이 수치는 저자의 데이터와 비교 조건에 한정된 결과이다.</p>
+<p>측량 및 지형공간정보 관점에서 중요한 한계는 측정과 추정의 경계이다. 관측 영상이 충분한 영역은 영상망과 센서 기하에 의해 형상이 제약되지만, 관측되지 않은 영역의 생성 결과는 학습된 형상 분포의 영향을 강하게 받는다. 외관이 자연스러운 창문이나 입면이 실제 존재한다고 단정할 수 없으며, 같은 건물 유형이라도 개별 구조적 특성이 다를 수 있다. 특히 건물 경계 및 면적 산정, 변위 관측, 시설물 간격 평가에서는 이러한 생성 정보의 출처가 명확하게 표시되어야 한다.</p>
+<p>Chamfer distance 역시 두 표면 또는 점 집합의 평균적 근접성을 평가하는 유용한 지표이지만, 국소적인 모서리 편향, 잘못된 연결 관계, 지상 좌표계의 오차를 모두 나타내지는 않는다. 모델의 활용 목적에 따라 수직·수평 위치 정확도, 면별 편차, 위상 오류, 관측 근거의 유무를 별도로 관리해야 한다. 예를 들어 도시경관 시뮬레이션은 일부 보완된 표면을 허용할 수 있지만 지적 경계 결정이나 구조물 안전성 판단에는 검증되지 않은 생성 표면을 사용할 수 없다.</p>
+<p>공식 페이지의 비행 시점 영상은 도시 규모 모델의 연속성과 외관을 살펴보기 좋다. 그러나 12월 13일 확인 당시 코드 항목은 공개 예정으로 표시되어 있어, 논문과 시연을 확인하는 단계와 실제 재현 가능한 구현을 확보하는 단계를 구별해야 한다. 향후 생성형 3차원 모델을 측량 업무에 도입할 때는 관측 기반 표면과 생성 기반 표면을 구분하는 provenance가 중요해질 것으로 판단된다.</p>
+<p>관련 분야: Photogrammetry; Digital Twin &amp; Spatial Computing · Keywords: aerial imagery, mesh, voxel completion, occlusion, generative model</p>
+<p>원문: <a href="https://arxiv.org/abs/2612.13005">논문</a> · <a href="https://metro-mesh.github.io/">원본 비교 그림·비행 시연·방법 도식</a></p>
+</article>
+</section>
+
+<section id="technology-watch">
+<h2>02. Technology Watch</h2>
+<article id="artec-studio-27">
+<h3>Artec Studio 27 — 점군 검사와 Gaussian splat의 통합</h3>
+<p><strong>대형 점군 렌더링, CAD 대비 거리 지도, 사진·영상 기반 splat 기능을 추가했다.</strong></p>
+<p>공개: 12월 10일(공식 릴리스 노트 기준; 공지 제목은 9일) · 발표: Artec 3D · LiDAR &amp; Point Cloud Metrology · technology</p>
+<p>공식 빌드 27.1.0.512는 대형 Artec Ray II 데이터의 점군 렌더링과 점군·CAD 또는 메시 사이의 거리 지도, 사진과 동영상으로부터의 Gaussian splat 생성·편집 기능을 제공한다. 기존의 스캔 기반 역설계와 검사에 사진 기반 현실 재현 표현이 결합되는 사례이다. 점군과 BIM 모델 사이의 편차를 시각적으로 해석할 수 있다는 점에서 시공 상태 검사 및 시설물 모델링과 연결된다.</p>
+<p>다만 거리 지도는 정합 방식과 참조 모델, 거리 정의에 따라 달라진다. 장비의 보정 상태와 정합 잔차, 데이터 밀도, 측정 불확도를 확인하지 않은 상태에서 시각적인 색상만으로 시공 오차를 확정해서는 안 된다. 상용 소프트웨어이며 독립 정확도 평가나 라이선스 비용은 이번 호에서 확인하지 않았다.</p>
+<p>관련 분야: Construction &amp; Infrastructure; 3D Reconstruction · Keywords: point cloud, CAD comparison, 3D scanning, Gaussian splatting</p>
+<p>원문: <a href="https://support.artec3d.com/hc/en-us/articles/41376972606994-Artec-Studio-27-Release-Notes">공식 릴리스 노트</a></p>
+</article>
+<article id="openeo">
+<h3>openEO — SAR 지형 보정 및 Sentinel-2 관측각 개선</h3>
+<p><strong>gamma0 RTC 처리와 상세 관측각, 동기 Zarr 출력을 지원한다.</strong></p>
+<p>공개: 12월 11일(공식 발표) · 발표: Copernicus Data Space Ecosystem · Remote Sensing · technology</p>
+<p>새 sar_backscatter 구현은 지형에 따른 후방산란 정규화(gamma0 radiometric terrain correction)를 지원한다. Sentinel-2의 평균 관측각 대신 상세 관측각을 반환하며 동기 요청에서 압축된 Zarr 저장소를 출력할 수 있다. 산악 지형이나 다중시기 관측에서 지형 및 관측 기하의 영향을 고려해야 하는 분석에 유용하다.</p>
+<p>RTC는 지형에 기인한 방사 변동을 줄이는 기술이지 레이더 그림자와 layover에 존재하지 않는 정보를 복구하지는 못한다. 관측각 개선도 자체적으로 지형 위치오차를 제거하는 것은 아니다. 자료 처리의 재현성을 위해 DEM 및 처리 버전과 파라미터를 기록할 필요가 있다. 공식 공지는 2027년 1월 STAC 백엔드 변경도 예고한다.</p>
+<p>관련 분야: GIS &amp; GeoAI · Keywords: SAR, gamma0, RTC, Sentinel-2, Zarr</p>
+<p>원문: <a href="https://dataspace.copernicus.eu/news/2026-12-11-whats-new-openeo-gamma0-rtc-backscatter-and-accurate-sentinel-2-viewing-angles">공식 변경 사항</a></p>
+</article>
+<article id="gdal-3134">
+<h3>GDAL 3.13.4 — RPC 변환기 관련 수정</h3>
+<p><strong>공간 데이터 처리 라이브러리의 유지보수 버전에 RPC_DEM_SRS 관련 수정이 포함됐다.</strong></p>
+<p>공개: 12월 11일(UTC), 12일 KST GitHub 릴리스 · 발표: OSGeo · GDAL contributors · GIS &amp; GeoAI · technology</p>
+<p>GDAL 3.13.4는 신규 주요 기능 버전이 아닌 유지보수 릴리스이다. 변경 기록에는 복제된 RPC 변환기에 RPC_DEM_SRS 옵션을 전달하는 수정이 포함된다. 이 옵션은 RPC 기반 영상 변환에서 DEM의 좌표 참조 체계를 지정하는 데 관련된다. 멀티스레드 등 복제된 변환기가 사용되는 상황에서 좌표계 설정의 일관성을 확인할 이유가 있다.</p>
+<p>이 수정이 모든 RPC 정사영상의 위치 오차를 개선한다는 의미는 아니다. 영향을 받는 코드 경로와 입력 DEM의 좌표계 설정에 따라 결과가 달라질 수 있으며, 버전 변경 전후의 동일 자료 처리 결과와 기준점 잔차를 비교해야 한다. 공식 릴리스와 PyPI 배포일은 일치한다.</p>
+<p>관련 분야: Photogrammetry; Remote Sensing · Keywords: GDAL, RPC, DEM, CRS, raster</p>
+<p>원문: <a href="https://gdal.org/en/stable/download.html">공식 다운로드</a> · <a href="https://github.com/OSGeo/gdal/blob/v3.13.4/NEWS.md">GitHub 변경 기록</a> · <a href="https://pypi.org/project/GDAL/3.13.4/">배포 패키지</a></p>
+</article>
+</section>
+
+<section id="research-highlights">
+<h2>03. Research Highlights</h2>
+<article id="duo">
+<h3>DUO — 객체 중심의 능동적 3D 매핑</h3>
+<p><strong>Semantic 3DGS 지도에서 객체의 관측 완성도에 따라 다음 촬영 시점을 결정한다.</strong></p>
+<p>공개: 12월 9일 제출(UTC), 9일 KST · 발표: Valerio Spagnoli 외 · Surveying &amp; Geodesy · research</p>
+<p>DUO는 RGB-D 관측으로 갱신하는 의미론적 3DGS 지도에서 객체별로 새로운 관측이 제공하는 정보를 평가한다. 장면 전체를 한 번 관측했더라도 중요한 객체의 세부 형상이 충분하지 않으면 추가 시점을 탐색하며, 객체 클래스별 품질 기준을 종료 판단에 활용한다. 저자는 Replica와 Matterport3D 데이터에서 비교 능동 매핑 기법보다 적은 시점으로 우수한 복원 결과를 보고했다.</p>
+<p>시설물 점검 및 로봇 측량에서는 균일한 공간 피복보다 검사 대상의 충분한 관측이 중요하므로 관련성이 높다. 다만 공개 결과가 실제 옥외 공사현장의 동적 장애물, 안전거리, GNSS 불량 구간, 계측 정확도 요구를 검증한 것은 아니다. 원본 그림과 평가표는 논문에 수록되어 있다.</p>
+<p>관련 분야: 3D Reconstruction; Construction &amp; Infrastructure · Keywords: active mapping, RGB-D, semantic 3DGS, next best view</p>
+<p>원문: <a href="https://arxiv.org/abs/2612.14840">논문 및 원본 그림·프로젝트 링크</a></p>
+</article>
+<article id="conformal-3dgs">
+<h3>3DGS 불확도 보정 — Conformal Prediction</h3>
+<p><strong>새로운 시점에서의 영상 예측 불확도를 통계적으로 보정하고 의사결정에 활용한다.</strong></p>
+<p>공개: 12월 9일 제출(UTC), 10일 KST · 발표: Melis Ocal 외 · 3D Reconstruction · research</p>
+<p>이 연구는 3DGS 결과의 불확도 점수를 실제 참조 영상이 존재하는 영상공간에서 보정한다. Conformal prediction을 활용하여 픽셀별 예측 집합을 구성하고 새로운 관측 시점 선택, 빈 공간 판정, 위험을 고려한 Gaussian 제거에 적용한다. 교환가능성 등 전제가 성립할 때 유한 표본에서 통계적 포괄률을 다룰 수 있다는 점이 강점이다.</p>
+<p>다만 영상 예측의 포괄률이 곧 3차원 위치의 신뢰구간은 아니다. 구조물 계측에서 활용하려면 영상공간 불확도와 실제 공간좌표 잔차의 관계를 독립적인 표면 자료로 검증해야 한다. 논문은 사전 공개본이며 코드 링크는 저자 비고에서 제공된다.</p>
+<p>관련 분야: LiDAR &amp; Point Cloud Metrology · Keywords: 3DGS, conformal prediction, uncertainty, view selection</p>
+<p>원문: <a href="https://arxiv.org/abs/2612.15426">논문</a> · <a href="https://github.com/basakmelisocal/conformal-3dgs">저자 코드 링크</a></p>
+</article>
+</section>
+
+<section id="open-data-resources">
+<h2>04. Open Data &amp; Resources</h2>
+<article id="water-snow-ice">
+<h3>Copernicus HR-WSI — 10년 수계·적설·빙설 자료</h3>
+<p><strong>2016~2025년의 고해상도 수계·적설·빙설 제품 전체 아카이브를 CDSE에서 제공한다.</strong></p>
+<p>공개: 12월 9일(공식 발표) · 발표: Copernicus Land Monitoring Service · CDSE · Remote Sensing · resource</p>
+<p>고해상도 Water, Snow and Ice(HR-WSI) 제품의 2016~2025년 전체 기록이 Copernicus Data Space Ecosystem에서 접근 가능해졌다. 수계 지속 기간, 적설 비율, 물·빙설 분포와 같은 장기 공간 자료를 활용할 수 있다. 발표 페이지에는 폴란드 비스와강의 제품별 시각화가 수록되어 있다. 이번 소식은 과거 영상의 신규 촬영이 아니라 기존 장기 제품의 접근성 확대이다.</p>
+<p>장기 변화 분석에서 유용하지만 제품별 적용 범위, 공간 해상도, 결측, 분류 기준을 제품 문서에서 확인해야 한다. 유럽 대상 제품을 다른 지역에 그대로 적용 가능한 전 지구 자료로 간주해서는 안 된다.</p>
+<p>관련 분야: GIS &amp; GeoAI · Keywords: Copernicus, water, snow, ice, time series</p>
+<p>원문: <a href="https://dataspace.copernicus.eu/news/2026-12-9-product-update-water-snow-and-ice-portfolio">공식 공지·원본 지도</a></p>
+</article>
+<article id="geoai-playbook">
+<h3>Geospatial AI Playbook — EO 머신러닝 재현성 가이드</h3>
+<p><strong>참조 데이터 구축부터 공간 분할, 모델 배포 및 검증까지 연결한 공식 가이드이다.</strong></p>
+<p>공개: 12월 9일(공식 발표) · 발표: Copernicus Data Space Ecosystem · GIS &amp; GeoAI · resource</p>
+<p>새 가이드는 참조 자료와 특징량 준비, 공간적으로 독립적인 훈련·검증 자료 분할, 모델 학습, Python UDF 또는 실험적 ONNX 추론 배포, 처리 규모 확대에 이르는 단계별 지침을 통합한다. 원격탐사 모델의 성능 평가에서는 인접 영상 패치가 학습과 검증 집합에 동시에 포함되어 정확도가 과대평가되는 문제를 방지하는 것이 중요하다.</p>
+<p>특정 모델의 우수성을 발표하는 연구가 아니라 운영과 재현성을 위한 공개 교육 리소스이다. 실제 지원 기능과 계산 비용은 backend에 따라 달라지며, 데이터 또는 모델의 사용 조건은 개별 리소스에서 확인해야 한다.</p>
+<p>관련 분야: Remote Sensing · Keywords: GeoAI, openEO, spatial split, ONNX, validation</p>
+<p>원문: <a href="https://dataspace.copernicus.eu/news/2026-12-9-new-geospatial-ai-playbook-guide-across-machine-learning-workflow">공식 안내·가이드 및 워크플로 그림</a></p>
+</article>
+</section>
+
+<section id="research-perspectives">
+<h2>05. Research Perspectives</h2>
+<h3>사진측량과 센서 기하</h3>
+<p>이번 호의 반복 추론 연구는 영상망의 연결 구조가 복원 품질을 좌우한다는 점을 재확인한다. 학습 기반 모델은 기하 추정의 새로운 도구이지만 센서 모델, 지상 기준 및 검사점 기반 절대 정확도 평가의 필요성을 없애지는 않는다.</p>
+<h3>원격탐사와 GeoAI</h3>
+<p>관측각과 지형 보정은 시계열 분석의 전처리 단계에서 중요한 요소다. 방사적 변동과 실제 지표 변화의 구분, 공간적으로 독립된 검증, 처리 버전과 데이터 계보의 기록은 변화 탐지 결과의 신뢰성을 높이는 공통 요건이다.</p>
+<h3>토목공학과 공간 계측</h3>
+<p>점군·메시·Gaussian splat을 통합하는 제품이 증가하고 있다. 구조물 검측, 시설관리, 시공 자동화에서는 시각적 사실감, 기하 정확도, 의미론적 정확도를 구분해야 한다. 특히 생성형 보완 표면을 실제 관측 표면과 구별하고, 안전 및 법적 판단에 사용되는 결과는 독립적 계측으로 검증하는 것이 중요하다.</p>
+</section>
+
+<section id="editors-picks">
+<h2>06. Editor's Picks</h2>
+<h3>이번 호 추천 자료</h3>
+<p>LoopMap 공식 프로젝트는 방법 도식과 반복별 복원 비교를 함께 제공한다. MetroMesh 프로젝트는 희소 항공영상의 관측 한계와 생성형 보완의 차이를 살펴보기에 적합하다. Vega의 공식 영상은 산업계가 지향하는 도시 규모 공간 표현을 보여준다. 실무 소프트웨어 측면에서는 GDAL의 RPC 수정 내역을, 연구 방법론 측면에서는 Geospatial AI Playbook의 공간 분할 및 검증 지침을 확인할 가치가 있다.</p>
+</section>
+
+<section id="editorial-statistics-notes">
+<h2>07. Editorial Statistics &amp; Notes</h2>
+<h3>기사 구성</h3>
+<p>총 10건: 학술연구 4건(40%), 최신 기술 4건(40%), 데이터·공개 리소스 2건(20%). 특집 3건은 원래 유형으로 집계했으며 일반 섹션과 중복하지 않았다.</p>
+<h3>분야 분포 및 누적 통계</h3>
+<p>Photogrammetry 1; Remote Sensing 2; 3D Reconstruction 2; LiDAR &amp; Point Cloud Metrology 1; Surveying &amp; Geodesy 1; GIS &amp; GeoAI 2; Construction &amp; Infrastructure 0; Digital Twin &amp; Spatial Computing 1. Vol.001이 첫 정규 발행이므로 최근 4주 누적 통계는 현재 1개 호의 분포와 같다. 건설·인프라 분야는 보조 분야 및 일반 시사점에 포함되었으며 독립 주 분야 기사는 선정하지 않았다.</p>
+<h3>검증 및 편집 원칙</h3>
+<p>수집기간: 2026-12-06 18:00~2026-12-13 18:00 KST(실제 검색 마감은 발행 직전). arXiv의 제출일과 업체의 공식 발표일, 배포일을 구분했다. 시각대가 명시되지 않은 발표는 원문 날짜를 유지했다. 저자와 업체 수치는 독립 검증 성과가 아니다. Facebook은 robots 제한, X·Threads는 확인 가능한 원문이 제한적이었고 제공 샘플 중 직접 접근을 시도한 링크에서 오류가 발생했다. SNS 전체를 검토했다고 주장하지 않는다. 건설 학술지 후보 중 최초 공개일이 확정되지 않은 논문은 제외했다. 그림 및 영상은 이용권한이 개별 확인되지 않아 복제·삽입하지 않고 공식 원본 링크를 제공한다. 커버 이미지와 검증되지 않은 링크는 생략했다.</p>
+</section>
