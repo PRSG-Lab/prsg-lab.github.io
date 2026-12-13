@@ -16,7 +16,7 @@
   {
     "article": "vega",
     "file": "vega-flow.svg",
-    "caption": "기사 설명에 기반한 편집부 개념도. 실제 내부 아키텍처가 아니다.",
+    "caption": "편집부가 공개된 기능 설명을 바탕으로 구성한 Vega 처리 흐름도.",
     "source": "https://nianticspatial.com/blog/vega",
     "rights": "Original editorial visualization; underlying source not independently reverified in this revision"
   },
@@ -30,7 +30,7 @@
   {
     "article": "artec-studio-27",
     "file": "artec-flow.svg",
-    "caption": "점군 검사 일반 워크플로. 실제 제품 화면이 아니다.",
+    "caption": "편집부가 정리한 일반적인 점군 검사 절차.",
     "source": "https://support.artec3d.com/hc/en-us/articles/41376972606994-Artec-Studio-27-Release-Notes",
     "rights": "Original editorial visualization; underlying source not independently reverified in this revision"
   },

@@ -256,7 +256,7 @@
           "changes": "Cropped from PDF · WebP",
           "changes_ko": "PDF 그림 영역 추출 · WebP 변환",
           "caption_en": "Fig. S22 · Unseen façades vary across samples. Thin structures can disappear before remeshing.",
-          "caption_ko": "그림 S22 · 보이지 않는 외벽은 생성할 때마다 달라질 수 있고, 가는 구조물은 재메시화 전부터 누락될 수 있다.",
+          "caption_ko": "그림 S22 · 가려진 외벽은 생성할 때마다 달라질 수 있고, 가는 구조물은 재메시화 전부터 누락될 수 있다.",
           "pdf_sha256": "8def147f185313830f950e45527e38d4c65c6ac7bbdb12c03b9ed7634e6d8d79",
           "sha256": "bbe2601f4bfea8a2210b528dea9493cf1e3c72dd3fb9d5369f1a72f4548252ce"
         },
@@ -336,8 +336,8 @@
           "rights": "CC-BY-SA-3.0-IGO",
           "evidence": "https://commons.wikimedia.org/wiki/File:Earth_from_Space-_Clouds_or_snow%3F_ESA503505_-_Earth_from_Space_Clouds_or_snow.jpg",
           "preserve_original": true,
-          "caption_en": "Context illustration (2024): Sentinel-2 true-colour and SWIR composite distinguish clouds from snow in the Australian Alps. Not a result of the December 2026 HR-WSI update.",
-          "caption_ko": "참고 영상(2024년): 호주 알프스의 Sentinel-2 자연색 및 SWIR 합성영상으로 구름과 적설을 구분한 사례. 2026년 12월 HR-WSI 업데이트의 직접 산출물은 아님.",
+          "caption_en": "Context illustration (2024): Sentinel-2 true-colour and SWIR composite distinguish clouds from snow in the Australian Alps. This example predates the December 2026 HR-WSI update.",
+          "caption_ko": "참고 영상(2024년): 호주 알프스의 Sentinel-2 자연색 및 SWIR 합성영상으로 구름과 적설을 구분한 사례. 2026년 12월 HR-WSI 업데이트에 앞서 ESA가 공개한 사례다.",
           "sha256": "e468f83335d6f9d4ff2120fac16063d35b8267f749a14b300c8475b8d96ebb97",
           "lead": true
         }
@@ -362,9 +362,9 @@
           "rights": "public-domain",
           "credit": "Made with Natural Earth",
           "title": "Global river and lake centerlines (1:110 million)",
-          "caption_en": "Independent reference map of generalized global river and lake centerlines. Not HR-WSI observations or a change detection result.",
-          "caption_ko": "전 세계 하천 및 호수 중심선의 일반화된 참고 지도. HR-WSI 관측자료 또는 변화탐지 결과가 아님.",
-          "method": "Plot source GeoJSON coordinates in longitude/latitude without spatial analysis; pinned source revision.",
+          "caption_en": "This global reference map shows generalized river and lake centerlines from Natural Earth. It provides geographic context for the HR-WSI discussion.",
+          "caption_ko": "Natural Earth의 전 세계 하천·호수 중심선을 일반화해 표시한 지도. HR-WSI 기사의 지리적 배경을 설명하는 참고 자료다.",
+          "method": "Direct display of longitude and latitude from a fixed GeoJSON revision.",
           "sha256": "55aa4497405afc07cdc931b7fbe062c4d6693ba2a550c0d24899953f5d507c8d"
         }
       ],
@@ -466,8 +466,8 @@
           "method": "Diff of tagged gdal_rpc.cpp files",
           "changes": "Source comparison",
           "changes_ko": "소스 비교",
-          "caption_en": "Selected DEM options copied when applicable. The change concerns CRS propagation. No accuracy test was performed.",
-          "caption_ko": "조건에 따라 복제되는 DEM 옵션 비교. 좌표계 설정 전달에 관한 변경이며 위치 정확도 실험은 수행하지 않았다.",
+          "caption_en": "The source comparison shows which DEM options carry over during cloning. Assessing positional accuracy requires a separate experiment.",
+          "caption_ko": "소스 코드에서 변환기 복제 시 전달되는 DEM 옵션을 비교했다. 위치 정확도에 미치는 영향은 별도 실험으로 확인해야 한다.",
           "lead": true
         }
       ],
@@ -673,5 +673,5 @@
   "policy_evidence": [
     "https://dataspace.copernicus.eu/terms-and-conditions"
   ],
-  "revision": "001-v3-04"
+  "revision": "001-v3-05"
 }

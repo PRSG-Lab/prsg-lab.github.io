@@ -80,7 +80,7 @@ def main(path):
             content=re.sub(re.escape(start)+r'.*?'+re.escape(end),'',content,flags=re.S)
             figures=[]
             for s,rel,digest in blocks.get(aid,[]):
-                e=html.escape; label='PRSG visualization of public data; not original paper figure' if lang=='en' else 'PRSG 공개 데이터 시각화; 원 논문 Figure 아님'
+                e=html.escape; label='PRSG visualization based on public data' if lang=='en' else 'PRSG가 공개 데이터로 제작한 시각자료'
                 figures.append(f'<figure class="nl-figure" data-reviewed="data"><img loading="lazy" src="/{rel}" alt="{e(s["caption_"+lang])}"><figcaption>{label}. {e(s["caption_"+lang])} · {e(s["method"])} · {e(s["credit"])} · <a href="{e(s["evidence"])}">{e(s["rights"])}</a> · <a href="{e(s["source"])}">Data source</a> · SHA256: {digest}</figcaption></figure>')
             if figures:
                 if not a.get('inline') and not a.get('approved_media'):
