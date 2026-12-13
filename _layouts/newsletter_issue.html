@@ -5,8 +5,9 @@ layout: default
 <section class="page wrap nl">
 <p><a href="{% if page.lang == 'ko' %}{{ '/ko/newsletter/' | relative_url }}{% else %}{{ '/newsletter/' | relative_url }}{% endif %}">Newsletter / Archive</a></p>
 <header><p>Vol. {{ page.volume | escape }} · {{ page.issue_date | date: "%Y.%m.%d" }}</p><h1 class="page-title">{{ page.title | escape }}</h1><p>{{ page.summary | escape }}</p>{% if page.cover %}<img class="nl-cover" src="{{ page.cover | relative_url }}" alt="{{ page.cover_alt | default: page.title | escape }}">{% endif %}</header>
-<div class="nl-reading"><aside class="nl-toc"><details open><summary>목차 / Contents</summary><ol>{% for s in page.sections %}<li><a href="#{{ s.id | escape }}">{{ s.title | escape }}</a></li>{% endfor %}</ol></details></aside><div class="nl-body">{{ content }}</div></div>
+<div class="nl-reading"><nav class="nl-toc" aria-label="{% if page.lang == 'ko' %}기사 목차{% else %}Table of contents{% endif %}"><details open><summary>{% if page.lang == 'ko' %}목차{% else %}Contents{% endif %}</summary><ol>{% for s in page.sections %}<li><a href="#{{ s.id | escape }}">{{ s.title | escape }}</a></li>{% endfor %}</ol></details></nav><div class="nl-body">{{ content }}</div></div>
 {% assign issues = site.pages | where: "newsletter_issue", true | where: "lang", page.lang | sort: "issue_date" %}
 <nav class="nl-pager" aria-label="Issue navigation">{% for issue in issues %}{% if issue.url == page.url %}{% unless forloop.first %}{% assign prev = forloop.index0 | minus: 1 %}<a href="{{ issues[prev].url | relative_url }}">Previous issue</a>{% endunless %}<a href="{% if page.lang == 'ko' %}{{ '/ko/newsletter/' | relative_url }}{% else %}{{ '/newsletter/' | relative_url }}{% endif %}">All issues</a>{% unless forloop.last %}{% assign nxt = forloop.index0 | plus: 1 %}<a href="{{ issues[nxt].url | relative_url }}">Next issue</a>{% endunless %}{% endif %}{% endfor %}</nav>
 </section>
 <script defer src="{{ '/assets/js/newsletter-gallery.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/newsletter-toc.js' | relative_url }}"></script>

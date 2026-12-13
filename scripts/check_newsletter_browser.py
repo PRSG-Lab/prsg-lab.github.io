@@ -27,6 +27,18 @@ with sync_playwright() as pw:
                     time.sleep(6)
                 actual=page.locator('.nl-body article[id]').evaluate_all('''nodes=>Object.fromEntries(nodes.map(a=>[a.id,[...a.querySelectorAll("img,iframe,video")].map(x=>x.getAttribute("src"))]))''')
                 assert set(actual)=={a['id'] for a in manifest['articles']}
+                page.locator('.nl-toc-all').click()
+                nav_ids=page.locator('.nl-toc ul a:not(.nl-toc-jump)').evaluate_all("links=>links.map(a=>a.hash.slice(1))")
+                assert list(actual)==[key for key in nav_ids if key in actual],(url,nav_ids)
+                assert page.locator('.nl-toc ol details:not([open])').count()==0
+                page.locator('.nl-toc-all').click()
+                assert page.locator('.nl-toc ol details[open]').count()==0
+                chapter=page.locator('.nl-toc ol summary').first
+                chapter.click()
+                entry=page.locator('.nl-toc ul a').first
+                entry.click()
+                page.locator('.nl-toc a[aria-current]').wait_for(timeout=4000)
+                assert page.url.endswith(entry.get_attribute('href'))
                 for article in manifest['articles']:
                     aid=article['id']; assets=actual[aid]
                     expected=article.get('approved_media',[])+article.get('approved_data',[])
