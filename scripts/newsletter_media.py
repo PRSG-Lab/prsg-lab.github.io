@@ -83,6 +83,17 @@ def main():
                     approved.setdefault(aid,[]).append(dict(item,embed=v3.embed(item)))
                 elif 'file' in item:
                     approved.setdefault(aid,[]).append(dict(item,local=v3.approved_local(ROOT,v,item)))
+                elif item['kind']=='mp4':
+                    if item['rights']=='official-embed' or not item.get('sha256'):
+                        raise ValueError('MP4 redistribution approval and checksum required')
+                    raw=v3.cached(ROOT,v,item,fetch,40_000_000)
+                    if raw[4:8]!=b'ftyp' or b'moov' not in raw: raise ValueError('Invalid MP4')
+                    rel=f'assets/newsletter/vol-{v}/video-{item["sha256"][:16]}.mp4'
+                    if args.apply:
+                        target=ROOT/rel
+                        target.parent.mkdir(parents=True,exist_ok=True)
+                        target.write_bytes(raw)
+                    approved.setdefault(aid,[]).append(dict(item,local='/'+rel))
                 elif item['kind']=='image':
                     if item['rights']=='official-embed': raise ValueError('Image download not authorized')
                     raw=v3.cached(ROOT,v,item,fetch,20_000_000)
@@ -129,7 +140,15 @@ def main():
                 else: visual=f'<iframe class="nl-video" src="{item["embed"]}" title="{caption}" loading="lazy" allowfullscreen></iframe>'
                 note=e(item.get('changes_'+lang,item.get('changes','Original file' if item.get('preserve_original') or '-ND-' in rights else 'Display copy')))
                 figures.append(f'<figure class="nl-figure" data-reviewed="{e(item["kind"])}">{visual}<figcaption>{caption} · {credit} · {note} · <a href="{evidence}">{rights}</a> · <a href="{source}">Source</a></figcaption></figure>')
-            content=v3.place(content,aid,items,figures)
+            inline=a.get('lead_inline')
+            if inline and inline not in a.get('inline',[]): raise ValueError('Undeclared lead '+aid)
+            if not inline and not any(i.get('lead') for i in items):
+                if items and '<h3' in content:
+                    items=[dict(i) for i in items]
+                    items[0].pop('after_p',None)
+                    items[0]['lead']=True
+                elif a.get('inline'): inline=a['inline'][0]
+            content=v3.place(content,aid,items,figures,inline)
         outputs.append((path,content))
     for path,content in outputs: path.write_text(content)
 if __name__=='__main__': main()

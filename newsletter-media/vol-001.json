@@ -13,7 +13,6 @@
           "kind": "chart",
           "file": "loop-views.webp",
           "sha256": "7cb678c3234152da40928ec0e7b03f49c9d1deb56405715eb6ba2099a34b6a96",
-          "after_p": 7,
           "credit": "LoopMap · Table 10",
           "source": "https://arxiv.org/pdf/2612.10865v1",
           "url": "https://arxiv.org/pdf/2612.10865v1",
@@ -44,7 +43,8 @@
           "changes": "PRSG plot",
           "changes_ko": "PRSG 재시각화",
           "caption_en": "The largest gain appears at 73–128 views on TDX.",
-          "caption_ko": "TDX에서 73~128개 시점을 사용한 구간의 개선 폭이 가장 크다."
+          "caption_ko": "TDX에서 73~128개 시점을 사용한 구간의 개선 폭이 가장 크다.",
+          "lead": true
         }
       ],
       "review_status": "reviewed",
@@ -83,7 +83,8 @@
       "inline": [
         "/assets/newsletter/vol-001/vega-flow.svg",
         "https://www.youtube-nocookie.com/embed/HvVPLXxZYrw"
-      ]
+      ],
+      "lead_inline": "https://www.youtube-nocookie.com/embed/HvVPLXxZYrw"
     },
     {
       "id": "metromesh",
@@ -92,6 +93,30 @@
         "https://arxiv.org/abs/2612.13005v1"
       ],
       "approved_media": [
+        {
+          "kind": "figure",
+          "url": "https://arxiv.org/pdf/2612.13005v1",
+          "file": "metro-s21.webp",
+          "page": 44,
+          "rect": [
+            55,
+            70,
+            557,
+            397
+          ],
+          "figure": "S21",
+          "credit": "Minkyung Kwon et al. · MetroMesh (2026)",
+          "rights": "CC-BY-4.0",
+          "source": "https://arxiv.org/abs/2612.13005v1",
+          "evidence": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Cropped from PDF · WebP",
+          "changes_ko": "PDF 그림 영역 추출 · WebP 변환",
+          "caption_en": "Fig. S21 · A city mesh reconstructed from BEXCO aerial images. The authors simulate moving light sources at night and compare shadows at 08:00, 12:30 and 17:00.",
+          "caption_ko": "그림 S21 · 벡스코 일대의 항공영상으로 생성한 도시 메시. 위는 이동하는 야간 조명을, 아래는 오전 8시·낮 12시 30분·오후 5시의 그림자를 시뮬레이션한 결과다.",
+          "pdf_sha256": "8def147f185313830f950e45527e38d4c65c6ac7bbdb12c03b9ed7634e6d8d79",
+          "sha256": "f5cc634bcdbce14fa27710a47cfcbb2f786f29c5199409b02183b5248230602a",
+          "lead": true
+        },
         {
           "kind": "figure",
           "url": "https://arxiv.org/pdf/2612.13005v1",
@@ -223,7 +248,8 @@
       "search_title": "Artec Studio 27 — Integrating point cloud inspection and Gaussian splats",
       "inline": [
         "/assets/newsletter/vol-001/artec-flow.svg"
-      ]
+      ],
+      "lead_inline": "/assets/newsletter/vol-001/artec-flow.svg"
     },
     {
       "id": "water-snow-ice",
@@ -242,7 +268,7 @@
           "caption_en": "Context illustration (2024): Sentinel-2 true-colour and SWIR composite distinguish clouds from snow in the Australian Alps. Not a result of the December 2026 HR-WSI update.",
           "caption_ko": "참고 영상(2024년): 호주 알프스의 Sentinel-2 자연색 및 SWIR 합성영상으로 구름과 적설을 구분한 사례. 2026년 12월 HR-WSI 업데이트의 직접 산출물은 아님.",
           "sha256": "e468f83335d6f9d4ff2120fac16063d35b8267f749a14b300c8475b8d96ebb97",
-          "after_p": 3
+          "lead": true
         }
       ],
       "review_status": "approved-context-image",
@@ -292,7 +318,8 @@
       "search_title": "Geospatial AI Playbook — A reproducibility guide for EO machine learning",
       "inline": [
         "/assets/newsletter/vol-001/geoai-flow.svg"
-      ]
+      ],
+      "lead_inline": "/assets/newsletter/vol-001/geoai-flow.svg"
     },
     {
       "id": "openeo",
@@ -304,7 +331,6 @@
           "kind": "chart",
           "file": "angles.webp",
           "sha256": "97e6957809ed1adaf2d7eecdc1918a915809499b742a70f4676dd5c4a767842a",
-          "after_p": 3,
           "credit": "Contains modified Copernicus Sentinel data (2020)",
           "source": "https://sentinel-s2-l2a.s3.amazonaws.com/tiles/32/T/QM/2020/6/12/0/metadata.xml",
           "url": "https://sentinel-s2-l2a.s3.amazonaws.com/tiles/32/T/QM/2020/6/12/0/metadata.xml",
@@ -333,7 +359,8 @@
           "changes": "PRSG plot",
           "changes_ko": "PRSG 재시각화",
           "caption_en": "Tile 32TQM, 12 June 2020. Selected L2A metadata means, independent of the openEO update.",
-          "caption_ko": "2020년 6월 12일 32TQM 타일 L2A 메타데이터의 밴드별 평균값. openEO 업데이트와 별개의 사례다."
+          "caption_ko": "2020년 6월 12일 32TQM 타일 L2A 메타데이터의 밴드별 평균값. openEO 업데이트와 별개의 사례다.",
+          "lead": true
         }
       ],
       "review_status": "reviewed",
@@ -365,12 +392,12 @@
           "evidence": "https://github.com/OSGeo/gdal/blob/v3.13.3/alg/gdal_rpc.cpp#L516-L530",
           "rights": "PRSG-chart",
           "credit": "OSGeo · GDAL",
-          "after_p": 3,
           "method": "Diff of tagged gdal_rpc.cpp files",
           "changes": "Source comparison",
           "changes_ko": "소스 비교",
           "caption_en": "Selected DEM options copied when applicable. The change concerns CRS propagation. No accuracy test was performed.",
-          "caption_ko": "조건에 따라 복제되는 DEM 옵션 비교. 좌표계 설정 전달에 관한 변경이며 위치 정확도 실험은 수행하지 않았다."
+          "caption_ko": "조건에 따라 복제되는 DEM 옵션 비교. 좌표계 설정 전달에 관한 변경이며 위치 정확도 실험은 수행하지 않았다.",
+          "lead": true
         }
       ],
       "review_status": "reviewed",
@@ -397,7 +424,6 @@
           "kind": "chart",
           "file": "duo-object.webp",
           "sha256": "faf4b428bd6dfa92bb0055a8c82fe599906eb20a0b1fb66d4441690084babd9a",
-          "after_p": 3,
           "credit": "Spagnoli et al. · Table 3",
           "source": "https://arxiv.org/pdf/2612.14840v1",
           "url": "https://arxiv.org/pdf/2612.14840v1",
@@ -427,7 +453,8 @@
           "changes": "PRSG plot",
           "changes_ko": "PRSG 재시각화",
           "caption_en": "Object depth error across three starts. Bars show means with ±1 SD. View counts vary.",
-          "caption_ko": "세 시작점에서의 객체 깊이 오차. 평균과 표준편차(±1)를 표시했다. 조건별 시점 수는 다르다."
+          "caption_ko": "세 시작점에서의 객체 깊이 오차. 평균과 표준편차(±1)를 표시했다. 조건별 시점 수는 다르다.",
+          "lead": true
         },
         {
           "kind": "chart",
@@ -491,7 +518,6 @@
           "kind": "chart",
           "file": "calibration.webp",
           "sha256": "c12e6fd2940db9c5769809e1f80ee3e8ecf77d0194b528b4863b7790a023c45a",
-          "after_p": 3,
           "credit": "Ocal et al. · Table 2",
           "source": "https://arxiv.org/pdf/2612.15426v1",
           "url": "https://arxiv.org/pdf/2612.15426v1",
@@ -516,7 +542,8 @@
           "changes": "PRSG plot",
           "changes_ko": "PRSG 재시각화",
           "caption_en": "Across 19 scenes on an RTX A6000, one baseline render took 8.9 ms on average.",
-          "caption_ko": "RTX A6000에서 19개 장면의 기준 렌더링 시간은 시점당 평균 8.9 ms였다."
+          "caption_ko": "RTX A6000에서 19개 장면의 기준 렌더링 시간은 시점당 평균 8.9 ms였다.",
+          "lead": true
         },
         {
           "kind": "chart",
@@ -575,5 +602,5 @@
   "policy_evidence": [
     "https://dataspace.copernicus.eu/terms-and-conditions"
   ],
-  "revision": "001-v3-02"
+  "revision": "001-v3-03"
 }

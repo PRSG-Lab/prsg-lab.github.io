@@ -29,3 +29,17 @@ class Tests(unittest.TestCase):
     def test_geo(self):
         self.assertRaises(ValueError,render,b'{"features":[{"geometry":{"type":"Point","coordinates":[1,91]}}]}',dict(kind='geojson'),None)
         self.assertRaises(ValueError,render,b'x,y\nnan,1',dict(kind='line',x='x',y='y'),None)
+    def test_lead(self):
+        src='<article id="a"><h3>Heading</h3><p>Body</p></article>'
+        run=lambda s:place(s,'a',[{'lead':True},{'after_p':1}],['<figure>First</figure>','Second'])
+        result=run(src)
+        self.assertEqual(result,run(result))
+        self.assertLess(result.index('First'),result.index('Body'))
+        self.assertLess(result.index('Body'),result.index('Second'))
+        self.assertRaises(ValueError,place,src,'a',[{'lead':True}]*2,['a','b'])
+    def test_inline(self):
+        src='<article id="a"><h3>Heading</h3><p>Body</p><figure><iframe src="clip"></iframe></figure></article>'
+        result=place(src,'a',[],[],'clip')
+        self.assertIn('</h3><figure>',result)
+        self.assertEqual(result.count('clip'),1)
+        self.assertEqual(result,place(result,'a',[],[],'clip'))

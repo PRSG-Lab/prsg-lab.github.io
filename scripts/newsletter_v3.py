@@ -27,13 +27,28 @@ def embed(item):
         raise ValueError('Invalid player')
     return base+item['url']
 
-def place(content,aid,items,figures):
+def place(content,aid,items,figures,inline=None):
+    """Promote one reviewed item without copying it into the article twice."""
+    if sum(bool(x.get('lead')) for x in items)+bool(inline)>1:
+        raise ValueError('Multiple leads '+aid)
     def insert(match):
         body=match[1]
         body=re.sub(r'<!-- slot-media:[^>]*-->.*?<!-- /slot-media -->','',body,flags=re.S)
+        lead=None
+        if inline:
+            matches=[m for m in re.finditer(r'<figure\b[^>]*>.*?</figure>',body,re.S)
+                     if 'src="'+inline+'"' in m[0]]
+            if len(matches)!=1: raise ValueError('Invalid inline lead '+aid)
+            m=matches[0]
+            lead=m[0]
+            body=body[:m.start()]+body[m.end():]
         ends=[m.end() for m in re.finditer(r'</p>',body)]
         groups={}
         for item,fig in zip(items,figures,strict=True):
+            if item.get('lead'):
+                if 'after_p' in item: raise ValueError('Lead cannot specify after_p')
+                lead=fig
+                continue
             n=item.get('after_p')
             if n is None: continue
             if type(n)!=int or not 1<=n<=len(ends): raise ValueError('Invalid paragraph '+aid)
@@ -41,7 +56,12 @@ def place(content,aid,items,figures):
         for n in sorted(groups,reverse=True):
             at=ends[n-1]
             body=body[:at]+f'<!-- slot-media:{n} -->'+''.join(groups[n])+'<!-- /slot-media -->'+body[at:]
-        rest=''.join(fig for item,fig in zip(items,figures) if 'after_p' not in item)
+        if lead:
+            h=re.search(r'</h3>',body)
+            if not h: raise ValueError('Missing article heading '+aid)
+            if not inline: lead='<!-- slot-media:lead -->'+lead+'<!-- /slot-media -->'
+            body=body[:h.end()]+lead+body[h.end():]
+        rest=''.join(fig for item,fig in zip(items,figures) if 'after_p' not in item and not item.get('lead'))
         if rest: body+=f'<!-- original-media:{aid} -->'+rest+f'<!-- /original-media:{aid} -->'
         return body+'</article>'
     result,n=re.subn(r'(<article id="'+re.escape(aid)+r'">.*?)</article>',insert,content,flags=re.S)

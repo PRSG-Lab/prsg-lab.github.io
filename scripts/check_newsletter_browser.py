@@ -37,6 +37,14 @@ with sync_playwright() as pw:
                     for spec in article.get('approved_media',[]):
                         if 'file' in spec: assert any(s.endswith('/'+spec['file']) for s in assets)
                         if spec['kind'] in ('vimeo','youtube'): assert any(s.endswith('/'+spec['url']) for s in assets)
+                    if assets:
+                        hero=page.locator('#'+aid+' > h3:first-child + figure')
+                        assert hero.count()==1,(aid,'Missing lead')
+                        source=hero.locator('img,video,iframe').first.get_attribute('src')
+                        assert source==assets[0],(aid,'Unexpected first media')
+                        if article.get('lead_inline'): assert source==article['lead_inline']
+                        for spec in article.get('approved_media',[]):
+                            if spec.get('lead') and spec.get('file'): assert source.endswith('/'+spec['file'])
                     if not assets: print('::warning::No visual',aid)
                 assert seen.setdefault(volume,actual)==actual,(url,'media mismatch')
                 print('Media',url,{k:len(v) for k,v in actual.items()})

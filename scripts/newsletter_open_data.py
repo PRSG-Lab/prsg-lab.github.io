@@ -83,6 +83,12 @@ def main(path):
                 e=html.escape; label='PRSG visualization of public data; not original paper figure' if lang=='en' else 'PRSG 공개 데이터 시각화; 원 논문 Figure 아님'
                 figures.append(f'<figure class="nl-figure" data-reviewed="data"><img loading="lazy" src="/{rel}" alt="{e(s["caption_"+lang])}"><figcaption>{label}. {e(s["caption_"+lang])} · {e(s["method"])} · {e(s["credit"])} · <a href="{e(s["evidence"])}">{e(s["rights"])}</a> · <a href="{e(s["source"])}">Data source</a> · SHA256: {digest}</figcaption></figure>')
             if figures:
+                if not a.get('inline') and not a.get('approved_media'):
+                    header=r'(<article id="'+re.escape(aid)+r'">(?:(?!</article>).)*?</h3>)'
+                    first=figures.pop(0)
+                    content,n=re.subn(header,lambda x:x[1]+start+first+end,content,count=1,flags=re.S)
+                    if not n: raise ValueError('Missing title '+aid)
+                    if not figures: continue
                 pattern=r'(<article id="'+re.escape(aid)+r'">.*?)(</article>)'
                 content,n=re.subn(pattern,lambda m:m[1]+start+'\n'+'\n'.join(figures)+'\n'+end+m[2],content,count=1,flags=re.S)
                 if n!=1: raise ValueError('Missing article '+aid)
