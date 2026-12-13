@@ -40,3 +40,22 @@
     }
   }
 })();
+document.querySelectorAll('.nl-stream video,.nl-stream img').forEach(media=>{
+  const box=media.closest('figure');
+  const ko=location.pathname.startsWith('/ko/');
+  function unavailable(){
+    if(box.querySelector('[role="status"]'))return;
+    const note=document.createElement('p');
+    note.setAttribute('role','status');
+    note.textContent=ko?'자료를 불러올 수 없습니다. 아래 원본 프로젝트에서 확인해 주세요.':'Media unavailable. See the project page below.';
+    box.insertBefore(note,box.querySelector('figcaption'));
+  }
+  media.addEventListener('error',unavailable);
+  if(media.error || (media.tagName==='IMG' && media.complete && !media.naturalWidth))unavailable();
+  if(media.tagName==='VIDEO'){
+    media.addEventListener('playing',()=>{
+      box.querySelector('[role="status"]')?.remove();
+      document.querySelectorAll('.nl-stream video').forEach(other=>{if(other!==media)other.pause()});
+    });
+  }
+});

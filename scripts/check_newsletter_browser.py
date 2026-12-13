@@ -35,6 +35,9 @@ with sync_playwright() as pw:
                     if 'inline' in article:
                         assert all(s in assets for s in article['inline']) and len(assets)==len(expected)+len(article['inline']),(aid,assets)
                     for spec in article.get('approved_media',[]):
+                        if spec['kind'].startswith('external_'):
+                            assert spec['url'] in assets
+                            if spec.get('lead'): assert assets[0]==spec['url']
                         if 'file' in spec: assert any(s.endswith('/'+spec['file']) for s in assets)
                         if spec['kind'] in ('vimeo','youtube'): assert any(s.endswith('/'+spec['url']) for s in assets)
                     if assets:
@@ -58,7 +61,23 @@ with sync_playwright() as pw:
                     except Exception:
                         print('::warning::Check external player manually',src)
                 for video in page.locator('.nl-body video').all():
-                    video.evaluate('v=>new Promise((ok,fail)=>{if(v.readyState)return ok();v.onloadedmetadata=ok;v.onerror=fail;v.load();setTimeout(fail,12000)})')
+                    if video.get_attribute('src').startswith('https://'):
+                        assert video.get_attribute('controls') is not None and video.get_attribute('playsinline') is not None
+                        try:
+                            video.evaluate('''async v=>{
+                                const poster=new Image(); poster.src=v.poster; await poster.decode();
+                                v.muted=true;
+                                await new Promise((ok,fail)=>{
+                                    const timer=setTimeout(()=>fail(Error('Playback timeout')),18000);
+                                    v.ontimeupdate=()=>{if(v.currentTime>0.05){clearTimeout(timer);v.pause();ok()}};
+                                    v.play().catch(fail);
+                                });
+                            }''')
+                            print('Playback PASS',video.get_attribute('src'))
+                        except Exception as e:
+                            print('::warning::Remote playback check failed',video.get_attribute('src'),str(e)[:160])
+                    else:
+                        video.evaluate('v=>new Promise((ok,fail)=>{if(v.readyState)return ok();v.onloadedmetadata=ok;v.onerror=fail;v.load();setTimeout(fail,12000)})')
 
                 assert response and response.ok,url
                 assert page.locator('.nl-body article[id]').count()>0
@@ -66,7 +85,7 @@ with sync_playwright() as pw:
                 assert page.locator('.nl-cover').count()==0
                 for img in page.locator('.nl-body img').all():
                     img.scroll_into_view_if_needed()
-                    img.evaluate("(el) => el.decode()")
+                    img.evaluate("(el) => {el.loading='eager';return el.decode()}")
                     assert img.evaluate("(el) => el.naturalWidth > 0")
                 first=page.locator('.nl-body figure img').first
                 if first.count():

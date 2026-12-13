@@ -21,7 +21,7 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>공개: 12월 7일 제출(UTC), 7일 KST · 발표: Meta Reality Labs · Carnegie Mellon University, Linfei Pan 외 · Photogrammetry · research</p>
 <p>전통적인 사진측량의 Structure-from-Motion(SfM)은 특징점 관측, 카메라 자세 추정, 삼각측량, 번들조정 등을 통해 영상 집합의 기하를 복원한다. 최근의 feed-forward 모델은 이러한 절차를 하나의 신경망으로 대체하거나 단축하는 방향으로 발전했다. 그러나 입력 영상 수가 많아지고 서로 겹치는 영상들의 연결 관계가 복잡해지면, 한 번의 추론으로 모든 카메라 사이의 일관성을 유지하기 어려워진다. LoopMap은 이 문제를 단순히 더 큰 모델이나 더 많은 학습 데이터의 문제로 보지 않고, 추론 단계에서 정보가 전달되는 깊이의 문제로 다룬다.</p>
 <p>핵심은 영상 간 중첩 관계를 표현한 view graph이다. 직접 중첩되지 않는 두 영상의 상대적 기하 관계는 중간 영상들을 거쳐 연결될 수 있다. 저자들은 통제된 실험에서 Transformer의 정보 전달이 국소적으로 이루어지며 필요한 깊이가 그래프 반경에 따라 증가한다고 분석했다. 예컨대 긴 복도나 도로를 따라 순차 촬영한 경우, 처음과 마지막 영상은 공통 특징을 갖지 않을 가능성이 크다. 개별 영상에서 유용한 대응점이 충분하더라도 전체 영상망이 일관된 좌표계로 정리된다는 보장은 없다.</p>
-<div class="nl-demos"><a href="https://facebookresearch.github.io/loopmap/#video">연구 소개 영상 ↗</a><a href="https://facebookresearch.github.io/loopmap/#reconstructions">복원 결과 살펴보기 ↗</a></div>
+<div class="nl-demos"><a href="https://facebookresearch.github.io/loopmap/#reconstructions">복원 결과 살펴보기 ↗</a></div>
 <figure class="nl-figure"><a href="/assets/newsletter/vol-001/loopmap-ate.svg"><img loading="lazy" src="/assets/newsletter/vol-001/loopmap-ate.svg" alt="KITTI 00 ATE 비교. 기존 기사에 인용된 저자 보고 수치로 편집부 재작성."></a><figcaption>KITTI 00 ATE 비교. 기존 기사에 인용된 저자 보고 수치로 편집부 재작성. <a href="https://facebookresearch.github.io/loopmap/">출처</a></figcaption></figure>
 <p>LoopMap은 VGGT-Ω의 가중치를 공유하면서 같은 backbone을 여러 차례 통과하도록 구성한다. DINOv3 기반 영상 특징은 먼저 계산한 뒤 매 반복 단계에 다시 공급하며, 이전 단계의 잠재 표현과 결합하여 갱신한다. 이 영상 특징은 반복 추론이 입력 영상의 관측 증거와 분리되는 것을 억제하는 역할을 한다. 무작위 반복 깊이를 사용한 후학습과 잠재 토큰의 변화량을 이용한 종료 조건은 장면 난이도에 따라 계산량을 조절할 수 있게 한다. 이는 고정 반복 횟수 또는 고정 깊이의 네트워크와 구별되는 요소이다.</p>
 <p>저자들은 23개 데이터셋의 평균 카메라 및 기하 정확도에서 비교 모델보다 우수한 결과를 보고했다. 공식 프로젝트의 KITTI 00 사례에서는 1,024개 입력 영상에 대해 4회 반복한 모델의 ATE(Absolute Trajectory Error)가 2.65 m였으며, 단일 통과 VGGT-Ω의 결과는 176.52 m였다. 동일 사례의 자세 AUC@5°도 0.3에서 59.0으로 개선되었다. 다만 이 수치는 해당 데이터와 평가 조건에서의 결과이며, 다른 영상망에서 동일한 개선율을 기대할 근거는 아니다. 공식 페이지에서는 반복 횟수별 복원 결과를 직접 비교할 수 있다.</p>
@@ -31,7 +31,7 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>종합하면 LoopMap은 학습 기반 복원의 장점과 전통적 반복 추정의 장점을 연결하려는 시도이다. 공개된 모델과 코드는 재현성 측면에서 유용하지만, 현장 적용에서는 GPU 메모리, 반복 횟수에 따른 지연, 실제 좌표계와의 정합, 독립 검사점에 의한 절대 정확도 평가가 필요하다. 이번 발표는 사전논문이며 독립적인 측량 성능 인증을 의미하지 않는다.</p>
 <p>관련 분야: 3D Reconstruction · Keywords: SfM, VGGT, Transformer, camera pose, iterative refinement</p>
 <p>원문: <a href="https://arxiv.org/abs/2612.10865">논문</a> · <a href="https://facebookresearch.github.io/loopmap/">원본 도식·7분 33초 설명 영상·대화형 복원 비교 및 코드/가중치 링크</a></p>
-<aside class="nl-original-links"><h4>원본 시각자료 — 출처 링크</h4><ul><li><a href="https://facebookresearch.github.io/loopmap/assets/loopmap_pipeline.png?v=r912">원본 방법론 도식</a></li><li><a href="https://facebookresearch.github.io/loopmap/assets/teaser_kitti.mp4?v=r912">KITTI 복원 영상</a></li><li><a href="https://facebookresearch.github.io/loopmap/assets/loopmap_explainer.mp4?v=r912">공식 설명 영상</a></li></ul><p>공식 프로젝트에서 탐색한 자료로 재사용 허가 및 개별 재생 여부는 미확인 상태입니다.</p></aside>
+
 </article>
 <article id="vega">
 <h3>Niantic Vega — 도시 규모의 metric 3D와 시각 위치결정</h3>
@@ -57,7 +57,7 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>항공사진 기반 도시 모델링에서는 지붕과 도로처럼 상공에서 관측하기 쉬운 표면과, 고층 건물에 가려진 저층 입면이나 골목처럼 관측하기 어려운 표면이 공존한다. 고전적인 다중영상 정합은 적절한 교차각과 공통 관측점이 있어야 신뢰할 수 있는 3차원 위치를 추정할 수 있다. 관측되지 않은 영역에서는 추가 촬영이 없으면 복원이 불가능하거나 불안정해진다. MetroMesh는 도시의 반복적인 구조와 형상에 대한 학습된 사전지식을 활용해 이러한 공백을 보완하는 연구이다.</p>
 <figure class="nl-figure"><a href="/assets/newsletter/vol-001/metromesh-flow.svg"><img loading="lazy" src="/assets/newsletter/vol-001/metromesh-flow.svg" alt="관측 기하와 생성형 보완의 관계를 나타낸 편집부 개념도."></a><figcaption>관측 기하와 생성형 보완의 관계를 나타낸 편집부 개념도. <a href="https://metro-mesh.github.io/">출처</a></figcaption></figure>
 <p>연구진은 도시를 일정한 실제 크기의 중첩된 공간 단위로 나눈다. 각 단위에서 영상 관측을 통해 얻은 점군과 영상 특징을 결합하여 voxel 점유 상태를 추정하고, 점유된 공간 내부에서 텍스처를 갖는 메시를 생성한다. 생성된 여러 단위의 결과는 하나의 도시 모델로 결합된다. 대규모 공간을 작은 단위로 처리하는 접근은 전체 도시를 단일 장면으로 최적화하는 경우와 비교해 계산 자원을 관리하기에 유리할 수 있다.</p>
-<div class="nl-demos"><a href="https://metro-mesh.github.io/#flythroughs">도시 비행 영상 ↗</a><a href="https://metro-mesh.github.io/#comparison">방법별 비교 ↗</a></div>
+<div class="nl-demos"><a href="https://metro-mesh.github.io/#comparison">방법별 비교 ↗</a></div>
 <p>핵심 기법은 Masked Voxel Completion이다. 학습 단계에서 일부 voxel 토큰을 가리고 남은 정보를 통해 그 상태를 추정하도록 훈련한다. 이 방식은 건물 뒤쪽이나 좁은 도로와 같이 입력 영상에서 보이지 않는 영역의 구조를 학습된 분포에 따라 보완하려는 것이다. 또한 geometry-anchored shortcut은 관측된 기하 정보를 생성 단계에 전달하여, 신경망이 이미지에서 실제로 확인할 수 있는 형상과 지나치게 동떨어진 결과를 생성하지 않도록 유도한다. 다만 이는 관측된 표면과 생성된 표면의 정확도가 동일하다는 뜻은 아니다.</p>
 <p>저자들은 학습에 사용되지 않은 세 도시의 매우 희소한 입력 조건에서 도시별 최선의 비교 모델 대비 Chamfer distance를 26~66% 감소시켰다고 보고했다. 경량화한 변형 모델은 2D Gaussian Splatting 대비 1.2~2.0배 빠른 처리를 보였다. 공식 프로젝트 페이지에는 부산 BEXCO를 비롯한 실제 도시 사례의 메시, 원본 영상, 참조 메시 및 비교 모델의 결과가 제시되어 있다. 이 수치는 저자의 데이터와 비교 조건에 한정된 결과이다.</p>
 <p>측량 및 지형공간정보 관점에서 중요한 한계는 측정과 추정의 경계이다. 관측 영상이 충분한 영역은 영상망과 센서 기하에 의해 형상이 제약되지만, 관측되지 않은 영역의 생성 결과는 학습된 형상 분포의 영향을 강하게 받는다. 외관이 자연스러운 창문이나 입면이 실제 존재한다고 단정할 수 없으며, 같은 건물 유형이라도 개별 구조적 특성이 다를 수 있다. 특히 건물 경계 및 면적 산정, 변위 관측, 시설물 간격 평가에서는 이러한 생성 정보의 출처가 명확하게 표시되어야 한다.</p>
@@ -65,7 +65,7 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>공식 페이지의 비행 시점 영상은 도시 규모 모델의 연속성과 외관을 살펴보기 좋다. 그러나 12월 13일 확인 당시 코드 항목은 공개 예정으로 표시되어 있어, 논문과 시연을 확인하는 단계와 실제 재현 가능한 구현을 확보하는 단계를 구별해야 한다. 향후 생성형 3차원 모델을 측량 업무에 도입할 때는 관측 기반 표면과 생성 기반 표면을 구분하는 provenance가 중요해질 것으로 판단된다.</p>
 <p>관련 분야: Photogrammetry; Digital Twin &amp; Spatial Computing · Keywords: aerial imagery, mesh, voxel completion, occlusion, generative model</p>
 <p>원문: <a href="https://arxiv.org/abs/2612.13005">논문</a> · <a href="https://metro-mesh.github.io/">원본 비교 그림·비행 시연·방법 도식</a></p>
-<aside class="nl-original-links"><h4>원본 시각자료 — 출처 링크</h4><ul><li><a href="https://metro-mesh.github.io/static/images/bexco-8.jpg">BEXCO 프로젝트 이미지</a></li><li><a href="https://metro-mesh.github.io/static/images/density-horizontal.png">원본 평가 Figure</a></li><li><a href="https://metro-mesh.github.io/static/videos/fly_bexco_01.mp4">BEXCO 비행 시연</a></li></ul><p>공식 프로젝트에서 탐색한 자료로 재사용 허가 및 개별 재생 여부는 미확인 상태입니다.</p></aside>
+
 </article>
 </section>
 

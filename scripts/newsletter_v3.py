@@ -86,3 +86,29 @@ def approved_local(root,v,item):
         import io
         with Image.open(io.BytesIO(raw)) as im: im.verify()
     return '/'+rel
+
+def external_visual(item,lang):
+    """Render only source-hosted resources, without copying them into Pages."""
+    kind=item['kind']
+    if kind not in ('external_video','external_image') or item['rights']!='source-hosted' or 'file' in item:
+        raise ValueError('Invalid remote media declaration')
+    source=urlsplit(item['source'])
+    if source.scheme!='https' or not source.hostname or source.username or source.password or source.port not in (None,443):
+        raise ValueError('Expected a secure project page')
+    def attr(key,extensions):
+        val=item[key]
+        p=urlsplit(val)
+        if (p.scheme!='https' or p.netloc!=source.netloc or not p.path.lower().endswith(extensions)
+                or '\\' in val or any(ord(c)<32 for c in val)):
+            raise ValueError('Invalid project asset '+key)
+        return html.escape(val,quote=True)
+    title=html.escape(item['caption_'+lang],quote=True)
+    img=('.jpg','.jpeg','.png','.webp','.gif','.avif')
+    if kind=='external_image':
+        return f'<img loading="lazy" decoding="async" src="{attr("url",img)}" alt="{title}">'
+    track=''
+    if item.get('subtitles'):
+        track=f'<track kind="subtitles" src="{attr("subtitles",(".vtt",))}" srclang="en" label="English">'
+    cors=' crossorigin="anonymous"' if track else ''
+    return (f'<video class="nl-video" controls controlslist="nodownload" playsinline preload="none"{cors} '
+            f'aria-label="{title}" poster="{attr("poster",img)}" src="{attr("url",(".mp4",".webm"))}">{track}</video>')

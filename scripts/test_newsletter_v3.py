@@ -43,3 +43,13 @@ class Tests(unittest.TestCase):
         self.assertIn('</h3><figure>',result)
         self.assertEqual(result.count('clip'),1)
         self.assertEqual(result,place(result,'a',[],[],'clip'))
+    def test_external(self):
+        from newsletter_v3 import external_visual
+        x=dict(source='https://example.org/p/',kind='external_video',rights='source-hosted',url='https://example.org/a.mp4',poster='https://example.org/a.jpg',caption_en='A & B')
+        html=external_visual(x,'en')
+        self.assertIn('playsinline',html)
+        self.assertIn('A &amp; B',html)
+        self.assertNotIn('autoplay',html)
+        for bad in ('http://example.org/a.mp4','https://example.org.evil.test/a.mp4','https://example.org/file.html'):
+            self.assertRaises(ValueError,external_visual,dict(x,url=bad),'en')
+        self.assertIn('<img ',external_visual(dict(x,kind='external_image',url=x['poster']),'en'))

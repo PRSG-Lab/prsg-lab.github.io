@@ -74,6 +74,11 @@ def main():
         for item in article.get('approved_media',[]):
             try:
                 if not all(item.get(k) for k in ('url','source','credit','rights','evidence','caption_en','caption_ko')): raise ValueError('Missing editorial approval metadata')
+                if item['kind'] in ('external_video','external_image'):
+                    safe_url(item['source'])
+                    for language in ('en','ko'): v3.external_visual(item,language)
+                    approved.setdefault(aid,[]).append(item)
+                    continue
                 if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC-BY-NC-4.0','CC-BY-NC-SA-4.0','CC-BY-ND-4.0','CC-BY-NC-ND-4.0','CC0-1.0','CC-BY-SA-3.0-IGO','explicit-permission','official-embed','public-domain','PRSG-chart'): raise ValueError('Unsupported rights')
                 safe_url(item['source']); safe_url(item['evidence'])
                 if '-NC-' in item['rights'] and not item.get('noncommercial_confirmed'): raise ValueError('Noncommercial use must be confirmed')
@@ -135,6 +140,11 @@ def main():
             for item in items:
                 e=html.escape
                 caption=e(item['caption_'+lang]); source=e(item['source'],quote=True); credit=e(item['credit']); rights=e(item['rights']); evidence=e(item['evidence'],quote=True)
+                if item['kind'] in ('external_video','external_image'):
+                    visual=v3.external_visual(item,lang)
+                    label='원본 프로젝트' if lang=='ko' else 'Project page'
+                    figures.append(f'<figure class="nl-figure nl-stream" data-reviewed="{item["kind"]}">{visual}<figcaption>{caption} · {credit} · <a href="{source}">{label}</a></figcaption></figure>')
+                    continue
                 if item['kind']=='mp4': visual=f'<video class="nl-video" controls playsinline preload="metadata" src="{item["local"]}"></video>'
                 elif 'local' in item: visual=f'<a href="{item["local"]}"><img loading="lazy" src="{item["local"]}" alt="{caption}"></a>'
                 else: visual=f'<iframe class="nl-video" src="{item["embed"]}" title="{caption}" loading="lazy" allowfullscreen></iframe>'

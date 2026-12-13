@@ -10,6 +10,42 @@
       ],
       "approved_media": [
         {
+          "kind": "external_video",
+          "url": "https://facebookresearch.github.io/loopmap/assets/teaser_kitti.mp4?v=r912",
+          "source": "https://facebookresearch.github.io/loopmap/",
+          "credit": "Meta · LoopMap",
+          "rights": "source-hosted",
+          "evidence": "https://facebookresearch.github.io/loopmap/",
+          "caption_en": "KITTI 00 · Watch the estimated trajectory change as LoopMap repeats inference.",
+          "caption_ko": "KITTI 00에서 추론을 반복하면서 추정 궤적이 어떻게 달라지는지 확인할 수 있다.",
+          "lead": true,
+          "poster": "https://facebookresearch.github.io/loopmap/assets/teaser_kitti_poster.jpg?v=r912"
+        },
+        {
+          "kind": "external_image",
+          "url": "https://facebookresearch.github.io/loopmap/assets/loopmap_pipeline.png?v=r912",
+          "source": "https://facebookresearch.github.io/loopmap/",
+          "credit": "Meta · LoopMap",
+          "rights": "source-hosted",
+          "evidence": "https://facebookresearch.github.io/loopmap/",
+          "caption_en": "LoopMap architecture and the repeated inference stage.",
+          "caption_ko": "LoopMap의 전체 구조와 추론이 반복되는 단계.",
+          "after_p": 4
+        },
+        {
+          "kind": "external_video",
+          "url": "https://facebookresearch.github.io/loopmap/assets/loopmap_explainer.mp4?v=r912",
+          "source": "https://facebookresearch.github.io/loopmap/",
+          "credit": "Meta · LoopMap",
+          "rights": "source-hosted",
+          "evidence": "https://facebookresearch.github.io/loopmap/",
+          "caption_en": "The authors explain how repeated inference refines camera estimates.",
+          "caption_ko": "연구진이 반복 추론을 통해 카메라 추정치를 개선하는 과정을 설명한다.",
+          "after_p": 8,
+          "poster": "https://facebookresearch.github.io/loopmap/assets/video_poster.jpg?v=r912",
+          "subtitles": "https://facebookresearch.github.io/loopmap/assets/loopmap_explainer.vtt?v=r912"
+        },
+        {
           "kind": "chart",
           "file": "loop-views.webp",
           "sha256": "7cb678c3234152da40928ec0e7b03f49c9d1deb56405715eb6ba2099a34b6a96",
@@ -44,7 +80,7 @@
           "changes_ko": "PRSG 재시각화",
           "caption_en": "The largest gain appears at 73–128 views on TDX.",
           "caption_ko": "TDX에서 73~128개 시점을 사용한 구간의 개선 폭이 가장 크다.",
-          "lead": true
+          "after_p": 6
         }
       ],
       "review_status": "reviewed",
@@ -94,6 +130,41 @@
       ],
       "approved_media": [
         {
+          "kind": "external_video",
+          "url": "https://metro-mesh.github.io/static/videos/fly_bexco_01.mp4",
+          "source": "https://metro-mesh.github.io/",
+          "credit": "Kwon et al. · MetroMesh",
+          "rights": "source-hosted",
+          "evidence": "https://metro-mesh.github.io/",
+          "caption_en": "An orbit around BEXCO in the generated city mesh.",
+          "caption_ko": "생성된 도시 메시에서 벡스코 일대를 회전하며 살펴보는 영상.",
+          "lead": true,
+          "poster": "https://metro-mesh.github.io/static/images/posters/fly_bexco_01.jpg"
+        },
+        {
+          "kind": "external_image",
+          "url": "https://metro-mesh.github.io/static/images/sparse-metromesh.jpg",
+          "source": "https://metro-mesh.github.io/",
+          "credit": "Kwon et al. · MetroMesh",
+          "rights": "source-hosted",
+          "evidence": "https://metro-mesh.github.io/",
+          "caption_en": "The authors’ mesh reconstruction from sparse aerial views.",
+          "caption_ko": "연구진이 희소 항공영상으로 생성한 메시.",
+          "after_p": 4
+        },
+        {
+          "kind": "external_video",
+          "url": "https://metro-mesh.github.io/static/videos/MetroMesh_Part_1_web.mp4",
+          "source": "https://metro-mesh.github.io/",
+          "credit": "Kwon et al. · MetroMesh",
+          "rights": "source-hosted",
+          "evidence": "https://metro-mesh.github.io/",
+          "caption_en": "Project overview and demonstrations of urban mesh generation.",
+          "caption_ko": "도시 메시 생성 연구의 개요와 시연 영상.",
+          "after_p": 9,
+          "poster": "https://metro-mesh.github.io/static/images/posters/MetroMesh_Part_1.jpg"
+        },
+        {
           "kind": "figure",
           "url": "https://arxiv.org/pdf/2612.13005v1",
           "file": "metro-s21.webp",
@@ -115,7 +186,7 @@
           "caption_ko": "그림 S21 · 벡스코 일대의 항공영상으로 생성한 도시 메시. 위는 이동하는 야간 조명을, 아래는 오전 8시·낮 12시 30분·오후 5시의 그림자를 시뮬레이션한 결과다.",
           "pdf_sha256": "8def147f185313830f950e45527e38d4c65c6ac7bbdb12c03b9ed7634e6d8d79",
           "sha256": "f5cc634bcdbce14fa27710a47cfcbb2f786f29c5199409b02183b5248230602a",
-          "lead": true
+          "after_p": 3
         },
         {
           "kind": "figure",
@@ -602,5 +673,5 @@
   "policy_evidence": [
     "https://dataspace.copernicus.eu/terms-and-conditions"
   ],
-  "revision": "001-v3-03"
+  "revision": "001-v3-04"
 }
