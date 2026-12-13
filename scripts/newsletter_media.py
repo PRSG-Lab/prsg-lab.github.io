@@ -1,0 +1,97 @@
+import argparse, json, re, hashlib, io, ipaddress, socket, html
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+import requests
+from bs4 import BeautifulSoup
+from PIL import Image, ImageOps
+Image.MAX_IMAGE_PIXELS = 40_000_000
+ROOT = Path(__file__).resolve().parents[1]
+def safe_url(url):
+    p=urlsplit(url)
+    if p.scheme != 'https' or not p.hostname or p.username or p.password or p.port not in (None,443):
+        raise ValueError('HTTPS public URL required')
+    for item in socket.getaddrinfo(p.hostname,443):
+        if not ipaddress.ip_address(item[4][0]).is_global:
+            raise ValueError('Non-public address')
+    return url
+def fetch(url, limit):
+    for _ in range(5):
+        safe_url(url)
+        with requests.get(url, timeout=(10,30), stream=True, allow_redirects=False, headers={'User-Agent':'PRSG-Newsletter/1.0'}) as r:
+            if r.is_redirect:
+                url=urljoin(url,r.headers['Location']); continue
+            r.raise_for_status()
+            chunks=[]; n=0
+            for chunk in r.iter_content(65536):
+                n+=len(chunk)
+                if n>limit: raise ValueError('Size limit')
+                chunks.append(chunk)
+            return b''.join(chunks),url
+    raise ValueError('Too many redirects')
+def discover(source):
+    data,url=fetch(source,4_000_000)
+    soup=BeautifulSoup(data,'html.parser')
+    out=[]
+    for tag in soup.select('img, video, video source, iframe'):
+        src=tag.get('data-src') or tag.get('src')
+        if not src: continue
+        candidate=urljoin(url,src)
+        if urlsplit(candidate).scheme!='https': continue
+        out.append({'url':candidate,'kind':tag.name,'alt':tag.get('alt',''),'source':source,'status':'unreviewed'})
+    return out[:80]
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument('manifest'); ap.add_argument('--apply',action='store_true'); args=ap.parse_args()
+    m=json.loads(Path(args.manifest).read_text()); v=m['volume']
+    if not re.fullmatch(r'[0-9]{3,6}',v): raise ValueError('Invalid volume')
+    report=[]; approved={}; seen=set()
+    for article in m['articles']:
+        aid=article['id']
+        if not re.fullmatch(r'[a-z0-9-]+',aid): raise ValueError('Invalid article ID')
+        for source in article.get('sources',[]):
+            try: report.extend(dict(x,article=aid) for x in discover(source))
+            except Exception as e: report.append({'article':aid,'source':source,'error':str(e)})
+        for item in article.get('approved_media',[]):
+            try:
+                if not all(item.get(k) for k in ('url','source','credit','rights','evidence','caption_en','caption_ko')): raise ValueError('Missing editorial approval metadata')
+                if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC0-1.0','explicit-permission','official-embed'): raise ValueError('Unsupported rights')
+                if item['kind']=='youtube':
+                    if item['rights']!='official-embed' or not re.fullmatch(r'[A-Za-z0-9_-]{11}',item['url']): raise ValueError('Invalid video approval')
+                    approved.setdefault(aid,[]).append(dict(item,embed='https://www.youtube-nocookie.com/embed/'+item['url']))
+                elif item['kind']=='image':
+                    if item['rights']=='official-embed': raise ValueError('Image download not authorized')
+                    raw,_=fetch(item['url'],20_000_000)
+                    digest=hashlib.sha256(raw).hexdigest()
+                    if digest in seen: continue
+                    with Image.open(io.BytesIO(raw)) as im:
+                        if min(im.size)<200: raise ValueError('Image too small')
+                        if getattr(im,'is_animated',False): raise ValueError('Animated media requires separate review')
+                        im=ImageOps.exif_transpose(im).convert('RGB'); im.thumbnail((1800,1800))
+                        rel=f'assets/newsletter/vol-{v}/original-{digest[:16]}.webp'
+                        if args.apply:
+                            target=ROOT/rel; target.parent.mkdir(parents=True,exist_ok=True); im.save(target,'WEBP',quality=88)
+                    seen.add(digest); approved.setdefault(aid,[]).append(dict(item,local='/'+rel))
+                else: raise ValueError('Unsupported media kind')
+            except Exception as e: report.append({'article':aid,'url':item.get('url'),'error':str(e)})
+    Path('media-discovery-report.json').write_text(json.dumps({'volume':v,'candidates':report,'approved':approved},ensure_ascii=False,indent=2))
+    if not args.apply or not approved: return
+    outputs=[]
+    for lang,prefix in [('en',''),('ko','ko/')]:
+        path=ROOT/f'{prefix}newsletter/vol-{v}/index.html'
+        content=path.read_text()
+        for aid,items in approved.items():
+            marker=f'<!-- original-media:{aid} -->'
+            end=f'<!-- /original-media:{aid} -->'
+            content=re.sub(re.escape(marker)+r'.*?'+re.escape(end),'',content,flags=re.S)
+            figures=[]
+            for item in items:
+                e=html.escape
+                caption=e(item['caption_'+lang]); source=e(item['source'],quote=True); credit=e(item['credit']); rights=e(item['rights'])
+                if 'local' in item: visual=f'<a href="{item["local"]}"><img loading="lazy" src="{item["local"]}" alt="{caption}"></a>'
+                else: visual=f'<iframe class="nl-video" src="{item["embed"]}" title="{caption}" loading="lazy" allowfullscreen></iframe>'
+                figures.append(f'<figure class="nl-figure">{visual}<figcaption>{caption} · {credit} · {rights} · <a href="{source}">Source</a></figcaption></figure>')
+            pattern=r'(<article id="'+re.escape(aid)+r'">.*?)(</article>)'
+            content,n=re.subn(pattern,lambda x:x[1]+marker+'\n'+'\n'.join(figures)+'\n'+end+'\n'+x[2],content,count=1,flags=re.S)
+            if n!=1: raise ValueError(f'Missing {lang} article {aid}')
+        outputs.append((path,content))
+    for path,content in outputs: path.write_text(content)
+if __name__=='__main__': main()
