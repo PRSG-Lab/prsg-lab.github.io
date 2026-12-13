@@ -6,6 +6,8 @@ on:
     paths:
       - 'newsletter-media/*.json'
       - '.github/workflows/newsletter-media.yml'
+      - 'scripts/newsletter_media.py'
+      - 'scripts/test_newsletter_media.py'
 permissions:
   contents: read
 jobs:
@@ -20,6 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r scripts/newsletter-media-requirements.txt
+      - run: python -m unittest discover -s scripts -p test_newsletter_media.py
       - run: |
           python -m py_compile scripts/newsletter_media.py
           mkdir -p media-reports
