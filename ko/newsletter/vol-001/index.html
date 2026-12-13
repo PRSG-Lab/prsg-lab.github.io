@@ -3,14 +3,14 @@ layout: "newsletter_issue"
 lang: "ko"
 title: "PRSG Weekly Research & Technology Brief"
 permalink: "/ko/newsletter/vol-001/"
-alternate_url: "/newsletter/"
+alternate_url: "/newsletter/vol-001/"
 newsletter_issue: true
 issue_date: "2026-12-13"
 summary: "반복 추론 기반 SfM, metric 3D 공간 AI, 희소 항공영상 도시 모델링과 원격탐사·점군 처리의 최신 동향"
 volume: "001"
 cover: "/assets/newsletter/vol-001/cover.svg"
 cover_alt: "PRSG Weekly Vol. 001 editorial cover"
-sections: [{"id":"cover-stories","title":"01. Cover Stories"},{"id":"technology-watch","title":"02. Technology Watch"},{"id":"research-highlights","title":"03. Research Highlights"},{"id":"open-data-resources","title":"04. Open Data & Resources"},{"id":"research-perspectives","title":"05. Research Perspectives"},{"id":"editors-picks","title":"06. Editor's Picks"},{"id":"editorial-statistics-notes","title":"07. Editorial Statistics & Notes"}]
+sections: [{"id":"cover-stories","title":"01. Cover Stories"},{"id":"technology-watch","title":"02. Technology Watch"},{"id":"research-highlights","title":"03. Research Highlights"},{"id":"open-data-resources","title":"04. Open Data & Resources"},{"id":"research-perspectives","title":"05. Research Perspectives"},{"id":"editors-picks","title":"06. Editor's Picks"}]
 articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설계한 Structure-from-Motion","summary":"동일 Transformer를 반복 적용해 영상 간 전역 기하 정보 전달과 카메라 추정을 개선한다.","content_type":"research","featured":true,"primary_domain":"Photogrammetry","secondary_domains":["3D Reconstruction"],"keywords":["SfM","VGGT","Transformer","camera pose","iterative refinement"]},{"id":"vega","title":"Niantic Vega — 도시 규모의 metric 3D와 시각 위치결정","summary":"영상 기반 메시와 Gaussian splat, 시각 위치결정 기능을 통합하는 물리 AI 모델이 공개됐다.","content_type":"technology","featured":true,"primary_domain":"Digital Twin & Spatial Computing","secondary_domains":["3D Reconstruction","Construction & Infrastructure"],"keywords":["metric reconstruction","3DGS","visual localization","physical AI","digital twin"]},{"id":"metromesh","title":"MetroMesh — 희소 항공영상에서 도시 메시 생성","summary":"관측 기하에 고정된 voxel completion으로 건물 차폐 영역을 보완하는 생성형 도시 모델링 연구이다.","content_type":"research","featured":true,"primary_domain":"3D Reconstruction","secondary_domains":["Photogrammetry","Digital Twin & Spatial Computing"],"keywords":["aerial imagery","mesh","voxel completion","occlusion","generative model"]},{"id":"artec-studio-27","title":"Artec Studio 27 — 점군 검사와 Gaussian splat의 통합","summary":"대형 점군 렌더링, CAD 대비 거리 지도, 사진·영상 기반 splat 기능을 추가했다.","content_type":"technology","featured":false,"primary_domain":"LiDAR & Point Cloud Metrology","secondary_domains":["Construction & Infrastructure","3D Reconstruction"],"keywords":["point cloud","CAD comparison","3D scanning","Gaussian splatting"]},{"id":"openeo","title":"openEO — SAR 지형 보정 및 Sentinel-2 관측각 개선","summary":"gamma0 RTC 처리와 상세 관측각, 동기 Zarr 출력을 지원한다.","content_type":"technology","featured":false,"primary_domain":"Remote Sensing","secondary_domains":["GIS & GeoAI"],"keywords":["SAR","gamma0","RTC","Sentinel-2","Zarr"]},{"id":"gdal-3134","title":"GDAL 3.13.4 — RPC 변환기 관련 수정","summary":"공간 데이터 처리 라이브러리의 유지보수 버전에 RPC_DEM_SRS 관련 수정이 포함됐다.","content_type":"technology","featured":false,"primary_domain":"GIS & GeoAI","secondary_domains":["Photogrammetry","Remote Sensing"],"keywords":["GDAL","RPC","DEM","CRS","raster"]},{"id":"duo","title":"DUO — 객체 중심의 능동적 3D 매핑","summary":"Semantic 3DGS 지도에서 객체의 관측 완성도에 따라 다음 촬영 시점을 결정한다.","content_type":"research","featured":false,"primary_domain":"Surveying & Geodesy","secondary_domains":["3D Reconstruction","Construction & Infrastructure"],"keywords":["active mapping","RGB-D","semantic 3DGS","next best view"]},{"id":"conformal-3dgs","title":"3DGS 불확도 보정 — Conformal Prediction","summary":"새로운 시점에서의 영상 예측 불확도를 통계적으로 보정하고 의사결정에 활용한다.","content_type":"research","featured":false,"primary_domain":"3D Reconstruction","secondary_domains":["LiDAR & Point Cloud Metrology"],"keywords":["3DGS","conformal prediction","uncertainty","view selection"]},{"id":"water-snow-ice","title":"Copernicus HR-WSI — 10년 수계·적설·빙설 자료","summary":"2016~2025년의 고해상도 수계·적설·빙설 제품 전체 아카이브를 CDSE에서 제공한다.","content_type":"resource","featured":false,"primary_domain":"Remote Sensing","secondary_domains":["GIS & GeoAI"],"keywords":["Copernicus","water","snow","ice","time series"]},{"id":"geoai-playbook","title":"Geospatial AI Playbook — EO 머신러닝 재현성 가이드","summary":"참조 데이터 구축부터 공간 분할, 모델 배포 및 검증까지 연결한 공식 가이드이다.","content_type":"resource","featured":false,"primary_domain":"GIS & GeoAI","secondary_domains":["Remote Sensing"],"keywords":["GeoAI","openEO","spatial split","ONNX","validation"]}]
 ---
 
@@ -159,12 +159,4 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>LoopMap 공식 프로젝트는 방법 도식과 반복별 복원 비교를 함께 제공한다. MetroMesh 프로젝트는 희소 항공영상의 관측 한계와 생성형 보완의 차이를 살펴보기에 적합하다. Vega의 공식 영상은 산업계가 지향하는 도시 규모 공간 표현을 보여준다. 실무 소프트웨어 측면에서는 GDAL의 RPC 수정 내역을, 연구 방법론 측면에서는 Geospatial AI Playbook의 공간 분할 및 검증 지침을 확인할 가치가 있다.</p>
 </section>
 
-<section id="editorial-statistics-notes">
-<h2>07. Editorial Statistics &amp; Notes</h2>
-<h3>기사 구성</h3>
-<p>총 10건: 학술연구 4건(40%), 최신 기술 4건(40%), 데이터·공개 리소스 2건(20%). 특집 3건은 원래 유형으로 집계했으며 일반 섹션과 중복하지 않았다.</p>
-<h3>분야 분포 및 누적 통계</h3>
-<p>Photogrammetry 1; Remote Sensing 2; 3D Reconstruction 2; LiDAR &amp; Point Cloud Metrology 1; Surveying &amp; Geodesy 1; GIS &amp; GeoAI 2; Construction &amp; Infrastructure 0; Digital Twin &amp; Spatial Computing 1. Vol.001이 첫 정규 발행이므로 최근 4주 누적 통계는 현재 1개 호의 분포와 같다. 건설·인프라 분야는 보조 분야 및 일반 시사점에 포함되었으며 독립 주 분야 기사는 선정하지 않았다.</p>
-<h3>검증 및 편집 원칙</h3>
-<p>수집기간: 2026-12-06 18:00~2026-12-13 18:00 KST(실제 검색 마감은 발행 직전). arXiv의 제출일과 업체의 공식 발표일, 배포일을 구분했다. 시각대가 명시되지 않은 발표는 원문 날짜를 유지했다. 저자와 업체 수치는 독립 검증 성과가 아니다. Facebook은 robots 제한, X·Threads는 확인 가능한 원문이 제한적이었고 제공 샘플 중 직접 접근을 시도한 링크에서 오류가 발생했다. SNS 전체를 검토했다고 주장하지 않는다. 건설 학술지 후보 중 최초 공개일이 확정되지 않은 논문은 제외했다. 멀티미디어 개정: 기존 기사 설명 및 인용 수치를 기반으로 편집부 자체 SVG 도식·그래프와 표지를 추가했다. 외부 원본 Figure는 이용권한 미확인으로 복제하지 않았다. 기존 공식 영상 링크를 임베드했으나 재생 가능 여부 및 외부 원문 재접근은 이번 수정에서 확인하지 못했다.</p>
-</section>
+
