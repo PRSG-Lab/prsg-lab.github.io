@@ -1,3 +1,4 @@
+import newsletter_v3 as v3
 import argparse, json, re, hashlib, io, ipaddress, socket, html
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -32,8 +33,14 @@ def discover(source):
     data,url=fetch(source,4_000_000)
     soup=BeautifulSoup(data,'html.parser')
     out=[]; seen=set()
-    for tag in soup.select('img, video, video source, iframe'):
-        src=tag.get('data-src') or tag.get('src')
+    for tag in list(soup.select('[srcset],[data-srcset]')):
+        for part in (tag.get('srcset') or tag.get('data-srcset')).split(',')[:10]:
+            if part.strip(): soup.append(soup.new_tag('img',src=part.split()[0]))
+    for tag in soup.select('img,video,source,iframe,a[href]'):
+        if tag.name=='a':
+            if not re.search(r'\.(pdf|gif|mp4|webm)([?#]|$)|youtu\.be/|youtube\.com/watch|vimeo\.com/',tag['href'],re.I): continue
+            tag['src']=tag['href']
+        src=tag.get('data-src') or tag.get('data-original') or tag.get('src')
         if not src: continue
         candidate=urljoin(url,src)
         if urlsplit(candidate).scheme!='https': continue
@@ -60,24 +67,26 @@ def main():
     for article in m['articles']:
         aid=article['id']
         if not re.fullmatch(r'[a-z0-9-]+',aid): raise ValueError('Invalid article ID')
-        for source in article.get('sources',[]):
+        for source in ([] if args.apply else article.get('sources',[])):
             try: report.extend(dict(x,article=aid) for x in discover(source))
             except Exception as e: report.append({'article':aid,'source':source,'error':str(e)})
         for item in article.get('approved_media',[]):
             try:
                 if not all(item.get(k) for k in ('url','source','credit','rights','evidence','caption_en','caption_ko')): raise ValueError('Missing editorial approval metadata')
-                if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC-BY-NC-4.0','CC-BY-NC-SA-4.0','CC-BY-ND-4.0','CC-BY-NC-ND-4.0','CC0-1.0','CC-BY-SA-3.0-IGO','explicit-permission','official-embed'): raise ValueError('Unsupported rights')
+                if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC-BY-NC-4.0','CC-BY-NC-SA-4.0','CC-BY-ND-4.0','CC-BY-NC-ND-4.0','CC0-1.0','CC-BY-SA-3.0-IGO','explicit-permission','official-embed','public-domain','PRSG-chart'): raise ValueError('Unsupported rights')
                 safe_url(item['source']); safe_url(item['evidence'])
                 if '-NC-' in item['rights'] and not item.get('noncommercial_confirmed'): raise ValueError('Noncommercial use must be confirmed')
                 if item['rights']=='explicit-permission' and not item.get('permission_scope'): raise ValueError('Permission scope required')
-                if item['kind']=='youtube':
-                    if item['rights']!='official-embed' or not re.fullmatch(r'[A-Za-z0-9_-]{11}',item['url']): raise ValueError('Invalid video approval')
-                    approved.setdefault(aid,[]).append(dict(item,embed='https://www.youtube-nocookie.com/embed/'+item['url']))
+                if item['rights']=='PRSG-chart' and (item['kind']!='chart' or not item.get('method')): raise ValueError('Chart provenance')
+                if item['kind'] in ('youtube','vimeo'):
+                    approved.setdefault(aid,[]).append(dict(item,embed=v3.embed(item)))
+                elif 'file' in item:
+                    approved.setdefault(aid,[]).append(dict(item,local=v3.approved_local(ROOT,v,item)))
                 elif item['kind']=='image':
                     if item['rights']=='official-embed': raise ValueError('Image download not authorized')
-                    raw,_=fetch(item['url'],20_000_000)
+                    raw=v3.cached(ROOT,v,item,fetch,20_000_000)
                     digest=hashlib.sha256(raw).hexdigest()
-                    if digest in seen: continue
+                    if digest in seen: raise ValueError('Duplicate approval')
                     with Image.open(io.BytesIO(raw)) as im:
                         if min(im.size)<200: raise ValueError('Image too small')
                         if getattr(im,'is_animated',False): raise ValueError('Animated media requires separate review')
@@ -101,6 +110,10 @@ def main():
     for lang,prefix in [('en',''),('ko','ko/')]:
         path=ROOT/f'{prefix}newsletter/vol-{v}/index.html'
         content=path.read_text()
+        if 'revision' in m:
+            if not re.fullmatch('[a-zA-Z0-9-]+',m['revision']): raise ValueError('Invalid revision')
+            content=re.sub(r'<span hidden data-media-revision="[^"]+"></span>','',content)
+            content+=f'<span hidden data-media-revision="{m["revision"]}"></span>'
         for aid,items in approved.items():
             marker=f'<!-- original-media:{aid} -->'
             end=f'<!-- /original-media:{aid} -->'
@@ -109,12 +122,12 @@ def main():
             for item in items:
                 e=html.escape
                 caption=e(item['caption_'+lang]); source=e(item['source'],quote=True); credit=e(item['credit']); rights=e(item['rights']); evidence=e(item['evidence'],quote=True)
-                if 'local' in item: visual=f'<a href="{item["local"]}"><img loading="lazy" src="{item["local"]}" alt="{caption}"></a>'
+                if item['kind']=='mp4': visual=f'<video class="nl-video" controls playsinline preload="metadata" src="{item["local"]}"></video>'
+                elif 'local' in item: visual=f'<a href="{item["local"]}"><img loading="lazy" src="{item["local"]}" alt="{caption}"></a>'
                 else: visual=f'<iframe class="nl-video" src="{item["embed"]}" title="{caption}" loading="lazy" allowfullscreen></iframe>'
-                figures.append(f'<figure class="nl-figure">{visual}<figcaption>{caption} · {credit} · {('Original file' if '-ND-' in item['rights'] or item.get('preserve_original') else 'Display copy')} · <a href="{evidence}">{rights}</a> · <a href="{source}">Source</a></figcaption></figure>')
-            pattern=r'(<article id="'+re.escape(aid)+r'">.*?)(</article>)'
-            content,n=re.subn(pattern,lambda x:x[1]+marker+'\n'+'\n'.join(figures)+'\n'+end+'\n'+x[2],content,count=1,flags=re.S)
-            if n!=1: raise ValueError(f'Missing {lang} article {aid}')
+                note=e(item.get('changes_'+lang,item.get('changes','Original file' if item.get('preserve_original') or '-ND-' in rights else 'Display copy')))
+                figures.append(f'<figure class="nl-figure" data-reviewed="{e(item["kind"])}">{visual}<figcaption>{caption} · {credit} · {note} · <a href="{evidence}">{rights}</a> · <a href="{source}">Source</a></figcaption></figure>')
+            content=v3.place(content,aid,items,figures)
         outputs.append((path,content))
     for path,content in outputs: path.write_text(content)
 if __name__=='__main__': main()

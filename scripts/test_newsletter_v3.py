@@ -1,0 +1,31 @@
+import unittest,tempfile
+from pathlib import Path
+from newsletter_v3 import cached,digest,place,embed
+from newsletter_discovery import candidates
+from newsletter_open_data import render
+
+class Tests(unittest.TestCase):
+    def test_position(self):
+        s='<article id="a"><p>Intro</p><p>Result</p></article>'
+        f=lambda x: place(x,'a',[{'after_p':1}],['FIG'])
+        self.assertEqual(f(f(s)),f(s))
+        self.assertLess(f(s).index('FIG'),f(s).index('Result'))
+        with self.assertRaises(ValueError):place(s,'a',[{'after_p':4}],['FIG'])
+    def test_cache(self):
+        with tempfile.TemporaryDirectory() as d:
+            item=dict(url='x',sha256=digest(b'data'))
+            self.assertRaises(ValueError,cached,Path(d),'001',item,lambda *_:(b'bad',None),20)
+            cached(Path(d),'001',item,lambda *_:(b'data',None),20)
+            self.assertEqual(cached(Path(d),'001',item,None,20),b'data')
+    def test_candidate(self):
+        a=candidates('https://example.org','<figure><img srcset="a.jpg 1x, b.jpg 2x"><figcaption>Results</figcaption></figure>')
+        self.assertEqual(len(a),2)
+        self.assertEqual(a[0]['status'],'review_required')
+    def test_embed(self):
+        x=dict(kind='vimeo',rights='official-embed',url='123456')
+        self.assertIn('player.vimeo.com',embed(x))
+        x['url']='//example.com'
+        self.assertRaises(ValueError,embed,x)
+    def test_geo(self):
+        self.assertRaises(ValueError,render,b'{"features":[{"geometry":{"type":"Point","coordinates":[1,91]}}]}',dict(kind='geojson'),None)
+        self.assertRaises(ValueError,render,b'x,y\nnan,1',dict(kind='line',x='x',y='y'),None)

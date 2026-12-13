@@ -5,11 +5,49 @@
       "id": "loopmap",
       "sources": [
         "https://facebookresearch.github.io/loopmap/",
-        "https://arxiv.org/abs/2612.10865"
+        "https://arxiv.org/abs/2612.10865",
+        "https://arxiv.org/abs/2612.10865v1"
       ],
-      "approved_media": [],
-      "review_status": "link-only",
-      "review_note": "Individual media reuse permission not established.",
+      "approved_media": [
+        {
+          "kind": "chart",
+          "file": "loop-views.webp",
+          "sha256": "7cb678c3234152da40928ec0e7b03f49c9d1deb56405715eb6ba2099a34b6a96",
+          "after_p": 7,
+          "credit": "LoopMap · Table 10",
+          "source": "https://arxiv.org/pdf/2612.10865v1",
+          "url": "https://arxiv.org/pdf/2612.10865v1",
+          "evidence": "https://arxiv.org/pdf/2612.10865v1",
+          "rights": "PRSG-chart",
+          "method": "LoopMap   /   Pose AUC at 1° by input count · AUC (%)",
+          "values": {
+            "Stage 1": [
+              36.4,
+              39.1,
+              39,
+              36.9
+            ],
+            "Final": [
+              38.5,
+              44.1,
+              45.2,
+              44.3
+            ]
+          },
+          "labels": [
+            "2–8 views",
+            "9–36 views",
+            "37–72 views",
+            "73–128 views"
+          ],
+          "sd": null,
+          "changes": "PRSG plot",
+          "changes_ko": "PRSG 재시각화",
+          "caption_en": "The largest gain appears at 73–128 views on TDX.",
+          "caption_ko": "TDX에서 73~128개 시점을 사용한 구간의 개선 폭이 가장 크다."
+        }
+      ],
+      "review_status": "reviewed",
       "discovery_channels": [
         "publisher",
         "open-access",
@@ -18,7 +56,12 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "LoopMap — Rethinking Structure-from-Motion through iterative inference"
+      "search_title": "Structure-from-Motion by Looping a Feedforward Transformer",
+      "arxiv": "2612.10865v1",
+      "inline": [
+        "/assets/newsletter/vol-001/loopmap-ate.svg",
+        "/assets/newsletter/vol-001/loopmap-flow.svg"
+      ]
     },
     {
       "id": "vega",
@@ -36,16 +79,117 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "Niantic Vega — City-scale metric 3D and visual localization"
+      "search_title": "Niantic Vega — City-scale metric 3D and visual localization",
+      "inline": [
+        "/assets/newsletter/vol-001/vega-flow.svg",
+        "https://www.youtube-nocookie.com/embed/HvVPLXxZYrw"
+      ]
     },
     {
       "id": "metromesh",
       "sources": [
-        "https://metro-mesh.github.io/"
+        "https://metro-mesh.github.io/",
+        "https://arxiv.org/abs/2612.13005v1"
       ],
-      "approved_media": [],
-      "review_status": "link-only",
-      "review_note": "Individual media reuse permission not established.",
+      "approved_media": [
+        {
+          "kind": "figure",
+          "url": "https://arxiv.org/pdf/2612.13005v1",
+          "file": "metro-2.webp",
+          "page": 4,
+          "rect": [
+            55,
+            70,
+            557,
+            197
+          ],
+          "figure": "2",
+          "after_p": 5,
+          "credit": "Minkyung Kwon et al. · MetroMesh (2026)",
+          "rights": "CC-BY-4.0",
+          "source": "https://arxiv.org/abs/2612.13005v1",
+          "evidence": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Cropped from PDF · WebP",
+          "changes_ko": "PDF 그림 영역 추출 · WebP 변환",
+          "caption_en": "Fig. 2 · Masked voxel completion learns to predict hidden tokens from visible context.",
+          "caption_ko": "그림 2 · 가려진 복셀 토큰을 주변의 보이는 토큰으로부터 예측하는 학습 과정.",
+          "pdf_sha256": "8def147f185313830f950e45527e38d4c65c6ac7bbdb12c03b9ed7634e6d8d79",
+          "sha256": "57ec6bddf1348e3e76381bf8e30caa7921aa374decd8ba99985bae2780cfb4ef"
+        },
+        {
+          "kind": "figure",
+          "url": "https://arxiv.org/pdf/2612.13005v1",
+          "file": "metro-s12.webp",
+          "page": 28,
+          "rect": [
+            55,
+            82,
+            557,
+            364
+          ],
+          "figure": "S12",
+          "after_p": 6,
+          "credit": "Minkyung Kwon et al. · MetroMesh (2026)",
+          "rights": "CC-BY-4.0",
+          "source": "https://arxiv.org/abs/2612.13005v1",
+          "evidence": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Cropped from PDF · WebP",
+          "changes_ko": "PDF 그림 영역 추출 · WebP 변환",
+          "caption_en": "Fig. S12 · Increasing the input view count improves image and geometry metrics at different rates.",
+          "caption_ko": "그림 S12 · 입력 시점 수에 따른 영상 지표와 기하 지표의 변화. 두 지표의 개선 폭은 서로 다르다.",
+          "pdf_sha256": "8def147f185313830f950e45527e38d4c65c6ac7bbdb12c03b9ed7634e6d8d79",
+          "sha256": "e514c1a66bac26a1bb3e1b77f1b78ecd48b6f7b7c5b15096c53e4f258ffde288"
+        },
+        {
+          "kind": "figure",
+          "url": "https://arxiv.org/pdf/2612.13005v1",
+          "file": "metro-s22.webp",
+          "page": 45,
+          "rect": [
+            55,
+            98,
+            557,
+            616
+          ],
+          "figure": "S22",
+          "after_p": 7,
+          "credit": "Minkyung Kwon et al. · MetroMesh (2026)",
+          "rights": "CC-BY-4.0",
+          "source": "https://arxiv.org/abs/2612.13005v1",
+          "evidence": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Cropped from PDF · WebP",
+          "changes_ko": "PDF 그림 영역 추출 · WebP 변환",
+          "caption_en": "Fig. S22 · Unseen façades vary across samples. Thin structures can disappear before remeshing.",
+          "caption_ko": "그림 S22 · 보이지 않는 외벽은 생성할 때마다 달라질 수 있고, 가는 구조물은 재메시화 전부터 누락될 수 있다.",
+          "pdf_sha256": "8def147f185313830f950e45527e38d4c65c6ac7bbdb12c03b9ed7634e6d8d79",
+          "sha256": "bbe2601f4bfea8a2210b528dea9493cf1e3c72dd3fb9d5369f1a72f4548252ce"
+        },
+        {
+          "kind": "figure",
+          "url": "https://arxiv.org/pdf/2612.13005v1",
+          "file": "metro-s2.webp",
+          "page": 18,
+          "rect": [
+            55,
+            70,
+            557,
+            220
+          ],
+          "figure": "S2",
+          "after_p": 8,
+          "credit": "Minkyung Kwon et al. · MetroMesh (2026)",
+          "rights": "CC-BY-4.0",
+          "source": "https://arxiv.org/abs/2612.13005v1",
+          "evidence": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "Cropped from PDF · WebP",
+          "changes_ko": "PDF 그림 영역 추출 · WebP 변환",
+          "caption_en": "Fig. S2 · Depth errors affect mesh distance and the estimated relationship between geometry metrics.",
+          "caption_ko": "그림 S2 · 깊이 오차에 따른 메시 거리 변화와 기하 지표 사이의 관계.",
+          "pdf_sha256": "8def147f185313830f950e45527e38d4c65c6ac7bbdb12c03b9ed7634e6d8d79",
+          "sha256": "267e6d8bd71f2c6a6c83b3d04aca8702753d6cbda1db39534fe43610c92bc5e7"
+        }
+      ],
+      "review_status": "reviewed",
       "discovery_channels": [
         "publisher",
         "open-access",
@@ -54,7 +198,11 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "MetroMesh — Urban mesh generation from sparse aerial imagery"
+      "search_title": "MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion",
+      "arxiv": "2612.13005v1",
+      "inline": [
+        "/assets/newsletter/vol-001/metromesh-flow.svg"
+      ]
     },
     {
       "id": "artec-studio-27",
@@ -72,7 +220,10 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "Artec Studio 27 — Integrating point cloud inspection and Gaussian splats"
+      "search_title": "Artec Studio 27 — Integrating point cloud inspection and Gaussian splats",
+      "inline": [
+        "/assets/newsletter/vol-001/artec-flow.svg"
+      ]
     },
     {
       "id": "water-snow-ice",
@@ -89,7 +240,9 @@
           "evidence": "https://commons.wikimedia.org/wiki/File:Earth_from_Space-_Clouds_or_snow%3F_ESA503505_-_Earth_from_Space_Clouds_or_snow.jpg",
           "preserve_original": true,
           "caption_en": "Context illustration (2024): Sentinel-2 true-colour and SWIR composite distinguish clouds from snow in the Australian Alps. Not a result of the December 2026 HR-WSI update.",
-          "caption_ko": "참고 영상(2024년): 호주 알프스의 Sentinel-2 자연색 및 SWIR 합성영상으로 구름과 적설을 구분한 사례. 2026년 12월 HR-WSI 업데이트의 직접 산출물은 아님."
+          "caption_ko": "참고 영상(2024년): 호주 알프스의 Sentinel-2 자연색 및 SWIR 합성영상으로 구름과 적설을 구분한 사례. 2026년 12월 HR-WSI 업데이트의 직접 산출물은 아님.",
+          "sha256": "e468f83335d6f9d4ff2120fac16063d35b8267f749a14b300c8475b8d96ebb97",
+          "after_p": 3
         }
       ],
       "review_status": "approved-context-image",
@@ -114,9 +267,11 @@
           "title": "Global river and lake centerlines (1:110 million)",
           "caption_en": "Independent reference map of generalized global river and lake centerlines. Not HR-WSI observations or a change detection result.",
           "caption_ko": "전 세계 하천 및 호수 중심선의 일반화된 참고 지도. HR-WSI 관측자료 또는 변화탐지 결과가 아님.",
-          "method": "Plot source GeoJSON coordinates in longitude/latitude without spatial analysis; pinned source revision."
+          "method": "Plot source GeoJSON coordinates in longitude/latitude without spatial analysis; pinned source revision.",
+          "sha256": "55aa4497405afc07cdc931b7fbe062c4d6693ba2a550c0d24899953f5d507c8d"
         }
-      ]
+      ],
+      "inline": []
     },
     {
       "id": "geoai-playbook",
@@ -134,15 +289,54 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "Geospatial AI Playbook — A reproducibility guide for EO machine learning"
+      "search_title": "Geospatial AI Playbook — A reproducibility guide for EO machine learning",
+      "inline": [
+        "/assets/newsletter/vol-001/geoai-flow.svg"
+      ]
     },
     {
       "id": "openeo",
       "sources": [
         "https://dataspace.copernicus.eu/news/2026-12-11-whats-new-openeo-gamma0-rtc-backscatter-and-accurate-sentinel-2-viewing-angles"
       ],
-      "approved_media": [],
-      "review_status": "pending",
+      "approved_media": [
+        {
+          "kind": "chart",
+          "file": "angles.webp",
+          "sha256": "97e6957809ed1adaf2d7eecdc1918a915809499b742a70f4676dd5c4a767842a",
+          "after_p": 3,
+          "credit": "Contains modified Copernicus Sentinel data (2020)",
+          "source": "https://sentinel-s2-l2a.s3.amazonaws.com/tiles/32/T/QM/2020/6/12/0/metadata.xml",
+          "url": "https://sentinel-s2-l2a.s3.amazonaws.com/tiles/32/T/QM/2020/6/12/0/metadata.xml",
+          "evidence": "https://sentinel-s2-l2a.s3.amazonaws.com/tiles/32/T/QM/2020/6/12/0/metadata.xml",
+          "rights": "PRSG-chart",
+          "method": "Sentinel-2   /   Mean view zenith by band · Degrees",
+          "values": {
+            "Angle": [
+              8.8625,
+              8.8848,
+              8.9218,
+              8.8725,
+              8.9583,
+              9.018
+            ]
+          },
+          "labels": [
+            "B02",
+            "B03",
+            "B04",
+            "B08",
+            "B11",
+            "B12"
+          ],
+          "sd": null,
+          "changes": "PRSG plot",
+          "changes_ko": "PRSG 재시각화",
+          "caption_en": "Tile 32TQM, 12 June 2020. Selected L2A metadata means, independent of the openEO update.",
+          "caption_ko": "2020년 6월 12일 32TQM 타일 L2A 메타데이터의 밴드별 평균값. openEO 업데이트와 별개의 사례다."
+        }
+      ],
+      "review_status": "reviewed",
       "discovery_channels": [
         "publisher",
         "open-access",
@@ -151,7 +345,8 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "openEO — SAR terrain correction and improved Sentinel-2 viewing angles"
+      "search_title": "openEO — SAR terrain correction and improved Sentinel-2 viewing angles",
+      "inline": []
     },
     {
       "id": "gdal-3134",
@@ -160,8 +355,25 @@
         "https://github.com/OSGeo/gdal/blob/v3.13.4/NEWS.md",
         "https://pypi.org/project/GDAL/3.13.4/"
       ],
-      "approved_media": [],
-      "review_status": "pending",
+      "approved_media": [
+        {
+          "kind": "chart",
+          "file": "rpc.webp",
+          "sha256": "9c30a8d4b96b6206f257ea42ef3d573ca4e495659c3993b999f2c72fe20307fb",
+          "url": "https://github.com/OSGeo/gdal/blob/v3.13.4/alg/gdal_rpc.cpp#L516-L533",
+          "source": "https://github.com/OSGeo/gdal/blob/v3.13.4/alg/gdal_rpc.cpp#L516-L533",
+          "evidence": "https://github.com/OSGeo/gdal/blob/v3.13.3/alg/gdal_rpc.cpp#L516-L530",
+          "rights": "PRSG-chart",
+          "credit": "OSGeo · GDAL",
+          "after_p": 3,
+          "method": "Diff of tagged gdal_rpc.cpp files",
+          "changes": "Source comparison",
+          "changes_ko": "소스 비교",
+          "caption_en": "Selected DEM options copied when applicable. The change concerns CRS propagation. No accuracy test was performed.",
+          "caption_ko": "조건에 따라 복제되는 DEM 옵션 비교. 좌표계 설정 전달에 관한 변경이며 위치 정확도 실험은 수행하지 않았다."
+        }
+      ],
+      "review_status": "reviewed",
       "discovery_channels": [
         "publisher",
         "open-access",
@@ -170,15 +382,90 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "GDAL 3.13.4 — RPC transformer fix"
+      "search_title": "GDAL 3.13.4 — RPC transformer fix",
+      "inline": []
     },
     {
       "id": "duo",
       "sources": [
-        "https://arxiv.org/abs/2612.14840"
+        "https://arxiv.org/abs/2612.14840",
+        "https://arxiv.org/abs/2612.14840v1"
       ],
-      "approved_media": [],
-      "review_status": "pending",
+      "approved_media": [
+        {
+          "kind": "chart",
+          "file": "duo-object.webp",
+          "sha256": "faf4b428bd6dfa92bb0055a8c82fe599906eb20a0b1fb66d4441690084babd9a",
+          "after_p": 3,
+          "credit": "Spagnoli et al. · Table 3",
+          "source": "https://arxiv.org/pdf/2612.14840v1",
+          "url": "https://arxiv.org/pdf/2612.14840v1",
+          "evidence": "https://arxiv.org/pdf/2612.14840v1",
+          "rights": "PRSG-chart",
+          "method": "DUO   /   Object depth error on Replica · D-L1 (cm)   ·   lower is better",
+          "values": {
+            "Mean": [
+              2.49,
+              2.22,
+              3.3,
+              2.6
+            ]
+          },
+          "labels": [
+            "Full model",
+            "No objects",
+            "No coverage",
+            "No discovery"
+          ],
+          "sd": [
+            0.39,
+            0.23,
+            0.68,
+            0.43
+          ],
+          "changes": "PRSG plot",
+          "changes_ko": "PRSG 재시각화",
+          "caption_en": "Object depth error across three starts. Bars show means with ±1 SD. View counts vary.",
+          "caption_ko": "세 시작점에서의 객체 깊이 오차. 평균과 표준편차(±1)를 표시했다. 조건별 시점 수는 다르다."
+        },
+        {
+          "kind": "chart",
+          "file": "duo-scene.webp",
+          "sha256": "83e935e804f5327d144c23c012a3a5977a2b377c0c4ba1fdfa6fc3f11b238ba7",
+          "after_p": 4,
+          "credit": "Spagnoli et al. · Table 3",
+          "source": "https://arxiv.org/pdf/2612.14840v1",
+          "url": "https://arxiv.org/pdf/2612.14840v1",
+          "evidence": "https://arxiv.org/pdf/2612.14840v1",
+          "rights": "PRSG-chart",
+          "method": "DUO   /   Scene depth error on Replica · D-L1 (cm)   ·   lower is better",
+          "values": {
+            "Mean": [
+              0.67,
+              0.78,
+              1.22,
+              0.86
+            ]
+          },
+          "labels": [
+            "Full model",
+            "No objects",
+            "No coverage",
+            "No discovery"
+          ],
+          "sd": [
+            0.06,
+            0.03,
+            0.44,
+            0.03
+          ],
+          "changes": "PRSG plot",
+          "changes_ko": "PRSG 재시각화",
+          "caption_en": "Scene depth error across three starts. Bars show means with ±1 SD. View counts vary.",
+          "caption_ko": "세 시작점에서의 장면 전체 깊이 오차. 평균과 표준편차(±1)를 표시했다. 조건별 시점 수는 다르다."
+        }
+      ],
+      "review_status": "reviewed",
       "discovery_channels": [
         "publisher",
         "open-access",
@@ -187,16 +474,88 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "DUO — Object-centric active 3D mapping"
+      "search_title": "DUO: Detailing Unknown Objects via Active Mapping on Online Semantic Gaussian Splatting",
+      "arxiv": "2612.14840v1",
+      "inline": []
     },
     {
       "id": "conformal-3dgs",
       "sources": [
         "https://arxiv.org/abs/2612.15426",
-        "https://github.com/basakmelisocal/conformal-3dgs"
+        "https://github.com/basakmelisocal/conformal-3dgs",
+        "https://arxiv.org/abs/2612.15426v1"
       ],
-      "approved_media": [],
-      "review_status": "pending",
+      "approved_media": [
+        {
+          "kind": "chart",
+          "file": "calibration.webp",
+          "sha256": "c12e6fd2940db9c5769809e1f80ee3e8ecf77d0194b528b4863b7790a023c45a",
+          "after_p": 3,
+          "credit": "Ocal et al. · Table 2",
+          "source": "https://arxiv.org/pdf/2612.15426v1",
+          "url": "https://arxiv.org/pdf/2612.15426v1",
+          "evidence": "https://arxiv.org/pdf/2612.15426v1",
+          "rights": "PRSG-chart",
+          "method": "3DGS   /   Cost relative to a standard render · Relative runtime (×)",
+          "values": {
+            "Runtime": [
+              1,
+              0.98,
+              3.05,
+              4.92
+            ]
+          },
+          "labels": [
+            "Base",
+            "Visibility, sensitivity",
+            "Color",
+            "Depth + inverse depth"
+          ],
+          "sd": null,
+          "changes": "PRSG plot",
+          "changes_ko": "PRSG 재시각화",
+          "caption_en": "Across 19 scenes on an RTX A6000, one baseline render took 8.9 ms on average.",
+          "caption_ko": "RTX A6000에서 19개 장면의 기준 렌더링 시간은 시점당 평균 8.9 ms였다."
+        },
+        {
+          "kind": "chart",
+          "file": "retained.webp",
+          "sha256": "48ca403788ee25b57d1d67cc9c722b77dfe5c8b9f4d02948620ca78d9f1024b6",
+          "after_p": 4,
+          "credit": "Ocal et al. · Table 5",
+          "source": "https://arxiv.org/pdf/2612.15426v1",
+          "url": "https://arxiv.org/pdf/2612.15426v1",
+          "evidence": "https://arxiv.org/pdf/2612.15426v1",
+          "rights": "PRSG-chart",
+          "method": "Free space retained   /   Target violation rate 0.1% · Retained (%)",
+          "values": {
+            "T&T": [
+              16.9,
+              10.5,
+              27.5,
+              30
+            ],
+            "Replica": [
+              77.8,
+              71.8,
+              72.1,
+              90.8
+            ]
+          },
+          "labels": [
+            "WarpRF",
+            "PRIMU",
+            "var3DGS",
+            "Conformal 3D-GS"
+          ],
+          "sd": null,
+          "changes": "PRSG plot",
+          "changes_ko": "PRSG 재시각화",
+          "caption_en": "Selected methods. The reported violation rates for Conformal 3D-GS were 0.086% and 0.102%, respectively.",
+          "caption_ko": "일부 방법의 실제 자유 공간 보존율. Conformal 3D-GS의 관측 위반율은 각각 0.086%, 0.102%였다."
+        }
+      ],
+      "review_status": "reviewed",
       "discovery_channels": [
         "publisher",
         "open-access",
@@ -205,12 +564,15 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "3DGS uncertainty calibration — Conformal Prediction"
+      "search_title": "Conformal Uncertainty Calibration for 3D Gaussian Splatting",
+      "arxiv": "2612.15426v1",
+      "inline": []
     }
   ],
   "policy": "balanced",
   "review_date": "2026-12-13",
   "policy_evidence": [
     "https://dataspace.copernicus.eu/terms-and-conditions"
-  ]
+  ],
+  "revision": "001-v3-01"
 }

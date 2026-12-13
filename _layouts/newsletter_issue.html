@@ -9,3 +9,4 @@ layout: default
 {% assign issues = site.pages | where: "newsletter_issue", true | where: "lang", page.lang | sort: "issue_date" %}
 <nav class="nl-pager" aria-label="Issue navigation">{% for issue in issues %}{% if issue.url == page.url %}{% unless forloop.first %}{% assign prev = forloop.index0 | minus: 1 %}<a href="{{ issues[prev].url | relative_url }}">Previous issue</a>{% endunless %}<a href="{% if page.lang == 'ko' %}{{ '/ko/newsletter/' | relative_url }}{% else %}{{ '/newsletter/' | relative_url }}{% endif %}">All issues</a>{% unless forloop.last %}{% assign nxt = forloop.index0 | plus: 1 %}<a href="{{ issues[nxt].url | relative_url }}">Next issue</a>{% endunless %}{% endif %}{% endfor %}</nav>
 </section>
+<script defer src="{{ '/assets/js/newsletter-gallery.js' | relative_url }}"></script>

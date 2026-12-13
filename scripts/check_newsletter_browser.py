@@ -1,4 +1,5 @@
-import os
+import os,json,time
+seen={}
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 base=os.environ.get('NEWSLETTER_BASE','http://127.0.0.1:8000').rstrip('/')
@@ -16,7 +17,35 @@ with sync_playwright() as pw:
             page.locator('[data-mode="articles"]').click()
             assert page.locator('[data-panel="articles"]').is_visible()
             for url in urls:
-                response=page.goto(base+url,wait_until='domcontentloaded')
+                volume=url.strip('/').split('/')[-1]
+                manifest=json.loads(Path('newsletter-media/'+volume+'.json').read_text())
+                revision=manifest.get('revision')
+                for attempt in range(7):
+                    response=page.goto(base+url+('?rev='+revision if revision else ''),wait_until='domcontentloaded')
+                    if not revision or page.locator('[data-media-revision="'+revision+'"]').count(): break
+                    if attempt==6: raise AssertionError('Stale deployment '+url)
+                    time.sleep(6)
+                actual=page.locator('.nl-body article[id]').evaluate_all('''nodes=>Object.fromEntries(nodes.map(a=>[a.id,[...a.querySelectorAll("img,iframe,video")].map(x=>x.getAttribute("src"))]))''')
+                assert set(actual)=={a['id'] for a in manifest['articles']}
+                for article in manifest['articles']:
+                    aid=article['id']; assets=actual[aid]
+                    expected=article.get('approved_media',[])+article.get('approved_data',[])
+                    reviewed=page.locator('#'+aid+' [data-reviewed]')
+                    assert reviewed.count()==len(expected),(aid,assets)
+                    if 'inline' in article:
+                        assert all(s in assets for s in article['inline']) and len(assets)==len(expected)+len(article['inline']),(aid,assets)
+                    for spec in article.get('approved_media',[]):
+                        if 'file' in spec: assert any(s.endswith('/'+spec['file']) for s in assets)
+                        if spec['kind'] in ('vimeo','youtube'): assert any(s.endswith('/'+spec['url']) for s in assets)
+                    if not assets: print('::warning::No visual',aid)
+                assert seen.setdefault(volume,actual)==actual,(url,'media mismatch')
+                print('Media',url,{k:len(v) for k,v in actual.items()})
+                for frame in page.locator('.nl-body iframe').all():
+                    frame.scroll_into_view_if_needed()
+                    print('Embed',frame.get_attribute('src'),'playback unconfirmed')
+                for video in page.locator('.nl-body video').all():
+                    video.evaluate('v=>new Promise((ok,fail)=>{if(v.readyState)return ok();v.onloadedmetadata=ok;v.onerror=fail;v.load();setTimeout(fail,12000)})')
+
                 assert response and response.ok,url
                 assert page.locator('.nl-body article[id]').count()>0
                 assert page.locator('#editorial-statistics-notes').count()==0
@@ -25,6 +54,11 @@ with sync_playwright() as pw:
                     img.scroll_into_view_if_needed()
                     img.evaluate("(el) => el.decode()")
                     assert img.evaluate("(el) => el.naturalWidth > 0")
+                first=page.locator('.nl-body figure img').first
+                if first.count():
+                    first.click()
+                    page.locator('.nl-gallery[open]').wait_for(timeout=5000)
+                    page.keyboard.press('Escape')
                 target=url.removeprefix('/ko') if prefix else '/ko'+url
                 assert page.locator('.language-switcher a[href="'+target+'"]').count()>0
                 response=page.goto(base+target,wait_until='domcontentloaded')

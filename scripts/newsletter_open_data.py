@@ -15,11 +15,22 @@ def render(raw, spec, target):
             x=[r[spec['x']] for r in rows]; y=[float(r[spec['y']]) for r in rows]
             if not all(math.isfinite(v) for v in y): raise ValueError('Nonfinite values')
             if kind!='bar': x=[float(v) for v in x]
+            if kind!='bar' and not all(map(math.isfinite,x)): raise ValueError('Invalid x')
             if kind=='bar' and len(x)>50: raise ValueError('Too many categories')
             getattr(ax,kind if kind!='line' else 'plot')(x,y)
             ax.set_xlabel(spec['xlabel']); ax.set_ylabel(spec['ylabel'])
         elif kind=='geojson':
-            d=json.loads(raw); features=d['features']
+            d=json.loads(raw)
+            if 'crs' in d and 'CRS84' not in str(d['crs']): raise ValueError('Require CRS84')
+            count=0
+            def check(coords):
+                nonlocal count
+                if isinstance(coords[0],list):
+                    for part in coords: check(part)
+                else:
+                    count+=1
+                    if count>250000 or not (-180<=coords[0]<=180 and -90<=coords[1]<=90): raise ValueError('Invalid coordinates')
+            features=d['features']
             if not 1<=len(features)<=10000: raise ValueError('Feature limit')
             def draw(g):
                 t,c=g['type'],g['coordinates']
@@ -30,7 +41,7 @@ def render(raw, spec, target):
                 elif t in ('MultiPolygon','MultiLineString'):
                     for part in c: draw({'type':t[5:],'coordinates':part})
                 else: raise ValueError('Unsupported geometry')
-            for f in features: draw(f['geometry'])
+            for f in features: check(f['geometry']['coordinates']); draw(f['geometry'])
             ax.set_xlabel('Longitude (deg)'); ax.set_ylabel('Latitude (deg)')
             ax.set_aspect('equal',adjustable='datalim')
         else: raise ValueError('Unsupported visualization')
@@ -51,7 +62,8 @@ def main(path):
                 if s['rights'] not in ('CC0-1.0','CC-BY-4.0','CC-BY-SA-4.0','public-domain'): raise ValueError('Data adaptation rights not approved')
                 from newsletter_media import safe_url
                 safe_url(s['source']); safe_url(s['evidence'])
-                raw,_=fetch(s['url'],10_000_000)
+                from newsletter_v3 import cached
+                raw=cached(ROOT,v,s,fetch,10_000_000)
                 digest=hashlib.sha256(raw).hexdigest()
                 if s.get('sha256') and s['sha256']!=digest: raise ValueError('Dataset checksum changed')
                 key=hashlib.sha256((digest+json.dumps(s,sort_keys=True)).encode()).hexdigest()[:16]
@@ -69,11 +81,12 @@ def main(path):
             figures=[]
             for s,rel,digest in blocks.get(aid,[]):
                 e=html.escape; label='PRSG visualization of public data; not original paper figure' if lang=='en' else 'PRSG 공개 데이터 시각화; 원 논문 Figure 아님'
-                figures.append(f'<figure class="nl-figure"><img loading="lazy" src="/{rel}" alt="{e(s["caption_"+lang])}"><figcaption>{label}. {e(s["caption_"+lang])} · {e(s["method"])} · {e(s["credit"])} · <a href="{e(s["evidence"])}">{e(s["rights"])}</a> · <a href="{e(s["source"])}">Data source</a> · SHA256: {digest}</figcaption></figure>')
+                figures.append(f'<figure class="nl-figure" data-reviewed="data"><img loading="lazy" src="/{rel}" alt="{e(s["caption_"+lang])}"><figcaption>{label}. {e(s["caption_"+lang])} · {e(s["method"])} · {e(s["credit"])} · <a href="{e(s["evidence"])}">{e(s["rights"])}</a> · <a href="{e(s["source"])}">Data source</a> · SHA256: {digest}</figcaption></figure>')
             if figures:
                 pattern=r'(<article id="'+re.escape(aid)+r'">.*?)(</article>)'
                 content,n=re.subn(pattern,lambda m:m[1]+start+'\n'+'\n'.join(figures)+'\n'+end+m[2],content,count=1,flags=re.S)
                 if n!=1: raise ValueError('Missing article '+aid)
         p.write_text(content)
     print(json.dumps(report,ensure_ascii=False))
+    if any(r['status']=='skipped' for r in report): raise ValueError('Missing approved data')
 if __name__=='__main__': main(sys.argv[1])

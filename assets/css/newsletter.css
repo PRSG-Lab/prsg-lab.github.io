@@ -1,2 +1,15 @@
 .nl [hidden]{display:none!important}.nl-tabs,.nl-pager{display:flex;gap:1rem;flex-wrap:wrap;margin:1.2rem 0}.nl button,.nl input,.nl select{font:inherit;padding:.5rem;border:1px solid #8795a1;border-radius:4px;background:transparent;color:inherit}.nl button{cursor:pointer}.nl button[aria-pressed=true]{background:#345d78;color:white}.nl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.nl-card{border:1px solid #a5afb8;border-radius:5px;padding:1rem;overflow-wrap:anywhere}.nl-latest{grid-column:1/-1;display:flex;gap:1.5rem;align-items:center}.nl-cover{max-width:100%;height:auto;object-fit:contain}.nl-latest .nl-cover{max-width:240px}.nl-filters{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end}.nl-filters label{display:grid;gap:.3rem;min-width:0}.nl-filters input,.nl-filters select{max-width:100%}.nl-tags{font-size:.85em;color:inherit;opacity:.8}.nl-reading{display:grid;grid-template-columns:minmax(140px,1fr) minmax(0,4fr);gap:1.5rem}.nl-toc{position:sticky;top:1rem;align-self:start}.nl-body img,.nl-body video{max-width:100%;height:auto}.nl-body{overflow-wrap:anywhere}.nl-body article,.nl-body section{scroll-margin-top:2rem}.nl-pager{justify-content:space-between}@media(max-width:720px){.nl-grid{grid-template-columns:1fr}.nl-latest{display:block}.nl-reading{display:block}.nl-toc{position:static}.nl-filters label{width:100%}}
 .nl-figure{margin:1.5rem 0}.nl-figure img{display:block;width:100%;height:auto}.nl-figure figcaption{font-size:.85rem;line-height:1.5;margin-top:.5rem}.nl-video{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0}.nl-figure a:focus-visible{outline:2px solid #345d78}
+.nl-body figure img{cursor:zoom-in}
+.nl-body figcaption,.nl-gallery p{overflow-wrap:anywhere}
+.nl-gallery{width:min(94vw,1400px);max-height:92dvh;border:0;border-radius:12px;padding:12px;color:#182f42;background:#fff}
+.nl-gallery::backdrop{background:#07182cdb}
+.nl-gallery div{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.nl-gallery button{font:inherit;font-size:21px;background:#eef3f6;color:#123047;border:0;border-radius:6px;min-width:38px;min-height:40px;cursor:pointer}
+.nl-gallery a{margin-left:auto}
+.nl-gallery img{display:block;max-height:68dvh;max-width:100%;margin:auto;object-fit:contain}
+.nl-gallery p{font-size:14px;line-height:1.6;margin:10px auto}
+.nl-body [data-compare]{display:grid}
+.nl-body [data-compare] img{grid-area:1/1;width:100%;height:auto}
+.nl-body [data-compare] img:nth-of-type(2){clip-path:inset(0 0 0 var(--split,50%))}
+.nl-body [data-compare]+input{width:100%}
