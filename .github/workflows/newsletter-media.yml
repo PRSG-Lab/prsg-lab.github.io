@@ -1,0 +1,33 @@
+name: Newsletter media discovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'newsletter-media/*.json'
+      - '.github/workflows/newsletter-media.yml'
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/newsletter-media-requirements.txt
+      - run: |
+          python -m py_compile scripts/newsletter_media.py
+          mkdir -p media-reports
+          for manifest in newsletter-media/vol-*.json; do
+            python scripts/newsletter_media.py "$manifest"
+            mv media-discovery-report.json "media-reports/$(basename "$manifest")"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: newsletter-media-candidates
+          path: media-reports/
