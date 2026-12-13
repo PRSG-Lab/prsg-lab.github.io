@@ -17,6 +17,10 @@ exclude:
   - README.ko.md
   - Gemfile
   - Gemfile.lock
+  - scripts
+  - newsletter-media
+  - media-reports
+  - media-discovery-report.json
 plugins:
     - jekyll-sitemap
     - jekyll-seo-tag
