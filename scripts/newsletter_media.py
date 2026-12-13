@@ -67,6 +67,7 @@ def main():
     for article in m['articles']:
         aid=article['id']
         if not re.fullmatch(r'[a-z0-9-]+',aid): raise ValueError('Invalid article ID')
+        if args.apply and v!='001' and ('inline' not in article or not m.get('revision')): raise ValueError('Declare inline assets and revision')
         for source in ([] if args.apply else article.get('sources',[])):
             try: report.extend(dict(x,article=aid) for x in discover(source))
             except Exception as e: report.append({'article':aid,'source':source,'error':str(e)})
@@ -105,7 +106,7 @@ def main():
                 failures.append({'article':aid,'url':item.get('url'),'error':str(e)})
     Path('media-discovery-report.json').write_text(json.dumps({'volume':v,'candidates':report,'approved':approved,'approval_failures':failures},ensure_ascii=False,indent=2))
     if failures: raise ValueError('Approved media validation failed; see report')
-    if not args.apply or not approved: return
+    if not args.apply: return
     outputs=[]
     for lang,prefix in [('en',''),('ko','ko/')]:
         path=ROOT/f'{prefix}newsletter/vol-{v}/index.html'
@@ -114,7 +115,8 @@ def main():
             if not re.fullmatch('[a-zA-Z0-9-]+',m['revision']): raise ValueError('Invalid revision')
             content=re.sub(r'<span hidden data-media-revision="[^"]+"></span>','',content)
             content+=f'<span hidden data-media-revision="{m["revision"]}"></span>'
-        for aid,items in approved.items():
+        for a in m['articles']:
+            aid=a['id']; items=approved.get(aid,[])
             marker=f'<!-- original-media:{aid} -->'
             end=f'<!-- /original-media:{aid} -->'
             content=re.sub(re.escape(marker)+r'.*?'+re.escape(end),'',content,flags=re.S)

@@ -13,3 +13,6 @@
 .nl-body [data-compare] img{grid-area:1/1;width:100%;height:auto}
 .nl-body [data-compare] img:nth-of-type(2){clip-path:inset(0 0 0 var(--split,50%))}
 .nl-body [data-compare]+input{width:100%}
+.nl-demos{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.nl-demos a{display:inline-block;color:#085959;background:#e9f6f3;border:1px solid #b5dcd5;border-radius:6px;padding:.55rem .8rem;font-weight:600;font-size:.92rem;text-decoration:none}
+.nl-demos a:hover,.nl-demos a:focus-visible{color:white;background:#075957}

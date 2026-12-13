@@ -42,7 +42,13 @@ with sync_playwright() as pw:
                 print('Media',url,{k:len(v) for k,v in actual.items()})
                 for frame in page.locator('.nl-body iframe').all():
                     frame.scroll_into_view_if_needed()
-                    print('Embed',frame.get_attribute('src'),'playback unconfirmed')
+                    src=frame.get_attribute('src')
+                    player=frame.element_handle().content_frame()
+                    try:
+                        player.locator('video').first.wait_for(state='attached',timeout=6000)
+                        print('Embedded player detected',src,'playback not requested')
+                    except Exception:
+                        print('::warning::Check external player manually',src)
                 for video in page.locator('.nl-body video').all():
                     video.evaluate('v=>new Promise((ok,fail)=>{if(v.readyState)return ok();v.onloadedmetadata=ok;v.onerror=fail;v.load();setTimeout(fail,12000)})')
 

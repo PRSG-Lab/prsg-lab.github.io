@@ -73,7 +73,7 @@ def spatial(path,spec,target):
         if not 1<=len(mesh.faces)<=150000: raise ValueError('Subset mesh')
         ax.remove(); ax=fig.add_subplot(projection='3d')
         ax.plot_trisurf(*mesh.vertices.T,triangles=mesh.faces,cmap='terrain')
-        ax.set_box_aspect(mesh.extents)
+        ax.set_box_aspect(np.array(mesh.extents, dtype=float, copy=True))
     else: raise ValueError('Unsupported format')
     if kind not in ('.obj','.glb'): ax.set_aspect('equal')
     ax.set_title(spec['title']); ax.set_xlabel(spec['crs']); fig.savefig(target,dpi=165); plt.close(fig)

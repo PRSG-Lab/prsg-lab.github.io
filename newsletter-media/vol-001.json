@@ -389,7 +389,8 @@
       "id": "duo",
       "sources": [
         "https://arxiv.org/abs/2612.14840",
-        "https://arxiv.org/abs/2612.14840v1"
+        "https://arxiv.org/abs/2612.14840v1",
+        "https://rvp-group.github.io/duo-detailing-unknown-objects/"
       ],
       "approved_media": [
         {
@@ -574,5 +575,5 @@
   "policy_evidence": [
     "https://dataspace.copernicus.eu/terms-and-conditions"
   ],
-  "revision": "001-v3-01"
+  "revision": "001-v3-02"
 }
