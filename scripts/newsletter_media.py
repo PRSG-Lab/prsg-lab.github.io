@@ -66,7 +66,7 @@ def main():
         for item in article.get('approved_media',[]):
             try:
                 if not all(item.get(k) for k in ('url','source','credit','rights','evidence','caption_en','caption_ko')): raise ValueError('Missing editorial approval metadata')
-                if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC-BY-NC-4.0','CC-BY-NC-SA-4.0','CC-BY-ND-4.0','CC-BY-NC-ND-4.0','CC0-1.0','explicit-permission','official-embed'): raise ValueError('Unsupported rights')
+                if item['rights'] not in ('CC-BY-4.0','CC-BY-SA-4.0','CC-BY-NC-4.0','CC-BY-NC-SA-4.0','CC-BY-ND-4.0','CC-BY-NC-ND-4.0','CC0-1.0','CC-BY-SA-3.0-IGO','explicit-permission','official-embed'): raise ValueError('Unsupported rights')
                 safe_url(item['source']); safe_url(item['evidence'])
                 if '-NC-' in item['rights'] and not item.get('noncommercial_confirmed'): raise ValueError('Noncommercial use must be confirmed')
                 if item['rights']=='explicit-permission' and not item.get('permission_scope'): raise ValueError('Permission scope required')
