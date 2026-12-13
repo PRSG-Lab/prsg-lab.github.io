@@ -1,0 +1,44 @@
+[
+  {
+    "article": "loopmap",
+    "file": "loopmap-ate.svg",
+    "caption": "KITTI 00 ATE 비교. 기존 기사에 인용된 저자 보고 수치로 편집부 재작성.",
+    "source": "https://facebookresearch.github.io/loopmap/",
+    "rights": "Original editorial visualization; underlying source not independently reverified in this revision"
+  },
+  {
+    "article": "loopmap",
+    "file": "loopmap-flow.svg",
+    "caption": "반복 추론의 단순화된 편집부 개념도. Transformer 단계는 반복 적용된다.",
+    "source": "https://arxiv.org/abs/2612.10865",
+    "rights": "Original editorial visualization; underlying source not independently reverified in this revision"
+  },
+  {
+    "article": "vega",
+    "file": "vega-flow.svg",
+    "caption": "기사 설명에 기반한 편집부 개념도. 실제 내부 아키텍처가 아니다.",
+    "source": "https://nianticspatial.com/blog/vega",
+    "rights": "Original editorial visualization; underlying source not independently reverified in this revision"
+  },
+  {
+    "article": "metromesh",
+    "file": "metromesh-flow.svg",
+    "caption": "관측 기하와 생성형 보완의 관계를 나타낸 편집부 개념도.",
+    "source": "https://metro-mesh.github.io/",
+    "rights": "Original editorial visualization; underlying source not independently reverified in this revision"
+  },
+  {
+    "article": "artec-studio-27",
+    "file": "artec-flow.svg",
+    "caption": "점군 검사 일반 워크플로. 실제 제품 화면이 아니다.",
+    "source": "https://support.artec3d.com/hc/en-us/articles/41376972606994-Artec-Studio-27-Release-Notes",
+    "rights": "Original editorial visualization; underlying source not independently reverified in this revision"
+  },
+  {
+    "article": "geoai-playbook",
+    "file": "geoai-flow.svg",
+    "caption": "기사에 소개된 공간 머신러닝 절차의 편집부 개념도.",
+    "source": "https://dataspace.copernicus.eu/news/2026-12-9-new-geospatial-ai-playbook-guide-across-machine-learning-workflow",
+    "rights": "Original editorial visualization; underlying source not independently reverified in this revision"
+  }
+]
