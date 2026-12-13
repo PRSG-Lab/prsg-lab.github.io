@@ -35,3 +35,35 @@ jobs:
         with:
           name: newsletter-media-candidates
           path: media-reports/
+
+  publish:
+    needs: discover
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    concurrency:
+      group: newsletter-media-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/newsletter-media-requirements.txt
+      - name: Render approved media
+        run: |
+          for manifest in newsletter-media/vol-*.json; do
+            python scripts/newsletter_media.py "$manifest" --apply
+          done
+      - name: Validate bilingual pages
+        run: python scripts/validate_newsletter.py
+      - name: Commit approved assets only
+        run: |
+          git add -- assets/newsletter newsletter ko/newsletter
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "PRSG newsletter bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish approved newsletter media"
+          git push
