@@ -43,9 +43,21 @@
       "sources": [
         "https://dataspace.copernicus.eu/news/2026-12-9-product-update-water-snow-and-ice-portfolio"
       ],
-      "approved_media": [],
-      "review_status": "link-only",
-      "review_note": "CDSE portal terms distinguish open EO data from portal images; redistribution of portal images not granted."
+      "approved_media": [
+        {
+          "kind": "image",
+          "url": "https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2024/11/earth_from_space_clouds_or_snow/26427010-1-eng-GB/Earth_from_Space_Clouds_or_snow.jpg",
+          "source": "https://www.esa.int/ESA_Multimedia/Images/2024/11/Earth_from_Space_Clouds_or_snow",
+          "credit": "Contains modified Copernicus Sentinel data (2024), processed by ESA",
+          "rights": "CC-BY-SA-3.0-IGO",
+          "evidence": "https://commons.wikimedia.org/wiki/File:Earth_from_Space-_Clouds_or_snow%3F_ESA503505_-_Earth_from_Space_Clouds_or_snow.jpg",
+          "preserve_original": true,
+          "caption_en": "Context illustration (2024): Sentinel-2 true-colour and SWIR composite distinguish clouds from snow in the Australian Alps. Not a result of the December 2026 HR-WSI update.",
+          "caption_ko": "참고 영상(2024년): 호주 알프스의 Sentinel-2 자연색 및 SWIR 합성영상으로 구름과 적설을 구분한 사례. 2026년 12월 HR-WSI 업데이트의 직접 산출물은 아님."
+        }
+      ],
+      "review_status": "approved-context-image",
+      "review_note": "ESA image-specific CC BY-SA 3.0 IGO evidence on Commons; preserve original; contextual illustration only."
     },
     {
       "id": "geoai-playbook",
