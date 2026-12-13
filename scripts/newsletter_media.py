@@ -42,6 +42,15 @@ def discover(source):
         if re.search(r'logo|favicon|sprite|tracking|googletagmanager|analytics|avatar|social-icon',candidate,re.I): continue
         if tag.name=='iframe' and urlsplit(candidate).hostname not in ('www.youtube.com','www.youtube-nocookie.com','player.vimeo.com'): continue
         out.append({'url':candidate,'kind':tag.name,'alt':tag.get('alt',''),'source':source,'status':'unreviewed'})
+    # License signals are evidence candidates, not permission decisions.
+    signals=[]
+    for tag in soup.select('a[href], link[href]'):
+        href=urljoin(url,tag.get('href',''))
+        label=tag.get_text(' ',strip=True)
+        if re.search(r'creativecommons.org/licenses/|creativecommons.org/publicdomain/|license|copyright|terms of use',href+' '+label,re.I):
+            signals.append({'url':href,'label':label[:250]})
+    for item in out:
+        item['rights_signals']=signals[:15]
     return out[:80]
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('manifest'); ap.add_argument('--apply',action='store_true'); args=ap.parse_args()
