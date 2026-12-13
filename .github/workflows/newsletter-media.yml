@@ -8,6 +8,7 @@ on:
       - '.github/workflows/newsletter-media.yml'
       - 'scripts/newsletter_media.py'
       - 'scripts/test_newsletter_media.py'
+      - 'scripts/discover_research_media.py'
 permissions:
   contents: read
 jobs:
@@ -29,6 +30,7 @@ jobs:
           for manifest in newsletter-media/vol-*.json; do
             python scripts/newsletter_media.py "$manifest"
             mv media-discovery-report.json "media-reports/$(basename "$manifest")"
+            python scripts/discover_research_media.py "$manifest" "media-reports/research-$(basename "$manifest")"
           done
       - uses: actions/upload-artifact@v4
         if: always()
