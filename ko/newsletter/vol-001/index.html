@@ -8,6 +8,8 @@ newsletter_issue: true
 issue_date: "2026-12-13"
 summary: "반복 추론 기반 SfM, metric 3D 공간 AI, 희소 항공영상 도시 모델링과 원격탐사·점군 처리의 최신 동향"
 volume: "001"
+cover: "/assets/newsletter/vol-001/cover.svg"
+cover_alt: "PRSG Weekly Vol. 001 editorial cover"
 sections: [{"id":"cover-stories","title":"01. Cover Stories"},{"id":"technology-watch","title":"02. Technology Watch"},{"id":"research-highlights","title":"03. Research Highlights"},{"id":"open-data-resources","title":"04. Open Data & Resources"},{"id":"research-perspectives","title":"05. Research Perspectives"},{"id":"editors-picks","title":"06. Editor's Picks"},{"id":"editorial-statistics-notes","title":"07. Editorial Statistics & Notes"}]
 articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설계한 Structure-from-Motion","summary":"동일 Transformer를 반복 적용해 영상 간 전역 기하 정보 전달과 카메라 추정을 개선한다.","content_type":"research","featured":true,"primary_domain":"Photogrammetry","secondary_domains":["3D Reconstruction"],"keywords":["SfM","VGGT","Transformer","camera pose","iterative refinement"]},{"id":"vega","title":"Niantic Vega — 도시 규모의 metric 3D와 시각 위치결정","summary":"영상 기반 메시와 Gaussian splat, 시각 위치결정 기능을 통합하는 물리 AI 모델이 공개됐다.","content_type":"technology","featured":true,"primary_domain":"Digital Twin & Spatial Computing","secondary_domains":["3D Reconstruction","Construction & Infrastructure"],"keywords":["metric reconstruction","3DGS","visual localization","physical AI","digital twin"]},{"id":"metromesh","title":"MetroMesh — 희소 항공영상에서 도시 메시 생성","summary":"관측 기하에 고정된 voxel completion으로 건물 차폐 영역을 보완하는 생성형 도시 모델링 연구이다.","content_type":"research","featured":true,"primary_domain":"3D Reconstruction","secondary_domains":["Photogrammetry","Digital Twin & Spatial Computing"],"keywords":["aerial imagery","mesh","voxel completion","occlusion","generative model"]},{"id":"artec-studio-27","title":"Artec Studio 27 — 점군 검사와 Gaussian splat의 통합","summary":"대형 점군 렌더링, CAD 대비 거리 지도, 사진·영상 기반 splat 기능을 추가했다.","content_type":"technology","featured":false,"primary_domain":"LiDAR & Point Cloud Metrology","secondary_domains":["Construction & Infrastructure","3D Reconstruction"],"keywords":["point cloud","CAD comparison","3D scanning","Gaussian splatting"]},{"id":"openeo","title":"openEO — SAR 지형 보정 및 Sentinel-2 관측각 개선","summary":"gamma0 RTC 처리와 상세 관측각, 동기 Zarr 출력을 지원한다.","content_type":"technology","featured":false,"primary_domain":"Remote Sensing","secondary_domains":["GIS & GeoAI"],"keywords":["SAR","gamma0","RTC","Sentinel-2","Zarr"]},{"id":"gdal-3134","title":"GDAL 3.13.4 — RPC 변환기 관련 수정","summary":"공간 데이터 처리 라이브러리의 유지보수 버전에 RPC_DEM_SRS 관련 수정이 포함됐다.","content_type":"technology","featured":false,"primary_domain":"GIS & GeoAI","secondary_domains":["Photogrammetry","Remote Sensing"],"keywords":["GDAL","RPC","DEM","CRS","raster"]},{"id":"duo","title":"DUO — 객체 중심의 능동적 3D 매핑","summary":"Semantic 3DGS 지도에서 객체의 관측 완성도에 따라 다음 촬영 시점을 결정한다.","content_type":"research","featured":false,"primary_domain":"Surveying & Geodesy","secondary_domains":["3D Reconstruction","Construction & Infrastructure"],"keywords":["active mapping","RGB-D","semantic 3DGS","next best view"]},{"id":"conformal-3dgs","title":"3DGS 불확도 보정 — Conformal Prediction","summary":"새로운 시점에서의 영상 예측 불확도를 통계적으로 보정하고 의사결정에 활용한다.","content_type":"research","featured":false,"primary_domain":"3D Reconstruction","secondary_domains":["LiDAR & Point Cloud Metrology"],"keywords":["3DGS","conformal prediction","uncertainty","view selection"]},{"id":"water-snow-ice","title":"Copernicus HR-WSI — 10년 수계·적설·빙설 자료","summary":"2016~2025년의 고해상도 수계·적설·빙설 제품 전체 아카이브를 CDSE에서 제공한다.","content_type":"resource","featured":false,"primary_domain":"Remote Sensing","secondary_domains":["GIS & GeoAI"],"keywords":["Copernicus","water","snow","ice","time series"]},{"id":"geoai-playbook","title":"Geospatial AI Playbook — EO 머신러닝 재현성 가이드","summary":"참조 데이터 구축부터 공간 분할, 모델 배포 및 검증까지 연결한 공식 가이드이다.","content_type":"resource","featured":false,"primary_domain":"GIS & GeoAI","secondary_domains":["Remote Sensing"],"keywords":["GeoAI","openEO","spatial split","ONNX","validation"]}]
 ---
@@ -28,6 +30,8 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>종합하면 LoopMap은 학습 기반 복원의 장점과 전통적 반복 추정의 장점을 연결하려는 시도이다. 공개된 모델과 코드는 재현성 측면에서 유용하지만, 현장 적용에서는 GPU 메모리, 반복 횟수에 따른 지연, 실제 좌표계와의 정합, 독립 검사점에 의한 절대 정확도 평가가 필요하다. 이번 발표는 사전논문이며 독립적인 측량 성능 인증을 의미하지 않는다.</p>
 <p>관련 분야: 3D Reconstruction · Keywords: SfM, VGGT, Transformer, camera pose, iterative refinement</p>
 <p>원문: <a href="https://arxiv.org/abs/2612.10865">논문</a> · <a href="https://facebookresearch.github.io/loopmap/">원본 도식·7분 33초 설명 영상·대화형 복원 비교 및 코드/가중치 링크</a></p>
+<figure class="nl-figure"><a href="/assets/newsletter/vol-001/loopmap-ate.svg"><img loading="lazy" src="/assets/newsletter/vol-001/loopmap-ate.svg" alt="KITTI 00 ATE 비교. 기존 기사에 인용된 저자 보고 수치로 편집부 재작성."></a><figcaption>KITTI 00 ATE 비교. 기존 기사에 인용된 저자 보고 수치로 편집부 재작성. <a href="https://facebookresearch.github.io/loopmap/">출처</a></figcaption></figure>
+<figure class="nl-figure"><a href="/assets/newsletter/vol-001/loopmap-flow.svg"><img loading="lazy" src="/assets/newsletter/vol-001/loopmap-flow.svg" alt="반복 추론의 단순화된 편집부 개념도. Transformer 단계는 반복 적용된다."></a><figcaption>반복 추론의 단순화된 편집부 개념도. Transformer 단계는 반복 적용된다. <a href="https://arxiv.org/abs/2612.10865">출처</a></figcaption></figure>
 </article>
 <article id="vega">
 <h3>Niantic Vega — 도시 규모의 metric 3D와 시각 위치결정</h3>
@@ -42,6 +46,8 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>Vega는 12월 8일 기준 맞춤형 연동 형태의 초기 접근을 제공하며 일반 제공은 2027년 1월 예정이라고 발표했다. 공개 가중치나 범용 독립 실행형 SDK가 제공되었다고 해석해서는 안 된다. 공식 시연은 대규모 현실 공간 표현의 발전 방향을 파악하기에 유용하며, 토목 시설관리에서는 재현 가능한 위치 및 표면 정확도 검증이 실제 활용의 핵심 전제이다.</p>
 <p>관련 분야: 3D Reconstruction; Construction &amp; Infrastructure · Keywords: metric reconstruction, 3DGS, visual localization, physical AI, digital twin</p>
 <p>원문: <a href="https://nianticspatial.com/blog/vega">공식 발표</a> · <a href="https://www.nianticspatial.com/blog/vega-localization">공식 위치결정 기술 소개</a> · <a href="https://www.youtube.com/watch?v=HvVPLXxZYrw">공식 시연 영상</a></p>
+<figure class="nl-figure"><a href="/assets/newsletter/vol-001/vega-flow.svg"><img loading="lazy" src="/assets/newsletter/vol-001/vega-flow.svg" alt="기사 설명에 기반한 편집부 개념도. 실제 내부 아키텍처가 아니다."></a><figcaption>기사 설명에 기반한 편집부 개념도. 실제 내부 아키텍처가 아니다. <a href="https://nianticspatial.com/blog/vega">출처</a></figcaption></figure>
+<figure class="nl-figure"><iframe class="nl-video" src="https://www.youtube-nocookie.com/embed/HvVPLXxZYrw" title="Niantic Vega official demonstration" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><figcaption>기존 기사에 수록된 공식 시연 영상 링크. 임베드 재생 여부 미검증. <a href="https://www.youtube.com/watch?v=HvVPLXxZYrw">YouTube에서 보기</a></figcaption></figure>
 </article>
 <article id="metromesh">
 <h3>MetroMesh — 희소 항공영상에서 도시 메시 생성</h3>
@@ -56,6 +62,7 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>공식 페이지의 비행 시점 영상은 도시 규모 모델의 연속성과 외관을 살펴보기 좋다. 그러나 12월 13일 확인 당시 코드 항목은 공개 예정으로 표시되어 있어, 논문과 시연을 확인하는 단계와 실제 재현 가능한 구현을 확보하는 단계를 구별해야 한다. 향후 생성형 3차원 모델을 측량 업무에 도입할 때는 관측 기반 표면과 생성 기반 표면을 구분하는 provenance가 중요해질 것으로 판단된다.</p>
 <p>관련 분야: Photogrammetry; Digital Twin &amp; Spatial Computing · Keywords: aerial imagery, mesh, voxel completion, occlusion, generative model</p>
 <p>원문: <a href="https://arxiv.org/abs/2612.13005">논문</a> · <a href="https://metro-mesh.github.io/">원본 비교 그림·비행 시연·방법 도식</a></p>
+<figure class="nl-figure"><a href="/assets/newsletter/vol-001/metromesh-flow.svg"><img loading="lazy" src="/assets/newsletter/vol-001/metromesh-flow.svg" alt="관측 기하와 생성형 보완의 관계를 나타낸 편집부 개념도."></a><figcaption>관측 기하와 생성형 보완의 관계를 나타낸 편집부 개념도. <a href="https://metro-mesh.github.io/">출처</a></figcaption></figure>
 </article>
 </section>
 
@@ -69,6 +76,7 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>다만 거리 지도는 정합 방식과 참조 모델, 거리 정의에 따라 달라진다. 장비의 보정 상태와 정합 잔차, 데이터 밀도, 측정 불확도를 확인하지 않은 상태에서 시각적인 색상만으로 시공 오차를 확정해서는 안 된다. 상용 소프트웨어이며 독립 정확도 평가나 라이선스 비용은 이번 호에서 확인하지 않았다.</p>
 <p>관련 분야: Construction &amp; Infrastructure; 3D Reconstruction · Keywords: point cloud, CAD comparison, 3D scanning, Gaussian splatting</p>
 <p>원문: <a href="https://support.artec3d.com/hc/en-us/articles/41376972606994-Artec-Studio-27-Release-Notes">공식 릴리스 노트</a></p>
+<figure class="nl-figure"><a href="/assets/newsletter/vol-001/artec-flow.svg"><img loading="lazy" src="/assets/newsletter/vol-001/artec-flow.svg" alt="점군 검사 일반 워크플로. 실제 제품 화면이 아니다."></a><figcaption>점군 검사 일반 워크플로. 실제 제품 화면이 아니다. <a href="https://support.artec3d.com/hc/en-us/articles/41376972606994-Artec-Studio-27-Release-Notes">출처</a></figcaption></figure>
 </article>
 <article id="openeo">
 <h3>openEO — SAR 지형 보정 및 Sentinel-2 관측각 개선</h3>
@@ -131,6 +139,7 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <p>특정 모델의 우수성을 발표하는 연구가 아니라 운영과 재현성을 위한 공개 교육 리소스이다. 실제 지원 기능과 계산 비용은 backend에 따라 달라지며, 데이터 또는 모델의 사용 조건은 개별 리소스에서 확인해야 한다.</p>
 <p>관련 분야: Remote Sensing · Keywords: GeoAI, openEO, spatial split, ONNX, validation</p>
 <p>원문: <a href="https://dataspace.copernicus.eu/news/2026-12-9-new-geospatial-ai-playbook-guide-across-machine-learning-workflow">공식 안내·가이드 및 워크플로 그림</a></p>
+<figure class="nl-figure"><a href="/assets/newsletter/vol-001/geoai-flow.svg"><img loading="lazy" src="/assets/newsletter/vol-001/geoai-flow.svg" alt="기사에 소개된 공간 머신러닝 절차의 편집부 개념도."></a><figcaption>기사에 소개된 공간 머신러닝 절차의 편집부 개념도. <a href="https://dataspace.copernicus.eu/news/2026-12-9-new-geospatial-ai-playbook-guide-across-machine-learning-workflow">출처</a></figcaption></figure>
 </article>
 </section>
 
@@ -157,5 +166,5 @@ articles: [{"id":"loopmap","title":"LoopMap — 반복 추론으로 다시 설�
 <h3>분야 분포 및 누적 통계</h3>
 <p>Photogrammetry 1; Remote Sensing 2; 3D Reconstruction 2; LiDAR &amp; Point Cloud Metrology 1; Surveying &amp; Geodesy 1; GIS &amp; GeoAI 2; Construction &amp; Infrastructure 0; Digital Twin &amp; Spatial Computing 1. Vol.001이 첫 정규 발행이므로 최근 4주 누적 통계는 현재 1개 호의 분포와 같다. 건설·인프라 분야는 보조 분야 및 일반 시사점에 포함되었으며 독립 주 분야 기사는 선정하지 않았다.</p>
 <h3>검증 및 편집 원칙</h3>
-<p>수집기간: 2026-12-06 18:00~2026-12-13 18:00 KST(실제 검색 마감은 발행 직전). arXiv의 제출일과 업체의 공식 발표일, 배포일을 구분했다. 시각대가 명시되지 않은 발표는 원문 날짜를 유지했다. 저자와 업체 수치는 독립 검증 성과가 아니다. Facebook은 robots 제한, X·Threads는 확인 가능한 원문이 제한적이었고 제공 샘플 중 직접 접근을 시도한 링크에서 오류가 발생했다. SNS 전체를 검토했다고 주장하지 않는다. 건설 학술지 후보 중 최초 공개일이 확정되지 않은 논문은 제외했다. 그림 및 영상은 이용권한이 개별 확인되지 않아 복제·삽입하지 않고 공식 원본 링크를 제공한다. 커버 이미지와 검증되지 않은 링크는 생략했다.</p>
+<p>수집기간: 2026-12-06 18:00~2026-12-13 18:00 KST(실제 검색 마감은 발행 직전). arXiv의 제출일과 업체의 공식 발표일, 배포일을 구분했다. 시각대가 명시되지 않은 발표는 원문 날짜를 유지했다. 저자와 업체 수치는 독립 검증 성과가 아니다. Facebook은 robots 제한, X·Threads는 확인 가능한 원문이 제한적이었고 제공 샘플 중 직접 접근을 시도한 링크에서 오류가 발생했다. SNS 전체를 검토했다고 주장하지 않는다. 건설 학술지 후보 중 최초 공개일이 확정되지 않은 논문은 제외했다. 멀티미디어 개정: 기존 기사 설명 및 인용 수치를 기반으로 편집부 자체 SVG 도식·그래프와 표지를 추가했다. 외부 원본 Figure는 이용권한 미확인으로 복제하지 않았다. 기존 공식 영상 링크를 임베드했으나 재생 가능 여부 및 외부 원문 재접근은 이번 수정에서 확인하지 못했다.</p>
 </section>
