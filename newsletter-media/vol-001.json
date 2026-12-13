@@ -102,7 +102,21 @@
         "official-video",
         "open-data"
       ],
-      "search_title": "Copernicus HR-WSI — Ten years of water, snow and ice data"
+      "search_title": "Copernicus HR-WSI — Ten years of water, snow and ice data",
+      "approved_data": [
+        {
+          "kind": "geojson",
+          "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_110m_rivers_lake_centerlines.geojson",
+          "source": "https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_110m_rivers_lake_centerlines.geojson",
+          "evidence": "https://www.naturalearthdata.com/about/terms-of-use/",
+          "rights": "public-domain",
+          "credit": "Made with Natural Earth",
+          "title": "Global river and lake centerlines (1:110 million)",
+          "caption_en": "Independent reference map of generalized global river and lake centerlines. Not HR-WSI observations or a change detection result.",
+          "caption_ko": "전 세계 하천 및 호수 중심선의 일반화된 참고 지도. HR-WSI 관측자료 또는 변화탐지 결과가 아님.",
+          "method": "Plot source GeoJSON coordinates in longitude/latitude without spatial analysis; pinned source revision."
+        }
+      ]
     },
     {
       "id": "geoai-playbook",
