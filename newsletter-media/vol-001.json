@@ -9,7 +9,16 @@
       ],
       "approved_media": [],
       "review_status": "link-only",
-      "review_note": "Individual media reuse permission not established."
+      "review_note": "Individual media reuse permission not established.",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "LoopMap — Rethinking Structure-from-Motion through iterative inference"
     },
     {
       "id": "vega",
@@ -18,7 +27,16 @@
       ],
       "approved_media": [],
       "review_status": "link-only",
-      "review_note": "Individual media reuse permission not established."
+      "review_note": "Individual media reuse permission not established.",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "Niantic Vega — City-scale metric 3D and visual localization"
     },
     {
       "id": "metromesh",
@@ -27,7 +45,16 @@
       ],
       "approved_media": [],
       "review_status": "link-only",
-      "review_note": "Individual media reuse permission not established."
+      "review_note": "Individual media reuse permission not established.",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "MetroMesh — Urban mesh generation from sparse aerial imagery"
     },
     {
       "id": "artec-studio-27",
@@ -36,7 +63,16 @@
       ],
       "approved_media": [],
       "review_status": "link-only",
-      "review_note": "Individual media reuse permission not established."
+      "review_note": "Individual media reuse permission not established.",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "Artec Studio 27 — Integrating point cloud inspection and Gaussian splats"
     },
     {
       "id": "water-snow-ice",
@@ -57,7 +93,16 @@
         }
       ],
       "review_status": "approved-context-image",
-      "review_note": "ESA image-specific CC BY-SA 3.0 IGO evidence on Commons; preserve original; contextual illustration only."
+      "review_note": "ESA image-specific CC BY-SA 3.0 IGO evidence on Commons; preserve original; contextual illustration only.",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "Copernicus HR-WSI — Ten years of water, snow and ice data"
     },
     {
       "id": "geoai-playbook",
@@ -66,7 +111,87 @@
       ],
       "approved_media": [],
       "review_status": "link-only",
-      "review_note": "CDSE portal terms distinguish open EO data from portal images; redistribution of portal images not granted."
+      "review_note": "CDSE portal terms distinguish open EO data from portal images; redistribution of portal images not granted.",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "Geospatial AI Playbook — A reproducibility guide for EO machine learning"
+    },
+    {
+      "id": "openeo",
+      "sources": [
+        "https://dataspace.copernicus.eu/news/2026-12-11-whats-new-openeo-gamma0-rtc-backscatter-and-accurate-sentinel-2-viewing-angles"
+      ],
+      "approved_media": [],
+      "review_status": "pending",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "openEO — SAR terrain correction and improved Sentinel-2 viewing angles"
+    },
+    {
+      "id": "gdal-3134",
+      "sources": [
+        "https://gdal.org/en/stable/download.html",
+        "https://github.com/OSGeo/gdal/blob/v3.13.4/NEWS.md",
+        "https://pypi.org/project/GDAL/3.13.4/"
+      ],
+      "approved_media": [],
+      "review_status": "pending",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "GDAL 3.13.4 — RPC transformer fix"
+    },
+    {
+      "id": "duo",
+      "sources": [
+        "https://arxiv.org/abs/2612.14840"
+      ],
+      "approved_media": [],
+      "review_status": "pending",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "DUO — Object-centric active 3D mapping"
+    },
+    {
+      "id": "conformal-3dgs",
+      "sources": [
+        "https://arxiv.org/abs/2612.15426",
+        "https://github.com/basakmelisocal/conformal-3dgs"
+      ],
+      "approved_media": [],
+      "review_status": "pending",
+      "discovery_channels": [
+        "publisher",
+        "open-access",
+        "supplementary",
+        "repository",
+        "official-video",
+        "open-data"
+      ],
+      "search_title": "3DGS uncertainty calibration — Conformal Prediction"
     }
   ],
   "policy": "balanced",
