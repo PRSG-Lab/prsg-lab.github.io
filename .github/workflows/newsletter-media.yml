@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
-      contents: write
+      contents: read
     concurrency:
       group: newsletter-media-publish
       cancel-in-progress: false
@@ -59,11 +59,10 @@ jobs:
           done
       - name: Validate bilingual pages
         run: python scripts/validate_newsletter.py
-      - name: Commit approved assets only
-        run: |
-          git add -- assets/newsletter newsletter ko/newsletter
-          if git diff --cached --quiet; then exit 0; fi
-          git config user.name "PRSG newsletter bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Publish approved newsletter media"
-          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-newsletter-pages
+          path: |
+            assets/newsletter/
+            newsletter/
+            ko/newsletter/
