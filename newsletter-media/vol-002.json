@@ -1,0 +1,203 @@
+{
+  "volume": "002",
+  "revision": "002-20261220-editorial-v1",
+  "articles": [
+    {
+      "id": "proxima-1",
+      "search_title": "Proxima-1 — From phone video to a physical simulation scene",
+      "sources": [
+        "https://spaitial.ai/blog/proxima-1-release",
+        "https://spaitial.ai/proxima-1",
+        "https://docs.spaitial.ai/create/proxima-1"
+      ],
+      "approved_media": [
+        {
+          "kind": "external_image",
+          "url": "https://spaitial.ai/blog/proxima-1/wooden-armchair-hull.webp",
+          "source": "https://spaitial.ai/blog/proxima-1-release",
+          "evidence": "https://spaitial.ai/blog/proxima-1-release",
+          "rights": "source-hosted",
+          "credit": "SpAItial",
+          "caption_en": "Official illustration of the chair's convex collision geometry.",
+          "caption_ko": "의자의 볼록 충돌 기하를 보여주는 공식 그림.",
+          "lead": true
+        },
+        {
+          "kind": "external_image",
+          "url": "https://spaitial.ai/blog/proxima-1/room-layers-poster.webp",
+          "source": "https://spaitial.ai/blog/proxima-1-release",
+          "evidence": "https://spaitial.ai/blog/proxima-1-release",
+          "rights": "source-hosted",
+          "credit": "SpAItial",
+          "caption_en": "Official reconstructed room example.",
+          "caption_ko": "공식 실내 공간 복원 사례.",
+          "after_p": 3
+        }
+      ],
+      "approved_data": [],
+      "review_status": "reviewed",
+      "review_note": "Official source-hosted images; no copying or redistribution. Interactive videos are linked.",
+      "inline": []
+    },
+    {
+      "id": "skyvggt",
+      "search_title": "SkyVGGT — Joint metric reconstruction from aerial images and satellite maps",
+      "sources": [
+        "https://arxiv.org/abs/2612.28188",
+        "https://arxiv.org/html/2612.28188v1"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "reviewed",
+      "review_note": "PRSG visualization of verified reported numbers, source linked; original figures linked separately.",
+      "inline": [
+        "/assets/newsletter/vol-002/skyvggt-results.svg"
+      ],
+      "lead_inline": "/assets/newsletter/vol-002/skyvggt-results.svg",
+      "arxiv": "2612.28188v1"
+    },
+    {
+      "id": "blacksky-gen3",
+      "search_title": "BlackSky Gen-3 — Sixth satellite delivers first-light imagery",
+      "sources": [
+        "https://blacksky.com/press-releases/blackskys-newest-gen-3-satellite-delivers-first-light-imagery-within-36-hours-of-launch/"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "link-only",
+      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
+      "inline": []
+    },
+    {
+      "id": "dira",
+      "search_title": "DIRA — Agent-driven active learning for Earth mapping",
+      "sources": [
+        "https://www.microsoft.com/en-us/research/articles/an-ai-agent-feedback-loop-for-mapping-the-earth/"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "reviewed",
+      "review_note": "PRSG visualization of verified reported numbers, source linked; original figures linked separately.",
+      "inline": [
+        "/assets/newsletter/vol-002/dira-results.svg"
+      ],
+      "lead_inline": "/assets/newsletter/vol-002/dira-results.svg"
+    },
+    {
+      "id": "qgis-dec",
+      "search_title": "QGIS 4.4.1 and 3.44.17 — December maintenance releases",
+      "sources": [
+        "https://github.com/qgis/QGIS/releases",
+        "https://www.qgis.org/resources/roadmap/"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "link-only",
+      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
+      "inline": []
+    },
+    {
+      "id": "annoanything3d",
+      "search_title": "AnnoAnything3D — Automatic open-vocabulary 3D annotation",
+      "sources": [
+        "https://arxiv.org/abs/2612.17715",
+        "https://arxiv.org/html/2612.17715v1",
+        "https://scirate.com/?date=2026-12-14&page=33&range=7"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "reviewed",
+      "review_note": "PRSG visualization of verified reported numbers, source linked; original figures linked separately.",
+      "inline": [
+        "/assets/newsletter/vol-002/annoanything3d-results.svg"
+      ],
+      "lead_inline": "/assets/newsletter/vol-002/annoanything3d-results.svg",
+      "arxiv": "2612.17715v1"
+    },
+    {
+      "id": "lidar-beam-bend",
+      "search_title": "LiDAR beam elevation bias — Gravity reveals dataset-level systematic errors",
+      "sources": [
+        "https://arxiv.org/abs/2612.28101",
+        "https://arxiv.org/html/2612.28101v1"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "link-only",
+      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
+      "inline": [],
+      "arxiv": "2612.28101v1"
+    },
+    {
+      "id": "raftstereo-satellite",
+      "search_title": "RAFTStereo — Cross-dataset generalization for satellite disparities",
+      "sources": [
+        "https://isprs-archives.copernicus.org/articles/L-2-W1-2026/239/2026/"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "reviewed",
+      "review_note": "PRSG visualization of verified reported numbers, source linked; original figures linked separately.",
+      "inline": [
+        "/assets/newsletter/vol-002/raftstereo-satellite-results.svg"
+      ],
+      "lead_inline": "/assets/newsletter/vol-002/raftstereo-satellite-results.svg",
+      "doi": "10.5194/isprs-archives-L-2-W1-2026-239-2026"
+    },
+    {
+      "id": "forest-gnss-slam",
+      "search_title": "GNSS-SLAM surveying beneath forest canopies",
+      "sources": [
+        "https://isprs-archives.copernicus.org/articles/L-2-W2-2026/25/2026/",
+        "https://github.com/3DOM-FBK/GCPC-rigid-georef"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "link-only",
+      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
+      "inline": [],
+      "doi": "10.5194/isprs-archives-L-2-W2-2026-25-2026"
+    },
+    {
+      "id": "virtual-bim-scanning",
+      "search_title": "Virtual BIM scanning — Labelled point clouds for prefabricated components",
+      "sources": [
+        "https://www.mdpi.com/2075-5309/16/24/5051"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "link-only",
+      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
+      "inline": [],
+      "doi": "10.3390/buildings16245051"
+    },
+    {
+      "id": "lake-reflectance",
+      "search_title": "Lake water-leaving reflectance — Global 300 m climate data",
+      "sources": [
+        "https://cds.climate.copernicus.eu/datasets/satellite-lake-water-leaving-reflectance?tab=overview",
+        "https://cds.climate.copernicus.eu/datasets/satellite-lake-water-leaving-reflectance?tab=documentation"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "link-only",
+      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
+      "inline": [],
+      "doi": "10.24381/8d830f58"
+    },
+    {
+      "id": "lake-ice",
+      "search_title": "Lake ice cover — MODIS-derived 2000–2023 archive",
+      "sources": [
+        "https://cds.climate.copernicus.eu/datasets/satellite-lake-ice-cover?tab=overview",
+        "https://cds.climate.copernicus.eu/datasets/satellite-lake-ice-cover?tab=documentation"
+      ],
+      "approved_media": [],
+      "approved_data": [],
+      "review_status": "link-only",
+      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
+      "inline": [],
+      "doi": "10.24381/e30d8d3e"
+    }
+  ]
+}
