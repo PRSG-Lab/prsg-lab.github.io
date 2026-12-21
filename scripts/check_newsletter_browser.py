@@ -14,6 +14,18 @@ with sync_playwright() as pw:
             links=page.locator('[data-panel="issues"] .nl-card h2 a')
             urls=[links.nth(i).get_attribute('href') for i in range(links.count())]
             assert urls,archive
+            cards = page.locator('[data-panel="issues"] .nl-card')
+            assert cards.count() == len(urls)
+            assert cards.first.evaluate("e=>e.classList.contains('nl-latest')")
+            assert page.locator('.nl-latest').count() == 1
+            assert page.locator('.nl-previous').count() == int(len(urls) > 1)
+            for card in cards.all():
+                assert card.evaluate("e=>e.clientWidth >= e.parentElement.clientWidth-4 && e.scrollWidth <= e.clientWidth+1")
+                cover = card.locator('img.nl-cover')
+                assert cover.count() == 1 and cover.get_attribute('alt').strip()
+                cover.evaluate("img=>{img.loading='eager';return img.decode()}")
+                assert cover.evaluate("img=>img.naturalWidth>0")
+                assert card.locator('h2 a').inner_text().strip() != page.locator('.nl > h2').first.inner_text().strip()
             page.locator('[data-mode="articles"]').click()
             assert page.locator('[data-panel="articles"]').is_visible()
             for url in urls:
