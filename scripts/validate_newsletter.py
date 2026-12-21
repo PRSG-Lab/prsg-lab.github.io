@@ -18,6 +18,8 @@ def archive_fields(text, path):
     titles.add(key)
     field('cover_alt')
     cover = field('cover')
+    if cover.startswith('https://'):
+        return cover  # Checked against an approved cover-story image after media insertion.
     assert re.fullmatch(r'/assets/newsletter/' + re.escape(path.parent.name) + r'/[\w.-]+\.(?:svg|png|jpe?g|webp|avif)', cover), (path, cover)
     assert Path(cover[1:]).is_file(), (path, cover)
     return cover
@@ -44,4 +46,20 @@ for p in Path('newsletter').glob('vol-*/index.html'):
     m=json.loads(Path('newsletter-media',p.parent.name+'.json').read_text())
     ids=[a['id'] for a in m['articles']]
     assert len(ids)==len(set(ids)) and set(ids)=={a['id'] for a in soups[0].select('article[id]')}
+    approved = {a['id']: {item['url'] for item in a.get('approved_media', [])
+                           if item['kind'] == 'external_image' and item['rights'] == 'source-hosted'}
+                for a in m['articles']}
+    for soup, path in zip(soups, (p, q)):
+        articles = soup.select('article[id]')
+        assert len(articles) == len(ids) > 0, path
+        for article in articles:
+            lead = article.select_one('h3:first-child + figure')
+            assert lead and lead.parent is article, (path, article['id'], 'Missing lead figure')
+            visual = lead.select_one('img[src], video[src], iframe[src]')
+            assert visual and visual['src'].strip(), (path, article['id'], 'Empty lead')
+        matches = [img for img in soup.select('#cover-stories article[id] figure img[src]')
+                   if img['src'] == covers[0]]
+        assert matches, (path, 'Cover must be a cover-story image')
+        if covers[0].startswith('https://'):
+            assert any(covers[0] in approved[img.find_parent('article')['id']] for img in matches), path
     print('PASS',p)

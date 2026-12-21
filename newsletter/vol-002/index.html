@@ -3,8 +3,8 @@ layout: "newsletter_issue"
 lang: "en"
 title: "PRSG Weekly Research & Technology Brief"
 archive_title: "Proxima-1 physics simulation and SkyVGGT mapping"
-cover: "/assets/newsletter/vol-002/skyvggt-results.svg"
-cover_alt: "Relative error reductions reported by the SkyVGGT authors"
+cover: "https://spaitial.ai/blog/proxima-1/room-layers-poster.webp"
+cover_alt: "Proxima-1 reconstruction of a room with red furnishings and gold ornaments"
 permalink: "/newsletter/vol-002/"
 alternate_url: "/ko/newsletter/vol-002/"
 newsletter_issue: true
@@ -66,6 +66,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — From phone video to a physic
 </article>
 <article id="qgis-dec">
 <h3>QGIS 4.4.1 and 3.44.17 — December maintenance releases</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/qgis-dec.svg" alt="QGIS schedules two maintenance branches together. January dates are planned source releases."><figcaption>QGIS schedules two maintenance branches together. January dates are planned source releases. · PRSG Lab · <a href="https://www.qgis.org/resources/roadmap/">QGIS</a></figcaption></figure>
 <p><strong>The current and long-term release branches receive source-level maintenance updates.</strong></p>
 <p>Published: 2026-12-18 · QGIS Project · GIS &amp; GeoAI</p>
 <p>The QGIS release page records the December 18 source release of version 3.44.17; the official roadmap pairs it with 4.4.1 on the same date. The two branches serve different maintenance policies. QGIS describes point releases as bug-fix updates, with platform binaries following the source tag on their own packaging schedule.</p>
@@ -87,11 +88,12 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — From phone video to a physic
 </article>
 <article id="lidar-beam-bend">
 <h3>LiDAR beam elevation bias — Gravity reveals dataset-level systematic errors</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/lidar-beam-bend.svg" alt="Each observation pairs one method with one sequence. Absolute position error changed by at most 3% in the remaining 20 of 119 pairs."><figcaption>Each observation pairs one method with one sequence. Absolute position error changed by at most 3% in the remaining 20 of 119 pairs. · PRSG Lab · <a href="https://arxiv.org/html/2612.28101v2">Blanco-Claraco · v2</a></figcaption></figure>
 <p><strong>A gravity-based calibration analysis estimates small unit-dependent elevation offsets in public LiDAR datasets.</strong></p>
 <p>Published: 2026-12-18 announcement; submitted 2026-12-17 UTC · José Luis Blanco-Claraco · University of Almería · LiDAR &amp; Point Cloud Metrology</p>
-<p>Blanco-Claraco examines six public datasets using five open-source odometry methods. The author reports systematic trajectory curvature relative to gravity that changes with the LiDAR unit. A constant elevation-offset model of 0.075–0.24 degrees accounts for the observed pattern. Corrections are estimated by comparing trajectory tilt with the accelerometer reference; held-out sequences agree within 0.02 degrees on six of seven units.</p>
+<p>Blanco-Claraco evaluates five open-source odometry methods on 13 public datasets and identifies sensor-dependent trajectory bending relative to gravity in six datasets. A constant elevation-offset model of 0.075–0.24 degrees accounts for the observed pattern. Corrections are estimated by comparing trajectory tilt with the accelerometer reference; held-out sequences agree within 0.02 degrees on six of seven units.</p>
 <p>Small angular calibration errors can accumulate into systematic elevation deviations over extended mapping trajectories. The findings motivate inspection of sensor calibration and independent reference surfaces before attributing all map curvature to the estimation algorithm. The reported model describes the tested units and data; individual devices may exhibit other error sources, including channel-specific biases and timing or extrinsic errors. The preprint provides detailed method and result figures.</p>
-<p><a href="https://arxiv.org/abs/2612.28101">Primary source</a> · <a href="https://arxiv.org/html/2612.28101v1">Full text / official materials</a></p>
+<p><a href="https://arxiv.org/abs/2612.28101">Primary source</a> · <a href="https://arxiv.org/html/2612.28101v2">Full text / official materials</a></p>
 </article>
 <article id="raftstereo-satellite">
 <h3>RAFTStereo — Cross-dataset generalization for satellite disparities</h3>
@@ -104,6 +106,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — From phone video to a physic
 </article>
 <article id="forest-gnss-slam">
 <h3>GNSS-SLAM surveying beneath forest canopies</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/forest-gnss-slam.svg" alt="Fixed solutions per measured point. The spring RTK survey covered 61 points. Fix availability and position accuracy are separate measures."><figcaption>Fixed solutions per measured point. The spring RTK survey covered 61 points. Fix availability and position accuracy are separate measures. · PRSG Lab · <a href="https://isprs-archives.copernicus.org/articles/L-2-W2-2026/25/2026/">Beber et al. · §4.2</a></figcaption></figure>
 <p><strong>Ground-control point-cloud patches support TLS georeferencing and SLAM aids position availability.</strong></p>
 <p>Published: 2026-12-14 · Raniero Beber et al. · FBK 3DOM / Sapienza University of Rome · Surveying &amp; Geodesy</p>
 <p>Beber and colleagues evaluate a CHCNAV ViLi i100 receiver in mixed forest in winter and spring. They introduce Ground Control Point Clouds, small georeferenced patches collected in semi-open areas to register terrestrial laser scans. Their georeferencing results show centimetre-level RMSE comparable to discrete GCPs. Across the test points, SLAM-aided S-FIX maintained a fixed solution in both seasons and yielded a median 3D error of approximately 5 cm.</p>
@@ -112,6 +115,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — From phone video to a physic
 </article>
 <article id="virtual-bim-scanning">
 <h3>Virtual BIM scanning — Labelled point clouds for prefabricated components</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/virtual-bim-scanning.svg" alt="F-scores for three component models in simulation. The expanded scale shows small differences between scanners."><figcaption>F-scores for three component models in simulation. The expanded scale shows small differences between scanners. · PRSG Lab · <a href="https://www.mdpi.com/2075-5309/16/24/5051">Su · Table 3</a></figcaption></figure>
 <p><strong>A sensor-aware virtual scanning framework generates synthetic inspection labels from BIM geometry.</strong></p>
 <p>Published: 2026-12-17 · Guiliang Su · Guilin University of Technology · Construction &amp; Infrastructure</p>
 <p>Published in Buildings, Su's virtual scanning framework casts rays against BIM geometry and simulates occlusion, incidence-angle effects, intensity attenuation and range noise. It generates labelled component points, edge information, hit status and occlusion information. Table 3 reports F-scores between 0.9793 and 0.9965 across the evaluated comparisons; the paper uses a Livox Mid-70 template within HELIOS++ for validation comparisons.</p>
@@ -124,6 +128,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — From phone video to a physic
 <h2>04. Open Data &amp; Resources</h2>
 <article id="lake-reflectance">
 <h3>Lake water-leaving reflectance — Global 300 m climate data</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/lake-reflectance.svg" alt="Coverage shown to April 2026. The series continues with a processing delay. Cloud and quality masks affect individual observations."><figcaption>Coverage shown to April 2026. The series continues with a processing delay. Cloud and quality masks affect individual observations. · PRSG Lab · <a href="https://cds.climate.copernicus.eu/datasets/satellite-lake-water-leaving-reflectance?tab=overview">C3S / ESA CCI</a></figcaption></figure>
 <p><strong>CDS publishes a daily multi-sensor product for 2,024 lakes from 2002 onward.</strong></p>
 <p>Published: 2026-12-16 · Copernicus Climate Data Store / ESA CCI · Remote Sensing</p>
 <p>The CDS catalogue records publication on December 16 of lake water-leaving reflectance v3.0.0. It covers 2,024 lakes from April 2002 onward at approximately 300 m at the equator, with daily temporal sampling, NetCDF-4 output and CC-BY terms. Products include spectral reflectance and derived suspended matter and chlorophyll-a concentrations.</p>
@@ -132,6 +137,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — From phone video to a physic
 </article>
 <article id="lake-ice">
 <h3>Lake ice cover — MODIS-derived 2000–2023 archive</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/lake-ice.svg" alt="The ice product covers 1,391 of the 2,024 project lakes. The three boxes identify classes. Ice fraction uses cloud-free lake area."><figcaption>The ice product covers 1,391 of the 2,024 project lakes. The three boxes identify classes. Ice fraction uses cloud-free lake area. · PRSG Lab · <a href="https://cds.climate.copernicus.eu/datasets/satellite-lake-ice-cover?tab=overview">C3S / ESA CCI</a></figcaption></figure>
 <p><strong>A global lake-ice dataset covers 1,391 lakes with seasonal ice.</strong></p>
 <p>Published: 2026-12-16 · Copernicus Climate Data Store / ESA CCI · Remote Sensing</p>
 <p>The CDS catalogue records a December 16 publication date for lake ice cover derived from MODIS observations, spanning 2000–2023. The ESA Climate Change Initiative Lakes product covers 1,391 lakes subject to ice formation. Its classification distinguishes ice, open water and cloud, and the documentation provides quality assessment and methodology. The catalogue lists CC-BY licensing.</p>

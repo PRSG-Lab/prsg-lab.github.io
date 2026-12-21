@@ -3,8 +3,8 @@ layout: "newsletter_issue"
 lang: "ko"
 title: "PRSG Weekly Research & Technology Brief"
 archive_title: "Proxima-1의 물리 시뮬레이션과 SkyVGGT의 항공·위성영상 통합"
-cover: "/assets/newsletter/vol-002/skyvggt-results.svg"
-cover_alt: "SkyVGGT 저자가 보고한 상대 오차 감소율"
+cover: "https://spaitial.ai/blog/proxima-1/room-layers-poster.webp"
+cover_alt: "Proxima-1으로 복원한 붉은 가구와 금빛 장식의 실내 공간"
 permalink: "/ko/newsletter/vol-002/"
 alternate_url: "/newsletter/vol-002/"
 newsletter_issue: true
@@ -66,6 +66,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — 스마트폰 영상에서 �
 </article>
 <article id="qgis-dec">
 <h3>QGIS 4.4.1·3.44.17 — 12월 유지보수 버전</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/qgis-dec.svg" alt="QGIS 두 유지보수 계열의 버전별 일정. 1월은 소스 배포 예정일이다."><figcaption>QGIS 두 유지보수 계열의 버전별 일정. 1월은 소스 배포 예정일이다. · PRSG Lab · <a href="https://www.qgis.org/resources/roadmap/">QGIS</a></figcaption></figure>
 <p><strong>일반 릴리스 및 장기지원 브랜치의 소스 유지보수 버전이 공개되었다.</strong></p>
 <p>공개: 2026-12-18 · QGIS Project · GIS &amp; GeoAI</p>
 <p>QGIS 공식 릴리스 기록에서 12월 18일 3.44.17 소스 버전 공개를 확인했으며, 공식 로드맵에는 같은 날짜의 4.4.1도 명시되어 있다. 일반 릴리스와 장기지원 브랜치는 서로 다른 유지보수 정책을 따른다. QGIS의 포인트 릴리스는 오류 수정 중심이며, 운영체제별 설치 패키지는 소스 태그 이후 각 플랫폼의 일정에 따라 제공된다.</p>
@@ -87,11 +88,12 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — 스마트폰 영상에서 �
 </article>
 <article id="lidar-beam-bend">
 <h3>LiDAR 빔 고도각 편향 — 중력 기준으로 공개 데이터의 계통오차 분석</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/lidar-beam-bend.svg" alt="방법과 시퀀스를 짝지어 보정 전후를 비교했다. 절대 위치오차를 평가한 119쌍 중 나머지 20쌍의 변화는 3% 이내였다."><figcaption>방법과 시퀀스를 짝지어 보정 전후를 비교했다. 절대 위치오차를 평가한 119쌍 중 나머지 20쌍의 변화는 3% 이내였다. · PRSG Lab · <a href="https://arxiv.org/html/2612.28101v2">Blanco-Claraco · v2</a></figcaption></figure>
 <p><strong>중력을 기준으로 공개 LiDAR 데이터의 센서별 고도각 편향을 추정한다.</strong></p>
 <p>공개: 2026-12-18 공지; 제출 2026-12-17 UTC · José Luis Blanco-Claraco · University of Almería · LiDAR &amp; Point Cloud Metrology</p>
-<p>Blanco-Claraco는 6개 공개 데이터셋을 5개 오픈소스 오도메트리 방법으로 분석했다. 중력 방향에 대한 궤적의 계통적 굽음이 LiDAR 센서별로 나타났으며, 저자는 0.075~0.24°의 일정한 고도각 오프셋 모형으로 이러한 현상을 설명했다. 가속도계의 중력 기준과 추정 궤적을 비교하여 보정량을 결정하고, 독립 시퀀스에서 7개 센서 중 6개의 결과가 0.02° 이내로 일치했다.</p>
+<p>Blanco-Claraco는 공개 데이터셋 13개에 오픈소스 오도메트리 방법 5개를 적용하고, 6개 데이터셋에서 중력 기준 궤적이 센서별로 휘는 현상을 확인했다. 저자는 0.075~0.24°의 일정한 고도각 오프셋 모형으로 이러한 현상을 설명했다. 가속도계의 중력 기준과 추정 궤적을 비교하여 보정량을 결정하고, 독립 시퀀스에서 7개 센서 중 6개의 결과가 0.02° 이내로 일치했다.</p>
 <p>작은 각도 검보정 오차도 장거리 매핑에서 계통적인 높이 편차를 유발할 수 있다. 지도 곡률을 추정 알고리즘의 성능과 연결할 때 센서 검보정 상태 및 독립 기준 표면을 함께 살펴야 한다. 해당 모형은 시험 센서와 데이터에 대한 분석이며 채널별 편향, 시간 동기 및 외부표정 등 다른 오차 요인도 존재할 수 있다. 원문에 방법 및 결과 그림이 제공된다.</p>
-<p><a href="https://arxiv.org/abs/2612.28101">원문</a> · <a href="https://arxiv.org/html/2612.28101v1">전문·공식 자료</a></p>
+<p><a href="https://arxiv.org/abs/2612.28101">원문</a> · <a href="https://arxiv.org/html/2612.28101v2">전문·공식 자료</a></p>
 </article>
 <article id="raftstereo-satellite">
 <h3>RAFTStereo — 스테레오 위성영상의 데이터셋 간 일반화 성능</h3>
@@ -104,6 +106,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — 스마트폰 영상에서 �
 </article>
 <article id="forest-gnss-slam">
 <h3>산림 수관 아래에서의 GNSS-SLAM 측량</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/forest-gnss-slam.svg" alt="측정점 수 대비 고정해를 얻은 점 수. 봄철 RTK는 61점을 관측했다. 고정해 확보율과 위치 정확도는 별도 지표다."><figcaption>측정점 수 대비 고정해를 얻은 점 수. 봄철 RTK는 61점을 관측했다. 고정해 확보율과 위치 정확도는 별도 지표다. · PRSG Lab · <a href="https://isprs-archives.copernicus.org/articles/L-2-W2-2026/25/2026/">Beber et al. · §4.2</a></figcaption></figure>
 <p><strong>지상기준 점군 패치로 TLS 지오리퍼런싱을 지원하고 SLAM으로 위치결정 가용성을 높인다.</strong></p>
 <p>공개: 2026-12-14 · Raniero Beber et al. · FBK 3DOM / Sapienza University of Rome · Surveying &amp; Geodesy</p>
 <p>Beber 등은 침엽수·활엽수 혼합 산림에서 겨울과 봄에 CHCNAV ViLi i100 수신기를 평가했다. 반개방 지역에서 지오리퍼런싱된 소규모 점군 패치(Ground Control Point Clouds)를 취득하여 지상 레이저 스캐닝 성과를 정합하는 방법을 제안했다. 지오리퍼런싱 결과는 기존 GCP와 비슷한 cm급 RMSE를 보였으며, SLAM 보조 S-FIX는 양 계절 시험점에서 고정해를 유지하고 약 5 cm의 3차원 오차 중앙값을 기록했다.</p>
@@ -112,6 +115,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — 스마트폰 영상에서 �
 </article>
 <article id="virtual-bim-scanning">
 <h3>BIM 가상 스캐닝 — 프리캐스트 부재의 라벨 점군 생성</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/virtual-bim-scanning.svg" alt="시뮬레이션에서 부재 모델 세 개의 F-score를 비교했다. 0.97~1.00 구간을 확대해 작은 차이를 표시했다."><figcaption>시뮬레이션에서 부재 모델 세 개의 F-score를 비교했다. 0.97~1.00 구간을 확대해 작은 차이를 표시했다. · PRSG Lab · <a href="https://www.mdpi.com/2075-5309/16/24/5051">Su · Table 3</a></figcaption></figure>
 <p><strong>센서 특성을 고려한 가상 스캔으로 BIM 부재 기하와 검측용 합성 라벨을 생성한다.</strong></p>
 <p>공개: 2026-12-17 · Guiliang Su · Guilin University of Technology · Construction &amp; Infrastructure</p>
 <p>Buildings에 게재된 Su의 가상 스캔 프레임워크는 BIM 기하에 광선을 투사하여 차폐, 입사각 영향, 강도 감쇠 및 거리 잡음을 모의한다. 부재 ID, 경계, 관측 상태, 차폐 등 라벨이 포함된 점군을 생성한다. Table 3에 제시된 비교에서 F-score는 0.9793~0.9965이며, 논문은 HELIOS++의 Livox Mid-70 센서 템플릿을 검증 비교에 사용했다.</p>
@@ -124,6 +128,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — 스마트폰 영상에서 �
 <h2>04. Open Data &amp; Resources</h2>
 <article id="lake-reflectance">
 <h3>호수 수출광 반사도 — 전 지구 300 m 기후자료 공개</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/lake-reflectance.svg" alt="2026년 4월까지의 관측 기간을 표시했다. 이후에도 처리 시차를 두고 갱신되며 구름과 품질 마스크가 개별 관측에 영향을 준다."><figcaption>2026년 4월까지의 관측 기간을 표시했다. 이후에도 처리 시차를 두고 갱신되며 구름과 품질 마스크가 개별 관측에 영향을 준다. · PRSG Lab · <a href="https://cds.climate.copernicus.eu/datasets/satellite-lake-water-leaving-reflectance?tab=overview">C3S / ESA CCI</a></figcaption></figure>
 <p><strong>CDS가 2,024개 호수의 2002년 이후 일 단위 자료를 공개했다.</strong></p>
 <p>공개: 2026-12-16 · Copernicus Climate Data Store / ESA CCI · Remote Sensing</p>
 <p>CDS 카탈로그는 호수 수출광 반사도(LWLR) v3.0.0의 공개일을 12월 16일로 기록한다. 2,024개 호수를 대상으로 2002년 4월 이후 자료를 적도 기준 약 300 m, 일 단위, NetCDF-4 형식 및 CC-BY 조건으로 제공한다. 분광 반사도 및 유도된 부유물질·클로로필-a 농도가 포함된다.</p>
@@ -132,6 +137,7 @@ articles: [{"id":"proxima-1","title":"Proxima-1 — 스마트폰 영상에서 �
 </article>
 <article id="lake-ice">
 <h3>호수 결빙 면적 — MODIS 기반 2000~2023년 자료</h3>
+<figure class="nl-figure"><img loading="lazy" src="/assets/newsletter/vol-002/lake-ice.svg" alt="전체 2,024개 호수 중 결빙 호수 1,391개가 대상이다. 세 상자는 분류 항목을 나타내며 결빙률은 구름을 제외한 호수 면적을 기준으로 산출한다."><figcaption>전체 2,024개 호수 중 결빙 호수 1,391개가 대상이다. 세 상자는 분류 항목을 나타내며 결빙률은 구름을 제외한 호수 면적을 기준으로 산출한다. · PRSG Lab · <a href="https://cds.climate.copernicus.eu/datasets/satellite-lake-ice-cover?tab=overview">C3S / ESA CCI</a></figcaption></figure>
 <p><strong>계절적 결빙이 발생하는 전 세계 1,391개 호수의 관측 자료를 제공한다.</strong></p>
 <p>공개: 2026-12-16 · Copernicus Climate Data Store / ESA CCI · Remote Sensing</p>
 <p>CDS 카탈로그는 2000~2023년 MODIS 관측 기반 호수 결빙 자료의 공개일을 12월 16일로 기록한다. ESA Climate Change Initiative Lakes 제품으로 계절적 결빙이 발생하는 1,391개 호수를 포함한다. 얼음, 개방 수면 및 구름을 분류하며, 공식 문서에 방법론과 품질평가가 제공된다. 카탈로그에는 CC-BY 라이선스가 명시되어 있다.</p>

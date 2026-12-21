@@ -19,11 +19,13 @@ with sync_playwright() as pw:
             assert cards.first.evaluate("e=>e.classList.contains('nl-latest')")
             assert page.locator('.nl-latest').count() == 1
             assert page.locator('.nl-previous').count() == int(len(urls) > 1)
+            covers = {}
             for card in cards.all():
                 assert card.evaluate("e=>e.clientWidth >= e.parentElement.clientWidth-4 && e.scrollWidth <= e.clientWidth+1")
                 cover = card.locator('img.nl-cover')
                 assert cover.count() == 1 and cover.get_attribute('alt').strip()
                 cover.evaluate("img=>{img.loading='eager';return img.decode()}")
+                covers[card.locator('h2 a').get_attribute('href')] = cover.get_attribute('src')
                 assert cover.evaluate("img=>img.naturalWidth>0")
                 assert card.locator('h2 a').inner_text().strip() != page.locator('.nl > h2').first.inner_text().strip()
             page.locator('[data-mode="articles"]').click()
@@ -37,6 +39,8 @@ with sync_playwright() as pw:
                     if not revision or page.locator('[data-media-revision="'+revision+'"]').count(): break
                     if attempt==6: raise AssertionError('Stale deployment '+url)
                     time.sleep(6)
+                assert covers[url] in page.locator('#cover-stories article figure img').evaluate_all(
+                    "nodes=>nodes.map(img=>img.getAttribute('src'))"), (url, 'Cover mismatch')
                 actual=page.locator('.nl-body article[id]').evaluate_all('''nodes=>Object.fromEntries(nodes.map(a=>[a.id,[...a.querySelectorAll("img,iframe,video")].map(x=>x.getAttribute("src"))]))''')
                 assert set(actual)=={a['id'] for a in manifest['articles']}
                 page.locator('.nl-toc-all').click()
@@ -72,7 +76,7 @@ with sync_playwright() as pw:
                         if article.get('lead_inline'): assert source==article['lead_inline']
                         for spec in article.get('approved_media',[]):
                             if spec.get('lead') and spec.get('file'): assert source.endswith('/'+spec['file'])
-                    if not assets: print('::warning::No visual',aid)
+                    assert assets and assets[0], (url, aid, 'Missing article visual')
                 assert seen.setdefault(volume,actual)==actual,(url,'media mismatch')
                 print('Media',url,{k:len(v) for k,v in actual.items()})
                 for frame in page.locator('.nl-body iframe').all():

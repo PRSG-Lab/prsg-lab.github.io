@@ -13,7 +13,7 @@ layout: default
       <h2 class="nl-previous">{% if page.lang == 'ko' %}지난 호{% else %}Previous issues{% endif %}</h2>
     {% endif %}
     <article class="nl-card{% if forloop.first %} nl-latest{% endif %}">
-      <img class="nl-cover" src="{{ issue.cover | relative_url }}" alt="{{ issue.cover_alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+      <img class="nl-cover" src="{% if issue.cover contains 'https://' %}{{ issue.cover | escape }}{% else %}{{ issue.cover | relative_url | escape }}{% endif %}" alt="{{ issue.cover_alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
       <div>
         <p class="nl-date">
           {% if forloop.first %}<strong>{% if page.lang == 'ko' %}최신호{% else %}Latest issue{% endif %}</strong>{% endif %}

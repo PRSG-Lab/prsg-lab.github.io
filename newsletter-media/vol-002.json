@@ -1,6 +1,6 @@
 {
   "volume": "002",
-  "revision": "002-20261220-editorial-v1",
+  "revision": "002-20261221-visuals-v2",
   "articles": [
     {
       "id": "proxima-1",
@@ -62,10 +62,22 @@
       "sources": [
         "https://blacksky.com/press-releases/blackskys-newest-gen-3-satellite-delivers-first-light-imagery-within-36-hours-of-launch/"
       ],
-      "approved_media": [],
+      "approved_media": [
+        {
+          "kind": "external_image",
+          "url": "https://blacksky.com/wp-content/uploads/2026/12/BlackSky_Gen-3_Myanmar_16Dec2026-1024x576.png",
+          "source": "https://blacksky.com/press-releases/blackskys-newest-gen-3-satellite-delivers-first-light-imagery-within-36-hours-of-launch/",
+          "evidence": "https://blacksky.com/press-releases/blackskys-newest-gen-3-satellite-delivers-first-light-imagery-within-36-hours-of-launch/",
+          "credit": "BlackSky",
+          "rights": "source-hosted",
+          "caption_en": "Yangon, Myanmar, imaged by the sixth Gen-3 satellite on 16 December 2026 at 02:47 UTC.",
+          "caption_ko": "여섯 번째 Gen-3 위성이 2026년 12월 16일 02:47 UTC에 촬영한 미얀마 양곤.",
+          "lead": true
+        }
+      ],
       "approved_data": [],
       "review_status": "link-only",
-      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
+      "review_note": "Official first-light image served directly from the BlackSky press release.",
       "inline": []
     },
     {
@@ -93,8 +105,11 @@
       "approved_media": [],
       "approved_data": [],
       "review_status": "link-only",
-      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
-      "inline": []
+      "review_note": "PRSG original chart from published facts and measurements. QGIS",
+      "inline": [
+        "/assets/newsletter/vol-002/qgis-dec.svg"
+      ],
+      "lead_inline": "/assets/newsletter/vol-002/qgis-dec.svg"
     },
     {
       "id": "annoanything3d",
@@ -119,14 +134,17 @@
       "search_title": "LiDAR beam elevation bias — Gravity reveals dataset-level systematic errors",
       "sources": [
         "https://arxiv.org/abs/2612.28101",
-        "https://arxiv.org/html/2612.28101v1"
+        "https://arxiv.org/html/2612.28101v2"
       ],
       "approved_media": [],
       "approved_data": [],
       "review_status": "link-only",
-      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
-      "inline": [],
-      "arxiv": "2612.28101v1"
+      "review_note": "PRSG original chart from published facts and measurements. Blanco-Claraco · v2",
+      "inline": [
+        "/assets/newsletter/vol-002/lidar-beam-bend.svg"
+      ],
+      "arxiv": "2612.28101v1",
+      "lead_inline": "/assets/newsletter/vol-002/lidar-beam-bend.svg"
     },
     {
       "id": "raftstereo-satellite",
@@ -154,9 +172,12 @@
       "approved_media": [],
       "approved_data": [],
       "review_status": "link-only",
-      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
-      "inline": [],
-      "doi": "10.5194/isprs-archives-L-2-W2-2026-25-2026"
+      "review_note": "PRSG original chart from published facts and measurements. Beber et al. · §4.2",
+      "inline": [
+        "/assets/newsletter/vol-002/forest-gnss-slam.svg"
+      ],
+      "doi": "10.5194/isprs-archives-L-2-W2-2026-25-2026",
+      "lead_inline": "/assets/newsletter/vol-002/forest-gnss-slam.svg"
     },
     {
       "id": "virtual-bim-scanning",
@@ -167,9 +188,12 @@
       "approved_media": [],
       "approved_data": [],
       "review_status": "link-only",
-      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
-      "inline": [],
-      "doi": "10.3390/buildings16245051"
+      "review_note": "PRSG original chart from published facts and measurements. Su · Table 3",
+      "inline": [
+        "/assets/newsletter/vol-002/virtual-bim-scanning.svg"
+      ],
+      "doi": "10.3390/buildings16245051",
+      "lead_inline": "/assets/newsletter/vol-002/virtual-bim-scanning.svg"
     },
     {
       "id": "lake-reflectance",
@@ -181,9 +205,12 @@
       "approved_media": [],
       "approved_data": [],
       "review_status": "link-only",
-      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
-      "inline": [],
-      "doi": "10.24381/8d830f58"
+      "review_note": "PRSG original chart from published facts and measurements. C3S / ESA CCI",
+      "inline": [
+        "/assets/newsletter/vol-002/lake-reflectance.svg"
+      ],
+      "doi": "10.24381/8d830f58",
+      "lead_inline": "/assets/newsletter/vol-002/lake-reflectance.svg"
     },
     {
       "id": "lake-ice",
@@ -195,9 +222,12 @@
       "approved_media": [],
       "approved_data": [],
       "review_status": "link-only",
-      "review_note": "Asset-specific redistribution permission or verified original source-hosted asset not established; original source link retained.",
-      "inline": [],
-      "doi": "10.24381/e30d8d3e"
+      "review_note": "PRSG original chart from published facts and measurements. C3S / ESA CCI",
+      "inline": [
+        "/assets/newsletter/vol-002/lake-ice.svg"
+      ],
+      "doi": "10.24381/e30d8d3e",
+      "lead_inline": "/assets/newsletter/vol-002/lake-ice.svg"
     }
   ]
 }
